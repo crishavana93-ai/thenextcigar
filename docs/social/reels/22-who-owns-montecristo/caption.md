@@ -1,6 +1,6 @@
 # Reel 22: Who owns Montecristo? (caption)
 
-**Specs:** 1:32, 1080×1920. AI label on (voice: Gemini TTS, Koda; illustrations: Google Flow). No brand hashtags, no tagging brand or company accounts, no boosting. Bio link: thenextcigar.com/montecristo (push the site first and check that it loads).
+**Specs:** 1:36, 1080×1920. AI label on (voice: Gemini TTS, Koda; illustrations: Google Flow). No brand hashtags, no tagging brand or company accounts, no boosting. Bio link: thenextcigar.com/montecristo (push the site first and check that it loads).
 
 ## Caption (paste)
 
