@@ -1,0 +1,21 @@
+---
+import PaperLayout from "../../layouts/PaperLayout.astro";
+import SubscribeForm from "../../components/SubscribeForm.astro";
+import { getCollection, render } from "astro:content";
+/** /monday-file/<slug>/ — one archived issue. */
+export async function getStaticPaths() {
+  const issues = (await getCollection("mondayFile")).filter((i) => !i.data.draft);
+  return issues.map((i) => ({ params: { slug: i.id }, props: { issue: i } }));
+}
+const { issue } = Astro.props;
+const { Content } = await render(issue);
+const date = issue.data.publishedAt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const jsonLd = { "@context": "https://schema.org", "@type": "NewsArticle", headline: issue.data.title, datePublished: issue.data.publishedAt.toISOString(), publisher: { "@type": "Organization", name: "The Next Cigar" } };
+---
+<PaperLayout title={`${issue.data.title} · The Monday File`} description={issue.data.excerpt} section="none" compact={true} jsonLd={jsonLd} ogType="article">
+  <div class="dateline"><h1>{issue.data.title} <em>— The Monday File, No. {issue.data.issue}</em></h1><p class="st">{date} · <a href="/monday-file/">All files</a></p></div>
+  <article class="art">
+    <div class="prose cap" style="margin:0 auto"><Content /></div>
+  </article>
+  <div style="max-width:520px;margin:30px auto"><p class="note">Get the next file every Monday morning:</p><SubscribeForm src="monday-file-issue" /></div>
+</PaperLayout>

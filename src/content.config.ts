@@ -220,4 +220,15 @@ const products = defineCollection({
     }),
 });
 
-export const collections = { blog, categories, authors, products };
+const mondayFile = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/monday-file" }),
+  schema: z.object({
+    title: z.string(),
+    issue: z.number(),
+    publishedAt: z.coerce.date(),
+    excerpt: z.string(),
+    draft: z.boolean().optional().default(false),
+  }),
+});
+
+export const collections = { blog, categories, authors, products, mondayFile };

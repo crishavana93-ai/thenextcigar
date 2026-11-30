@@ -1,0 +1,37 @@
+---
+import PaperLayout from "../../layouts/PaperLayout.astro";
+import SubscribeForm from "../../components/SubscribeForm.astro";
+import { getCollection } from "astro:content";
+/** /monday-file/ — the weekly newsletter and its archive. */
+const issues = (await getCollection("mondayFile"))
+  .filter((i) => !i.data.draft)
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+---
+<PaperLayout title="The Monday File · The Next Cigar" description="Every Monday: one file on the business of cigars (who owns what, the courts, the taxes, the numbers), the week in sixty seconds and one chart. Every line sourced." section="none" compact={true} noEar={true}>
+  <div class="dateline"><h1>The Monday File <em>— the business of cigars, every Monday.</em></h1><p class="st">Free · 21+ · unsubscribe in one click</p></div>
+  <div class="front">
+    <section style="grid-column:1 / span 2;border-right:1px solid var(--rule);padding-left:0">
+      <div class="prose" style="max-width:none">
+        <p>Most cigar magazines cover what to smoke. We cover who owns it, who's in court over it, which taxes are changing and what the numbers say. Every Monday morning, one email:</p>
+        <ul>
+          <li><strong>The File.</strong> One story from the business side, told properly, with every source.</li>
+          <li><strong>The week in sixty seconds.</strong> Ownership deals, court rulings, tax and law changes across Europe and the US.</li>
+          <li><strong>One chart.</strong> A number that explains the week.</li>
+        </ul>
+        <p>We don't email cigar prices, offers or new releases. We never sell or share your address.</p>
+      </div>
+      <div style="max-width:520px;margin:22px 0"><SubscribeForm src="monday-file" /></div>
+    </section>
+    <aside class="rail">
+      <div class="rulehead"><h2>Past files</h2></div>
+      {issues.length ? (
+        <ul class="eds">
+          {issues.map((i) => (<li><a href={`/monday-file/${i.id}/`}>No. {i.data.issue}: {i.data.title}</a><span>{fmt(i.data.publishedAt)}</span></li>))}
+        </ul>
+      ) : (
+        <p class="note">The first file goes out on Monday 7 December 2026. It will be archived here.</p>
+      )}
+    </aside>
+  </div>
+</PaperLayout>
