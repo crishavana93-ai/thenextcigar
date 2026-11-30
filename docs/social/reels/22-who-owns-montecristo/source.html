@@ -1,0 +1,156 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Abril';src:url(fonts/abril.woff2) format('woff2')}
+@font-face{font-family:'Bebas';src:url(fonts/bebas.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 700;src:url(fonts/newsreader-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 700;src:url(fonts/newsreader-italic.woff2) format('woff2-variations')}
+@font-face{font-family:'Plex';font-weight:500;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+:root{--cream:#F1E6CF;--red:#B8322A;--navy:#1E2A44;--mus:#E3A23B;--ink:#1B1612}
+html,body{margin:0;background:var(--cream)}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:'Bebas',sans-serif;color:var(--ink)}
+.paper{position:absolute;inset:0;z-index:40;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.frame{position:absolute;inset:26px;border:6px solid var(--ink);z-index:39;pointer-events:none}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+.scene img.bg{position:absolute;left:0;top:-8px;width:1080px;height:1935px;object-fit:cover}
+.shade{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(20,16,12,.78),rgba(20,16,12,0))}
+#brand{position:absolute;left:70px;top:78px;font-size:32px;letter-spacing:.2em;color:var(--cream);z-index:45;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#brand b{color:var(--mus);font-weight:400}
+#ep{position:absolute;right:70px;top:66px;z-index:45;background:var(--red);color:var(--cream);font-size:34px;letter-spacing:.12em;padding:6px 18px 2px}
+#cap{position:absolute;left:60px;right:60px;top:170px;text-align:center;font-size:96px;line-height:.98;letter-spacing:.01em;z-index:45;color:var(--cream);text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 30px rgba(0,0,0,.45);text-transform:uppercase}
+#cap span{display:inline-block;margin:0 .12em}
+#cap span.k{color:var(--mus)}
+#src{position:absolute;left:70px;right:70px;bottom:70px;font-family:'Plex';font-size:21px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);z-index:45;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.ticket{position:absolute;left:80px;right:80px;top:1180px;background:var(--cream);color:var(--ink);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);display:flex;opacity:0}
+.ticket .l{flex:1;padding:24px 30px}
+.ticket .r{width:190px;border-left:5px dashed var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--red);color:var(--cream)}
+.ticket .r b{font-family:'Abril';font-size:64px;line-height:1;font-weight:400}
+.ticket .r i{font-style:normal;font-size:28px;letter-spacing:.12em}
+.ticket .kick{font-size:28px;letter-spacing:.2em;color:var(--red)}
+.ticket .who{font-family:'Abril';font-size:56px;line-height:1.02;margin:6px 0 8px}
+.ticket .route{font-size:42px;letter-spacing:.06em}
+.ticket .names{font-family:'Plex';font-size:26px;margin-top:10px;color:#5a4b3a}
+.stamp{position:absolute;width:250px;height:250px;border:10px solid var(--red);border-radius:50%;color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:96px;line-height:.9;opacity:0;background:rgba(241,230,207,.92);z-index:30}
+.stamp small{font-size:26px;letter-spacing:.14em}
+.banner{position:absolute;left:0;right:0;background:var(--red);color:var(--cream);font-size:64px;letter-spacing:.06em;text-align:center;padding:18px 0 10px;opacity:0;border-top:6px solid var(--ink);border-bottom:6px solid var(--ink)}
+.case{position:absolute;left:90px;right:90px;top:1060px;background:var(--cream);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);padding:34px 40px;opacity:0;font-family:'Newsreader',serif;color:var(--ink)}
+.case h3{margin:0;font-family:'Bebas';font-weight:400;font-size:58px;letter-spacing:.04em;line-height:1}
+.case .sub{font-family:'Plex';font-size:24px;color:#6b5a46;margin:8px 0 18px;letter-spacing:.04em}
+.case p{margin:0;font-size:42px;line-height:1.3}
+.case u{text-decoration:none;background:linear-gradient(transparent 80%,var(--mus) 80%);background-size:0% 100%;background-repeat:no-repeat}
+#mapwrap{position:absolute;left:0;top:470px;width:1080px;height:980px}
+#mapwrap svg{width:1080px;height:980px;overflow:visible}
+.mapbg{position:absolute;inset:0;background:var(--navy)}
+.mapbg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(241,230,207,.10) 2px,transparent 2.5px);background-size:16px 16px}
+.land{fill:#E9DCC0;stroke:var(--ink);stroke-width:1.4}
+#cuba{fill:var(--red);stroke:var(--ink);stroke-width:2}
+.arrow{fill:none;stroke:var(--mus);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 0}
+.lbl{font-family:'Bebas';font-size:26px;fill:var(--cream);letter-spacing:.06em}
+.duo{position:absolute;left:70px;right:70px;top:1140px;display:flex;gap:28px;opacity:0}
+.duo div{flex:1;background:var(--cream);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:22px 20px;text-align:center}
+.duo b{display:block;font-family:'Abril';font-weight:400;font-size:62px;color:var(--red)}
+.duo span{font-size:36px;letter-spacing:.04em}
+.duo em{display:block;font-style:normal;font-family:'Plex';font-size:22px;color:#5a4b3a;margin-top:8px}
+.big{position:absolute;left:0;right:0;text-align:center;font-family:'Abril';color:var(--red);opacity:0}
+.tagc{position:absolute;width:400px;height:540px;background:var(--cream);border:6px solid var(--ink);box-shadow:14px 14px 0 var(--ink);opacity:0;text-align:center}
+.tagc .t1{margin-top:60px;font-size:34px;letter-spacing:.2em;color:var(--red)}
+.tagc .t2{margin-top:30px;font-family:'Abril';font-size:84px;line-height:1}
+.tagc .t3{position:absolute;left:0;right:0;bottom:40px;font-size:40px;letter-spacing:.12em}
+.tagc .bar{margin:28px auto 0;width:240px;height:10px;background:var(--ink)}
+#end{position:absolute;inset:0;background:var(--red);opacity:0;z-index:35}
+#end .h{position:absolute;left:80px;right:80px;top:520px;font-family:'Abril';font-size:150px;line-height:.95;color:var(--cream)}
+#end .s{position:absolute;left:80px;right:80px;top:870px;font-family:'Newsreader',serif;font-style:italic;font-size:62px;line-height:1.15;color:var(--mus)}
+#end .l{position:absolute;left:80px;top:1130px;font-size:72px;letter-spacing:.08em;color:var(--cream);border:5px solid var(--cream);padding:10px 26px 2px}
+#end .n{position:absolute;left:80px;right:80px;top:1320px;font-size:40px;letter-spacing:.12em;color:var(--cream)}
+#end .d{position:absolute;left:80px;right:80px;top:1500px;font-family:'Plex';font-size:24px;color:var(--cream);opacity:.85}
+#brand.lt{color:var(--ink);text-shadow:none}#brand.lt b{color:var(--red)}#src.lt{color:var(--ink);text-shadow:none}#end .s{color:var(--cream)!important}#src{background:rgba(20,16,12,.6);padding:8px 14px;left:90px;right:90px;border-radius:4px}#src:empty{display:none}#src.lt{background:none}.q{position:absolute;left:110px;right:110px;background:var(--cream);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);text-align:center;font-size:70px;padding:22px 20px 12px;opacity:0;line-height:1.05}.q.r{background:var(--red);color:var(--cream)}.led{position:absolute;left:70px;right:70px;top:1020px;display:flex;gap:24px}.led>div{flex:1;background:var(--cream);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:24px 22px;opacity:0}.led .k{font-size:30px;letter-spacing:.14em;color:var(--red)}.led .h{font-family:Abril;font-size:54px;line-height:1.02;margin:10px 0}.led .w{font-size:36px;letter-spacing:.03em}.bar{position:absolute;left:90px;right:90px;height:120px;display:flex;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);opacity:0}.bar>div{display:flex;flex-direction:column;justify-content:center;padding:0 20px;font-size:34px;letter-spacing:.06em;color:var(--cream)}.bar b{font-family:Abril;font-size:52px;font-weight:400}.memo{position:absolute;left:120px;right:120px;background:#F4EEDD;border:3px solid var(--ink);padding:40px 46px;box-shadow:12px 12px 0 var(--ink);opacity:0;font-family:Courier,monospace;color:var(--ink)}.memo .m1{font-size:30px;letter-spacing:.1em;color:#6a5a48}.memo .m2{font-size:70px;margin:20px 0 10px;font-weight:700}.memo .m3{font-size:26px;color:#6a5a48}</style></head><body><div id="st">
+
+<div class="scene" id="s1"><img class="bg" src="img/straits.jpg"><div class="shade" style="height:1300px;background:linear-gradient(180deg,rgba(20,16,12,.92),rgba(20,16,12,.8) 60%,rgba(20,16,12,0))"></div>
+ <div class="big" id="hk" style="top:360px;font-family:Bebas;font-size:150px;line-height:.95;color:var(--cream);text-shadow:5px 5px 0 var(--ink)"><span style="color:var(--mus)">WHO OWNS</span><br>MONTECRISTO?<div style="font-size:84px;margin-top:28px;color:var(--cream)">ONE NAME.<br>TWO SIDES OF THE WATER.</div></div></div>
+<div class="scene" id="a1" style="background:#00FF00"></div>
+<div class="scene" id="dz" style="background:radial-gradient(ellipse at 50% 35%,#6b4526 0%,#3a2414 55%,#1c110a 100%)">
+ <div style="position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(0,0,0,.08) 0 3px,rgba(255,255,255,.02) 3px 9px)"></div>
+ <div id="fold" style="position:absolute;left:150px;top:470px;width:780px;height:980px;background:linear-gradient(170deg,#E2C48E,#C9A36A);border-radius:6px 6px 10px 10px;box-shadow:0 40px 60px rgba(0,0,0,.55);opacity:0">
+  <div style="position:absolute;left:0;top:-46px;width:300px;height:56px;background:#D9BA82;border-radius:10px 10px 0 0"></div>
+  <div style="position:absolute;left:110px;top:120px;width:560px;height:330px;overflow:hidden;border:10px solid #F4EEDD;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(-3deg)"><img src="img/harbour.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 60%"></div>
+  <div style="position:absolute;left:100px;right:100px;top:520px;background:#F6ECD6;padding:30px 20px;text-align:center;box-shadow:inset 0 0 30px rgba(120,80,30,.2)">
+   <div style="font-family:Bebas;font-size:34px;letter-spacing:.3em;color:#B8322A">THE NEXT CIGAR · FILE</div>
+   <div style="font-family:Abril;font-size:90px;line-height:1;margin:16px 0;color:#1B1612">Who owns<br><span style="color:#B8322A">Montecristo?</span></div>
+   <div style="font-family:Bebas;font-size:36px;letter-spacing:.2em;color:#1B1612">HAVANA · 1935</div></div>
+ </div>
+ <div class="stamp" id="st35" style="left:700px;top:1330px">1935<small>HAVANA</small></div></div>
+<div class="scene" id="s2"><img class="bg" src="img/harbour.jpg"><div class="shade"></div>
+ <div class="memo" id="book" style="top:560px;text-align:center"><div class="m1">THE NAME COMES FROM A NOVEL</div><div class="m2" style="font-family:Abril;font-weight:400;font-size:74px;line-height:1.05">The Count of<br>Monte Cristo</div><div class="m3">ALONSO MENÉNDEZ · HAVANA · 1935</div></div>
+ <div class="q" id="upm" style="top:1080px">1937: H. UPMANN FACTORY<br><span style="font-size:46px">BOUGHT WITH HIS PARTNER, PEPE GARCÍA</span></div></div>
+<div class="scene" id="s3"><img class="bg" src="img/street-b.jpg" style="filter:brightness(.7)"><div class="shade"></div>
+ <div class="stamp" id="st60" style="left:380px;top:450px;width:330px">15 SEPT<br>1960<small>SEIZED</small></div>
+ <div class="q r" id="all" style="top:860px">CUBA TAKES IT OVER<br><span style="font-size:52px">NAME AND ALL</span></div>
+ <div class="case" id="fam" style="top:1120px;text-align:center"><h3>THE FAMILY LEAVES CUBA</h3></div></div>
+<div class="scene" id="s4"><img class="bg" src="img/nycourt.jpg"><div class="shade"></div>
+ <div class="stamp" id="st72" style="left:140px;top:430px">1972<small>NEW YORK</small></div>
+ <div class="case" id="crt" style="top:760px"><h3>A US FEDERAL COURT RULES</h3><p style="margin-top:12px;font-size:42px">Cuba's takeover never reached their names in the US</p></div></div>
+<div class="scene" id="s5"><img class="bg" src="img/office.jpg"><div class="shade"></div>
+ <div class="case" id="con" style="top:700px"><h3>SAME YEAR: CONSOLIDATED CIGAR</h3><p style="margin-top:12px;font-size:42px">An American company buys control of the family's business in exile</p></div></div>
+<div class="scene" id="a2" style="background:#00FF00"><div class="banner" id="strange" style="top:420px">THEN IT GETS STRANGE</div></div>
+<div class="scene" id="s6"><img class="bg" src="img/treaty.jpg"><div class="shade"></div>
+ <div class="stamp" id="st91" style="left:140px;top:430px">1991<small>SPAIN</small></div>
+ <div class="q r" id="ten" style="top:720px">$10 MILLION<br><span style="font-size:42px">SPAIN'S STATE TOBACCO COMPANY BUYS A BUNDLE OF THESE NAMES, MONTECRISTO AMONG THEM</span></div>
+ <div class="case" id="ex" style="top:1080px;text-align:center"><p style="font-size:40px">Worldwide, except Cuba, the US and the Dominican Republic</p></div>
+ <div class="led" id="ld" style="top:1040px;opacity:1"><div id="l1"><div class="k">CUBA</div><div class="h">makes the cigars</div></div><div id="l2"><div class="k">SPAIN</div><div class="h">holds the name</div></div></div></div>
+<div class="scene" id="s7"><img class="bg" src="img/treaty.jpg" style="filter:brightness(.45)"><div class="shade"></div>
+ <div class="memo" id="quote" style="top:600px"><div class="m1">CIGAR AFICIONADO · 1993</div><div class="m2" style="font-size:66px;line-height:1.12">"We have the trademarks, but we don't have the cigars."</div><div class="m3">ALFONSO GOTA LOSADA, TABACALERA BOARD SECRETARY</div></div></div>
+<div class="scene" id="s8"><img class="bg" src="img/boardday.jpg"><div class="shade"></div>
+ <div class="stamp" id="st99" style="left:140px;top:430px">1999<small>MERGER</small></div>
+ <div class="case" id="alt" style="top:760px"><h3>TABACALERA + SEITA = ALTADIS</h3><p style="margin-top:12px;font-size:40px">France's Seita had just bought Consolidated</p></div>
+ <div class="q r" id="hab" style="top:1100px">2000: ALTADIS BUYS<br><span style="font-size:52px">HALF OF HABANOS</span></div></div>
+<div class="scene" id="s9"><img class="bg" src="img/straits2.jpg"><div class="shade"></div>
+ <div class="q" id="one" style="top:520px">ONE GROUP.<br><span style="font-size:52px">BOTH SIDES OF THE WATER.</span></div>
+ <div class="case" id="s20" style="top:860px"><h3>2020: TWO SEPARATE DEALS</h3><p style="margin-top:12px;font-size:40px">reportedly to the same investors</p></div>
+ <div class="case" id="s25" style="top:1120px"><h3>LATE 2025: SEPARATE WAYS</h3><p style="margin-top:12px;font-size:40px">according to halfwheel</p></div></div>
+<div class="scene" id="s10"><img class="bg" src="img/straits.jpg"><div class="shade"></div>
+ <div class="banner" id="today" style="top:520px">TODAY</div>
+ <div class="led" id="ld2" style="top:800px;opacity:1"><div id="m1"><div class="k">CUBA'S MONTECRISTO</div><div class="h">Habanos</div><div class="w">50% Cuban state</div></div><div id="m2"><div class="k">AMERICA'S MONTECRISTO</div><div class="h">Altadis USA</div><div class="w">made outside Cuba</div></div></div></div>
+<div class="scene" id="a3" style="background:#00FF00"><div class="q r" id="end1" style="top:520px">ONE NAME.<br>TWO COMPANIES.</div></div>
+
+<div id="end"><div></div></div>
+<div id="brand"><b>The Next Cigar</b> · Who owns it?</div>
+<div id="cap"></div><div id="src"></div>
+<div class="frame"></div><div class="paper"></div>
+</div>
+<script>
+const CH=[[[0.0, 0.16, "Who"], [0.16, 0.44, "owns"], [0.44, 1.22, "Montecristo?"]], [[1.82, 1.94, "It"], [1.94, 2.2, "depends"], [2.2, 2.44, "which"], [2.44, 2.7, "side"]], [[2.7, 2.88, "of"], [2.88, 2.96, "the"], [2.96, 3.18, "water"], [3.18, 3.44, "you're"], [3.44, 3.7, "on."]], [[4.44, 4.52, "In"], [4.52, 5.1, "1935,"]], [[5.66, 5.7, "in"], [5.7, 6.18, "Havana,"]], [[6.78, 7.04, "Alonso"], [7.04, 7.42, "Men\u00e9ndez"], [7.42, 7.8, "names"], [7.8, 8.02, "a"]], [[8.02, 8.22, "new"], [8.22, 8.6, "cigar"], [8.6, 8.96, "after"], [8.96, 9.18, "a"], [9.18, 9.42, "novel,"]], [[9.9, 10.04, "the"], [10.04, 10.32, "Count"], [10.32, 10.68, "of"], [10.68, 11.56, "Monte Cristo."]], [[12.02, 12.26, "Two"], [12.26, 12.44, "years"], [12.44, 12.78, "later,"]], [[12.9, 13.02, "he"], [13.02, 13.12, "and"], [13.12, 13.24, "his"], [13.24, 13.54, "partner,"]], [[13.74, 13.82, "Pepe"], [13.82, 14.28, "Garc\u00eda,"], [14.52, 14.66, "buy"], [14.66, 14.82, "the"], [14.82, 15.04, "H."], [15.2, 15.4, "Upmann"], [15.4, 15.78, "factory."]], [[16.7, 17.22, "September,"]], [[17.22, 17.74, "1960."]], [[18.84, 18.84, "Soldiers"], [18.84, 19.12, "enter"], [19.12, 19.4, "that"], [19.4, 19.84, "factory."]], [[20.42, 20.58, "Cuba"], [20.58, 21.04, "takes"], [21.04, 21.2, "it"], [21.2, 21.42, "over,"]], [[21.7, 21.96, "name"], [21.96, 22.12, "and"], [22.12, 22.36, "all."]], [[22.88, 22.98, "The"], [22.98, 23.24, "family"], [23.24, 23.6, "leaves."]], [[24.34, 24.56, "But"], [24.56, 24.66, "in"], [24.66, 25.4, "1972,"]], [[25.72, 25.86, "a"], [25.86, 25.98, "New"], [25.98, 26.18, "York"], [26.18, 26.4, "court"]], [[26.4, 26.84, "rules"], [26.84, 27.1, "that"], [27.1, 27.52, "Cuba's"], [27.52, 27.82, "takeover"]], [[27.82, 28.12, "never"], [28.12, 28.42, "reached"], [28.42, 28.64, "their"], [28.64, 28.9, "names"]], [[28.9, 29.1, "in"], [29.1, 29.2, "the"], [29.2, 29.6, "US."]], [[29.74, 30.24, "That"], [30.24, 30.54, "same"], [30.54, 30.86, "year,"]], [[31.14, 31.18, "an"], [31.18, 31.5, "American"], [31.5, 31.92, "company,"]], [[32.08, 32.66, "Consolidated"], [32.66, 33.16, "Cigar,"]], [[33.52, 33.72, "buys"], [33.72, 34.16, "control"], [34.16, 34.36, "of"], [34.36, 34.46, "their"]], [[34.46, 34.78, "business"], [34.78, 34.98, "in"], [34.98, 35.3, "exile."]], [[36.3, 36.4, "Then"], [36.4, 36.5, "it"], [36.5, 36.64, "gets"], [36.64, 36.98, "strange."]], [[37.62, 37.74, "In"], [37.74, 38.4, "1991,"]], [[39.08, 39.36, "Spain's"], [39.36, 39.54, "state"], [39.54, 39.98, "tobacco"], [39.98, 40.3, "company"]], [[40.3, 40.6, "pays"], [40.6, 40.98, "$10"], [40.98, 41.28, "million"], [41.28, 41.82, "for"]], [[41.82, 41.98, "a"], [41.98, 42.18, "bundle"], [42.18, 42.42, "of"], [42.42, 42.58, "these"], [42.58, 42.84, "names,"]], [[43.34, 43.84, "Montecristo"], [43.84, 44.04, "among"], [44.04, 44.34, "them,"]], [[44.54, 44.82, "across"], [44.82, 45.06, "the"], [45.06, 45.36, "world,"]], [[45.58, 45.8, "except"], [45.8, 46.24, "Cuba,"]], [[46.48, 46.52, "the"], [46.52, 46.94, "US,"]], [[46.94, 47.16, "and"], [47.16, 47.26, "the"], [47.26, 47.52, "Dominican"], [47.52, 47.96, "Republic."]], [[48.9, 49.22, "Cuba"], [49.22, 49.46, "makes"], [49.46, 49.66, "the"], [49.66, 49.96, "cigars."]], [[50.42, 50.6, "Spain"], [50.6, 50.94, "holds"], [50.94, 51.16, "the"], [51.16, 51.38, "name."]], [[51.9, 52.12, "\"We"], [52.12, 52.32, "have"], [52.32, 52.5, "the"], [52.5, 52.92, "trademarks,\""]], [[53.18, 53.4, "its"], [53.4, 53.58, "board"], [53.58, 53.98, "secretary"], [53.98, 54.3, "said"]], [[54.3, 54.46, "in"], [54.46, 55.16, "1993,"]], [[55.16, 55.62, "\"but"], [55.62, 55.98, "we"], [55.98, 56.22, "don't"], [56.22, 56.46, "have"]], [[56.46, 56.62, "the"], [56.62, 56.9, "cigars.\""]], [[57.82, 57.98, "In"], [57.98, 58.54, "1999,"]], [[58.94, 59.08, "that"], [59.08, 59.44, "Spanish"], [59.44, 59.76, "company"], [59.76, 60.2, "merges"]], [[60.2, 60.42, "with"], [60.42, 60.8, "France's"], [60.8, 61.26, "Seita,"]], [[61.52, 61.76, "which"], [61.76, 62.0, "has"], [62.0, 62.24, "just"], [62.24, 62.48, "bought"], [62.48, 63.22, "Consolidated."]], [[63.58, 63.76, "The"], [63.76, 63.94, "new"], [63.94, 64.2, "group,"]], [[64.46, 64.78, "Altadis,"]], [[65.08, 65.22, "then"], [65.22, 65.5, "buys"], [65.5, 65.78, "half"], [65.78, 66.0, "of"], [66.0, 66.36, "Habanos,"]], [[66.7, 66.82, "the"], [66.82, 67.02, "company"], [67.02, 67.3, "that"], [67.3, 67.66, "sells"]], [[67.66, 68.1, "Cuba's"], [68.1, 68.38, "cigars."]], [[68.92, 69.24, "One"], [69.24, 69.54, "group"], [69.54, 69.98, "on"], [69.98, 70.16, "both"]], [[70.16, 70.42, "sides"], [70.42, 70.58, "of"], [70.58, 70.68, "the"], [70.68, 70.94, "water."]], [[71.62, 71.78, "In"], [71.78, 72.18, "2020,"]], [[72.38, 72.48, "it"], [72.48, 72.62, "was"], [72.62, 72.84, "sold"], [72.84, 73.04, "in"]], [[73.04, 73.26, "two"], [73.26, 73.6, "separate"], [73.6, 73.88, "deals,"]], [[74.14, 74.48, "reportedly"], [74.48, 74.74, "to"], [74.74, 74.88, "the"], [74.88, 75.06, "same"], [75.06, 75.5, "investors."]], [[76.04, 76.18, "By"], [76.18, 76.4, "late"], [76.4, 76.98, "2025,"]], [[77.36, 77.46, "the"], [77.46, 77.68, "two"], [77.68, 78.0, "halves"], [78.0, 78.24, "had"]], [[78.24, 78.46, "gone"], [78.46, 78.82, "separate"], [78.82, 79.2, "ways."]], [[79.98, 80.22, "Today,"]], [[80.78, 80.98, "Cuba's"], [80.98, 81.54, "Montecristo"], [81.54, 81.72, "is"], [81.72, 81.9, "sold"]], [[81.9, 82.08, "by"], [82.08, 82.52, "Habanos,"]], [[82.52, 83.44, "America's,"]], [[83.44, 83.74, "by"], [83.74, 84.22, "Altadis"], [84.22, 84.66, "USA."]], [[85.38, 85.42, "One"], [85.42, 85.66, "name."]], [[86.02, 86.2, "Two"], [86.2, 86.62, "companies."]], [[87.24, 87.26, "Link"], [87.26, 87.42, "in"], [87.42, 87.6, "bio."]]];const P={"havana": [408, 343], "santo": [896, 539], "danli": [244, 720], "esteli": [252, 757], "kingston": [626, 559], "tampa": [405, 134], "miami": [493, 230], "vuelta": [354, 377]};const TOTAL=88.6;
+const E=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const B=x=>{if(x<=0)return 0;if(x>=1)return 1;const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);const lerp=(a,b,x)=>a+(b-a)*x;
+const KEYW=["1935,", "1960.", "1972,", "1991,", "1993,", "1999,", "2020,", "2025,", "$10", "Habanos,", "Altadis,", "Seita,", "strange.", "companies."];
+function caption(t,stop){const capEl=$('cap');let ci=-1;for(let i=0;i<CH.length;i++)if(t>=CH[i][0][0]-0.05)ci=i;
+ if(ci>=0&&t<CH[ci][CH[ci].length-1][1]+0.8&&t<stop){capEl.innerHTML=CH[ci].map(([s,e,w])=>{const on=t>=s-0.03;const k=KEYW.some(x=>w.replace(/[.,?:]/g,'').startsWith(x.replace('?','')));const p=B((t-s+0.03)/.22);return `<span class="${k?'k':''}" style="opacity:${on?1:0};transform:scale(${on?(0.6+0.4*Math.min(p,1)):1})">${w}</span>`}).join(' ');}else capEl.innerHTML='';}
+function show(id,a,b,t){const e=$(id);const o=(t>=a&&t<b)?Math.min(E((t-a)/.3),1-E((t-(b-.25))/.25)):0;e.style.opacity=o;return o;}
+function kb(id,a,b,t,z0,z1,x0,x1){const e=document.querySelector('#'+id+' img.bg');if(!e)return;const p=Math.max(0,Math.min(1,(t-a)/(b-a)));e.style.transform=`scale(${lerp(z0,z1,p)}) translateX(${lerp(x0,x1,p)}px)`;}
+function pop(id,t0,t,mode,base){const e=$(id);const p=B((t-t0)/.35);const pc=Math.min(Math.max(p,0),1);e.style.opacity=Math.min(1,Math.max(0,p*1.6));
+ if(mode=='stamp')e.style.transform=`rotate(-12deg) scale(${2.4-1.4*pc})`;else if(mode=='slam')e.style.transform=`scale(${1.6-0.6*pc})`;else e.style.transform=(base||'')+` translateY(${(1-pc)*60}px) rotate(${(1-pc)*-3}deg)`;}
+function hide(...ids){ids.forEach(i=>$(i).style.opacity=0)}
+
+const SRC=[[9.9,24.3,'Source: Cigar Aficionado, "The Making of Montecristo" (2025)'],[24.3,29.7,'Source: Menendez v. Faber, Coe & Gregg (S.D.N.Y., 14 June 1972)'],[29.7,36.2,'Source: Cigar Aficionado (2025)'],[37.6,57.8,'Source: Cigar Aficionado, "The Montecristo War" (1993)'],[57.8,68.9,'Sources: Cigar Aficionado (2008, 2019)'],[68.9,79.9,'Sources: Cigar Aficionado (April 2020); halfwheel (Dec 2025)'],[79.9,85.3,'Sources: Habanos; Cigar Aficionado (2025); halfwheel (Dec 2025)']];
+function g(id,a,b,t){$(id).style.opacity=(t>=a&&t<b)?1:0;}
+function render(t){
+ caption(t,85.3); $('cap').style.opacity=(t<4.3||(t>=6.5&&t<9.9)||(t>=51.8&&t<57.8)||(t>=36.2&&t<37.6)||t>=85.3)?0:1;
+ const s=SRC.find(([a,b])=>t>=a&&t<b);$('src').textContent=s?s[2]:'';
+ g('s1',-1,4.3,t);kb('s1',0,4.3,t,1.08,1.03,0,0);$('hk').style.opacity=1;$('hk').style.transform='none';
+ g('a1',4.3,6.5,t); g('dz',6.5,9.9,t);
+ {const k=Math.max(0,Math.min(1,(t-6.5)/0.3));const f=$('fold');f.style.opacity=k>0?1:0;f.style.transform=`translateY(${(1-k)*-500}px) rotate(${(1-k)*-8+2}deg) scale(${1+(1-k)*0.15+(t-6.5)*0.01})`;}
+ pop('st35',7.2,t,'stamp');
+ g('s2',9.9,16.6,t);kb('s2',9.9,16.6,t,1.03,1.14,0,-20);pop('book',10.0,t,'slam');pop('upm',14.5,t);
+ show('s3',16.6,24.3,t);kb('s3',16.6,24.3,t,1.03,1.14,-20,0);pop('st60',16.8,t,'stamp');pop('all',20.5,t,'slam');pop('fam',22.9,t);
+ show('s4',24.3,29.7,t);kb('s4',24.3,29.7,t,1.03,1.12,0,-20);pop('st72',24.6,t,'stamp');pop('crt',25.8,t);
+ show('s5',29.7,36.2,t);kb('s5',29.7,36.2,t,1.03,1.12,-20,0);pop('con',30.3,t);
+ g('a2',36.2,37.6,t);pop('strange',36.3,t,'slam');
+ show('s6',37.6,51.8,t);kb('s6',37.6,51.8,t,1.03,1.16,0,-20);pop('st91',37.7,t,'stamp');pop('ten',40.6,t,'slam');pop('ex',44.5,t);if(t>=48.8)$('ex').style.opacity=0;
+ pop('l1',48.9,t);pop('l2',50.4,t);
+ show('s7',51.8,57.8,t);kb('s7',51.8,57.8,t,1.02,1.08,0,0);pop('quote',51.9,t,'slam');
+ show('s8',57.8,68.9,t);kb('s8',57.8,68.9,t,1.03,1.14,-20,0);pop('st99',57.9,t,'stamp');pop('alt',59.0,t);pop('hab',65.1,t,'slam');
+ show('s9',68.9,79.9,t);kb('s9',68.9,79.9,t,1.03,1.14,0,-20);pop('one',68.95,t,'slam');pop('s20',71.6,t);pop('s25',76.0,t);
+ show('s10',79.9,85.3,t);kb('s10',79.9,85.3,t,1.02,1.1,0,-20);pop('today',80.0,t,'slam');pop('m1',80.8,t);pop('m2',82.5,t);
+ g('a3',85.3,88.6,t);pop('end1',85.4,t,'slam');
+ $('end').style.opacity=0;
+}
+render(0);
+</script></body></html>
