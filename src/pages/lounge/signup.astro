@@ -123,6 +123,18 @@ import PaperLayout from "../../layouts/PaperLayout.astro";
         if (res?.user && Array.isArray((res.user as any).identities) && (res.user as any).identities.length === 0) {
           throw new Error("That email is already a member. Sign in instead — or use \"Forgot / no password?\" on the sign-in page to set a password.");
         }
+        // The newsletter box used to be saved only in Supabase metadata, so those
+        // people never reached MailerLite. Send them to the same form endpoint
+        // the site's signup forms use (MailerLite then handles opt-in).
+        if (data.get("newsletter")) {
+          try {
+            const fd = new FormData();
+            fd.append("fields[email]", email);
+            fd.append("ml-submit", "1");
+            fd.append("anticsrf", "true");
+            await fetch("https://assets.mailerlite.com/jsonp/2332920/forms/187086229900100777/subscribe", { method: "POST", body: fd });
+          } catch {}
+        }
         if (res?.session) {
           // Email confirmation is off: signed in already.
           window.location.href = "/lounge/app/";
