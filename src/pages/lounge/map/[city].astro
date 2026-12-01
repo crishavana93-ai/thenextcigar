@@ -34,8 +34,13 @@ const fmtDate = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en
 const SELLS = new Set<Venue["type"]>(["retailer", "casadelhabano"]);
 const site = (v: Venue) => (SELLS.has(v.type) ? "" : v.website || "");
 const payload = rooms.map((v) => [v.slug, v.name, v.address || "", v.lat, v.lng, v.type, site(v)]);
-const title = `Cigar lounges and shops in ${city} — ${rooms.length} rooms on the Lounge map · The Next Cigar`;
-const desc = `Cigar lounges and venues in ${city}, ${country}: ${nCdh ? `${nCdh} Casa${nCdh > 1 ? "s" : ""} del Habano, ` : ""}${nLounge} lounge${nLounge === 1 ? "" : "s"} and ${nShop} shop${nShop === 1 ? "" : "s"}, with addresses and directions. Members see who is smoking there tonight.`;
+// Titles kept under ~62 characters so Google shows them whole (Dec 2026: these
+// pages had 27.8k impressions in 28 days but a 1.3% click rate).
+const yr = new Date().getFullYear();
+const nPlaces = `${rooms.length} ${rooms.length === 1 ? "Place" : "Places"}`;
+const kind = nCdh + nLounge > 0 ? (nShop > 0 ? "Cigar Lounges & Shops" : "Cigar Lounges") : "Cigar Shops";
+const title = `${kind} in ${city}: ${nPlaces}, Mapped (${yr})`;
+const desc = `Cigar lounges and venues in ${city}, ${country}: ${nCdh ? `${nCdh} Casa${nCdh > 1 ? "s" : ""} del Habano, ` : ""}${nLounge} lounge${nLounge === 1 ? "" : "s"} and ${nShop} shop${nShop === 1 ? "" : "s"}, with addresses, all on one map. Opening hours and rules change, so check before you go.`;
 const itemList = {
   "@type": "ItemList",
   name: `Cigar lounges and shops in ${city}`, url: `https://thenextcigar.com/lounge/map/${citySlug(city, country)}/`,
