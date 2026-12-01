@@ -40,6 +40,7 @@ const id = `sf-${src}`;
       msg.textContent = "";
       const fd = new FormData();
       fd.append("fields[email]", email);
+      fd.append("fields[signup_source]", form.dataset.src || "form");
       fd.append("ml-submit", "1");
       fd.append("anticsrf", "true");
       try {

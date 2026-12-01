@@ -1,20 +1,17 @@
 ---
 import PaperLayout from "../layouts/PaperLayout.astro";
+import SubscribeForm from "../components/SubscribeForm.astro";
 /** /subscribe/
- *  The only page on the paper that loads a third-party script (the MailerLite form). */
+ *  Uses the site's own SubscribeForm (posts to MailerLite), so the page carries
+ *  The Monday File name instead of MailerLite's old "The Dispatch" form. */
 ---
 <PaperLayout title="The Monday File · The Next Cigar" description="The business of cigars, every Monday: who owns what, the courts, the taxes and the numbers. Free, every line sourced." section="about" compact={true}>
   <div class="dateline"><h1>The Monday File <em>— the business of cigars, every Monday.</em></h1><p class="st">Free · 21+ · unsubscribe in one click</p></div>
   <div class="front">
     <section style="grid-column:1 / span 2;border-right:1px solid var(--rule);padding-left:0">
       <div class="prose" style="max-width:none"><p>Every Monday morning: one story from the business side of cigars, the week's ownership deals, court rulings and tax changes in sixty seconds, and one chart. Every line sourced. We don't email cigar prices, offers or new releases. We never sell or share the address. <a href="/monday-file/">Past files</a>.</p></div>
-      <link rel="preconnect" href="https://assets.mailerlite.com" />
-      <div class="ml-embedded" data-form="Xn19hv" style="max-width:520px;margin:22px 0"></div>
+      <div style="max-width:520px;margin:22px 0"><SubscribeForm src="subscribe-page" /></div>
       <noscript><p class="note">The signup form needs JavaScript. Or write to <a href="mailto:contact@thenextcigar.com?subject=Subscribe">contact@thenextcigar.com</a> with "Subscribe" and we'll add you by hand.</p></noscript>
-      <script is:inline>
-        (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
-        ml('account', '2332920');
-      </script>
     </section>
     <aside class="rail">
       <div class="rulehead"><h2>Rather not?</h2></div>

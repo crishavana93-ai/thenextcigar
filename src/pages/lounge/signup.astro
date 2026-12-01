@@ -130,6 +130,7 @@ import PaperLayout from "../../layouts/PaperLayout.astro";
           try {
             const fd = new FormData();
             fd.append("fields[email]", email);
+            fd.append("fields[signup_source]", "lounge");
             fd.append("ml-submit", "1");
             fd.append("anticsrf", "true");
             await fetch("https://assets.mailerlite.com/jsonp/2332920/forms/187086229900100777/subscribe", { method: "POST", body: fd });
