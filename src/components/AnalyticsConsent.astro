@@ -1,0 +1,53 @@
+---
+/** Google Analytics 4, consent first (Dec 2026).
+ *  Nothing from Google loads until the reader presses "Accept". "No thanks" is as
+ *  easy as "Accept" and is remembered; either choice is asked again after 12 months.
+ *  /privacy/ has a button that calls window.tncConsentReset() to change it.
+ *  Ads cookies stay denied even after "Accept": we only count visits. */
+const GA_ID = "G-0PTNJH3707";
+---
+<div id="tnc-consent" class="tnc-consent" role="dialog" aria-live="polite" aria-label="Analytics choice" hidden>
+  <p>May we count your visit with Google Analytics? It sets cookies so we can see which pages and sources work. No ads, and we never sell data. <a href="/privacy/#analytics">Details</a></p>
+  <div class="tnc-consent__btns">
+    <button type="button" data-c="denied">No thanks</button>
+    <button type="button" data-c="granted">Accept</button>
+  </div>
+</div>
+<script is:inline define:vars={{ GA_ID }}>
+  (function () {
+    var KEY = "tnc_consent_v1", MAX = 365 * 864e5;
+    function read() { try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && Date.now() - v.t < MAX) return v.c; } catch (e) {} return null; }
+    function save(c) { try { localStorage.setItem(KEY, JSON.stringify({ c: c, t: Date.now() })); } catch (e) {} }
+    function load() {
+      if (window.__tncGa) return; window.__tncGa = 1;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+      gtag("js", new Date());
+      gtag("config", GA_ID);
+      var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID; document.head.appendChild(s);
+    }
+    function box() { return document.getElementById("tnc-consent"); }
+    function ask() { var b = box(); if (b) b.hidden = false; }
+    window.tncConsentReset = function () { try { localStorage.removeItem(KEY); } catch (e) {} ask(); };
+    function init() {
+      var b = box(); if (!b || b.dataset.bound) return; b.dataset.bound = "1";
+      b.addEventListener("click", function (e) {
+        var c = e.target && e.target.getAttribute && e.target.getAttribute("data-c"); if (!c) return;
+        save(c); b.hidden = true; if (c === "granted") load();
+      });
+      var c = read();
+      if (c === "granted") load(); else if (c !== "denied") ask();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+</script>
+<style>
+  .tnc-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#F7F3EA;color:#151311;border:1.5px solid #151311;box-shadow:6px 6px 0 #151311;padding:14px 16px;font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .tnc-consent[hidden]{display:none}
+  .tnc-consent p{margin:0 0 10px}
+  .tnc-consent a{color:inherit;text-decoration:underline}
+  .tnc-consent__btns{display:flex;gap:8px}
+  .tnc-consent__btns button{flex:1;min-height:44px;border:1.5px solid #151311;background:#fff;color:#151311;font:600 13px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+  .tnc-consent__btns button:hover{background:#151311;color:#F7F3EA}
+</style>
