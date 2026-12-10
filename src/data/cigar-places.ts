@@ -707,6 +707,52 @@ export const places: CigarPlace[] = [
     lng: 139.7591,
     note: "Imperial Hotel's smoking salon. Smoking permitted indoors, curated selection from Arturo Fuente and Davidoff.",
   },
+  // ─── CAIRO ──────────────────────────────────────────────────────────────
+  {
+    slug: "il-salone-cairo",
+    name: "il Salone Cigar Lounge",
+    type: "lounge",
+    city: "Cairo",
+    country: "Egypt",
+    address: "5 Ibrahim Naguib Street, Garden City, Cairo (by reservation)",
+    lat: 30.0382,
+    lng: 31.2334,
+    website: "https://www.instagram.com/ilsalonecigaregypt/",
+  },
+  {
+    slug: "1897-bar-cigar-lounge-kempinski-palace-cairo",
+    name: "1897 Bar & Cigar Lounge, Kempinski Palace Cairo",
+    type: "lounge",
+    city: "Cairo",
+    country: "Egypt",
+    address: "Kempinski Palace Cairo, First Settlement, New Cairo 11477",
+    lat: 30.0604,
+    lng: 31.419,
+    website: "https://www.kempinski.com/en/kempinski-palace-cairo/restaurants-bars/1897-bar-cigar-lounge",
+  },
+  {
+    slug: "cigar-lounge-hilton-cairo-heliopolis",
+    name: "Cigar Lounge, Hilton Cairo Heliopolis",
+    type: "lounge",
+    city: "Cairo",
+    country: "Egypt",
+    address: "Hilton Cairo Heliopolis, El-Orouba, Qism El-Nozha, Cairo",
+    lat: 30.1068,
+    lng: 31.3646,
+    website: "https://www.hilton.com/en/hotels/caihehi-hilton-cairo-heliopolis/dining/",
+  },
+  {
+    slug: "billiard-bar-cairo-marriott-zamalek",
+    name: "Billiard Bar, Cairo Marriott Hotel",
+    type: "lounge",
+    city: "Cairo",
+    country: "Egypt",
+    address: "Cairo Marriott Hotel, 16 Saray El Gezira Street, Zamalek, Cairo",
+    lat: 30.0571,
+    lng: 31.2251,
+    website: "https://www.marriott.com/en-us/hotels/caieg-cairo-marriott-hotel-and-omar-khayyam-casino/dining/",
+  },
+
 ];
 
 /**
