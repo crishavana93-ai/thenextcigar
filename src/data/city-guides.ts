@@ -313,7 +313,7 @@ export const CITY_GUIDES: Record<string, CityGuide> = {
       {
         h: "The rooms on this page",
         body: `<ul>
-<li><b>il Salone Cigar Lounge, Garden City.</b> A private cigar lounge inside Casa di Vici, 5 Ibrahim Naguib Street, by reservation, according to its Instagram profile and its founder. Mahmoud Baiomy, who says he founded it, told us in December 2026 that it is in its soft-opening phase.</li>
+<li><b>il Salone Cigar Lounge, Garden City.</b> A private cigar lounge at 5 Ibrahim Naguib Street, by reservation, according to its Instagram profile and its founder, Mahmoud, who told us in December 2026 that it is in its soft-opening phase. He describes it as a place for cigars, specialty teas, coffee, music and art.</li>
 <li><b>1897 Bar &amp; Cigar Lounge, Kempinski Palace Cairo, New Cairo.</b> The hotel's bar and cigar lounge overlooks the palace courtyard. Open daily 18:00 to 01:00; dress code smart casual. The hotel, formerly Royal Maxim Palace Kempinski, announced in July 2026 that a renovation would start in the second half of the year, so check before you go.</li>
 <li><b>Cigar Lounge, Hilton Cairo Heliopolis.</b> Open daily 19:00 to 01:00, according to the hotel's dining page.</li>
 <li><b>Billiard Bar, Cairo Marriott Hotel, Zamalek.</b> The hotel describes it as a cigar lounge and restaurant, open daily 18:00 to 02:00.</li>
