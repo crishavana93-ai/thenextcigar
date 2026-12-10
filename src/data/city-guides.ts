@@ -306,4 +306,42 @@ export const CITY_GUIDES: Record<string, CityGuide> = {
       { label: "Hong Kong Government press release, 19 Sep 2025", url: "https://www.info.gov.hk/gia/general/202509/19/P2025091900335p.htm" },
     ],
   },
+  cairo: {
+    updated: "2026-12-10",
+    lede: "Cairo's cigar rooms are mostly hotel lounges, plus one new private lounge in Garden City. Egypt's smoking law bans smoking in government offices, schools, health facilities and sports and social clubs. For bars and hotels, check each venue's own rules before you go.",
+    sections: [
+      {
+        h: "The rooms on this page",
+        body: `<ul>
+<li><b>il Salone Cigar Lounge, Garden City.</b> A private cigar lounge inside Casa di Vici, 5 Ibrahim Naguib Street, by reservation, according to its Instagram profile and its founder. Mahmoud Baiomy, who says he founded it, told us in December 2026 that it is in its soft-opening phase.</li>
+<li><b>1897 Bar &amp; Cigar Lounge, Kempinski Palace Cairo, New Cairo.</b> The hotel's bar and cigar lounge overlooks the palace courtyard. Open daily 18:00 to 01:00; dress code smart casual. The hotel, formerly Royal Maxim Palace Kempinski, announced in July 2026 that a renovation would start in the second half of the year, so check before you go.</li>
+<li><b>Cigar Lounge, Hilton Cairo Heliopolis.</b> Open daily 19:00 to 01:00, according to the hotel's dining page.</li>
+<li><b>Billiard Bar, Cairo Marriott Hotel, Zamalek.</b> The hotel describes it as a cigar lounge and restaurant, open daily 18:00 to 02:00.</li>
+</ul>
+<p>Older guides also list cigar rooms at the JW Marriott, the Kempinski Nile and the two Four Seasons hotels. The hotels' own pages no longer mention cigars there, so we have left them off until we can confirm them.</p>`,
+      },
+      {
+        h: "The rules in Egypt",
+        body: `<p>Law No. 52 of 1981, as amended by Law No. 154 of 2007, bans smoking in health and educational facilities, government offices, sports and social clubs, youth centres and any other place the health minister designates. According to a January 2026 press summary of the law, managers who allow it face fines of EGP 1,000 to 20,000, and smokers EGP 50 to 100.</p>
+<p>The Environment Law (No. 4 of 1994) limits smoking to designated areas in certain enclosed establishments. A 2022 summary of Egypt's laws by the Campaign for Tobacco-Free Kids lists restaurants, bars and hotel public areas as not restricted. Buses, trains, taxis and planes are smoke-free.</p>
+<p><b>Age:</b> selling tobacco to anyone under 18 is banned.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Can you smoke a cigar indoors in Cairo?", a: "Not in government offices, schools, health facilities, sports and social clubs or youth centres, where Egyptian law bans it. According to a 2022 summary of Egypt's laws, bars, restaurants and hotel public areas are not restricted by the national law, so the venue's own rules decide." },
+      { q: "Where are Cairo's cigar lounges?", a: "On this page: il Salone in Garden City (by reservation), the 1897 Bar & Cigar Lounge at Kempinski Palace Cairo in New Cairo, the Cigar Lounge at Hilton Cairo Heliopolis and the Billiard Bar at the Cairo Marriott in Zamalek." },
+      { q: "What is the smoking age in Egypt?", a: "Tobacco may not be sold to anyone under 18." },
+    ],
+    sources: [
+      { label: "Kempinski: 1897 Bar & Cigar Lounge", url: "https://www.kempinski.com/en/kempinski-palace-cairo/restaurants-bars/1897-bar-cigar-lounge" },
+      { label: "Kempinski Palace Cairo: location", url: "https://www.kempinski.com/en/kempinski-palace-cairo/overview/hotel-information/location" },
+      { label: "Hospitality Net: Royal Maxim Palace Kempinski becomes Kempinski Palace Cairo (20 Jul 2026)", url: "https://www.hospitalitynet.org/announcement/41014795/royal-maxim-palace-kempinski-unveils-new-name-as-kempinski-palace-cairo-and-announces-landmark-transformation" },
+      { label: "Hilton Cairo Heliopolis: dining", url: "https://www.hilton.com/en/hotels/caihehi-hilton-cairo-heliopolis/dining/" },
+      { label: "Cairo Marriott Hotel: dining", url: "https://www.marriott.com/en-us/hotels/caieg-cairo-marriott-hotel-and-omar-khayyam-casino/dining/" },
+      { label: "il Salone Cigar Lounge on Instagram", url: "https://www.instagram.com/ilsalonecigaregypt/" },
+      { label: "Egypt Today: penalties under the smoking law (26 Jan 2026)", url: "https://www.egypttoday.com/Article/1/144688/Egyptian-law-sets-penalties-for-smoking-in-government-facilities-strengthens" },
+      { label: "Tobacco Control Laws: Egypt smoke-free summary (2022)", url: "https://www.tobaccocontrollaws.org/legislation/egypt/smoke-free" },
+      { label: "Cairo Governorate: tobacco rules and the under-18 sales ban (2025)", url: "https://cairo.gov.eg/en/news/news-eng/2025/db66f8aeb8d84d38a362cb31a1b67fe3" },
+    ],
+  },
 };
