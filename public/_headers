@@ -14,3 +14,8 @@ https://:project.pages.dev/*
 
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# Downloadable files (the free PDF): keep them out of search so Google sends
+# people to the landing page, where they sign up, not straight to the file.
+/downloads/*
+  X-Robots-Tag: noindex

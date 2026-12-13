@@ -136,3 +136,14 @@ https://lounge.thenextcigar.com/member/         /lounge/app/member/           20
 # Short links used in reel captions and YouTube descriptions
 /montecristo  /blog/who-owns-montecristo/ 301
 /montecristo/ /blog/who-owns-montecristo/ 301
+
+# Old shop product pages Google still requests (Search Console 404 report, 13 Dec 2026)
+/shop/travel-humidor-ten-cigars-with-cutters/     /shop/ 301
+/shop/leather-four-cigar-case-with-tool-pockets/  /shop/ 301
+/shop/leather-zip-cigar-travel-wallet/            /shop/ 301
+/shop/jobon-triple-flame-torch-lighter/           /shop/ 301
+/shop/two-way-humidity-control-packs/             /shop/ 301
+/shop/spring-scissor-cigar-cutter/                /shop/ 301
+/shop/spanish-cedar-sheets-10pack/                /shop/ 301
+/shop/four-in-one-v-cutter-multitool/             /shop/ 301
+/shop/stainless-cigar-cutter/                     /shop/ 301
