@@ -3,15 +3,15 @@
  *  the /subscribe/ embed uses), so article pages load no third-party script.
  *  Without JavaScript the form falls back to /subscribe/.
  *  `src` labels where the signup happened (box, slide) for the success beacon. */
-interface Props { src?: string; dark?: boolean }
-const { src = "box", dark = false } = Astro.props;
+interface Props { src?: string; dark?: boolean; cta?: string; file?: string; fileName?: string }
+const { src = "box", dark = false, cta = "Subscribe", file, fileName = "the PDF" } = Astro.props;
 const id = `sf-${src}`;
 ---
-<form class:list={["sf", { "sf--dark": dark }]} action="/subscribe/" method="get" data-ml data-src={src} novalidate>
+<form class:list={["sf", { "sf--dark": dark }]} action="/subscribe/" method="get" data-ml data-src={src} data-file={file} data-file-name={fileName} data-cta={cta} novalidate>
   <label class="sf-sr" for={id}>Your email address</label>
   <div class="sf-row">
     <input id={id} class="sf-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Your email" />
-    <button class="sf-btn" type="submit">Subscribe</button>
+    <button class="sf-btn" type="submit">{cta}</button>
   </div>
   <label class="sf-age"><input class="sf-18" type="checkbox" name="age18" required /> <span>I'm 18 or older. One email a week, business news only; we don't sell tobacco. Unsubscribe in one click. <a href="/privacy/">Privacy</a></span></label>
   <p class="sf-msg" role="status" aria-live="polite"></p>
@@ -56,7 +56,13 @@ const id = `sf-${src}`;
         if (!r.ok || !j.success) throw new Error("rejected");
         try { localStorage.setItem(OK_KEY, String(Date.now())); } catch {}
         form.classList.add("is-done");
-        form.innerHTML = '<p class="sf-done">Almost there: check your inbox and click the link to confirm. Not there? Look in spam.</p>';
+        const file = form.dataset.file;
+        if (file) {
+          const name = form.dataset.fileName || "the PDF";
+          form.innerHTML = '<p class="sf-done">Done. Here is your file:</p><a class="sf-file" href="' + file + '" target="_blank" rel="noopener" download>Download ' + name + ' (PDF)</a><p class="sf-next">One more step for The Monday File: check your inbox and click the confirm link. Not there? Look in spam.</p>';
+        } else {
+          form.innerHTML = '<p class="sf-done">Almost there: check your inbox and click the link to confirm. Not there? Look in spam.</p>';
+        }
         try {
           const b = JSON.stringify({ host: "signup." + (form.dataset.src || "form"), page: location.pathname });
           navigator.sendBeacon?.("/api/out", new Blob([b], { type: "application/json" }));
@@ -64,7 +70,7 @@ const id = `sf-${src}`;
         document.dispatchEvent(new CustomEvent("tnc:subscribed"));
       } catch {
         btn.disabled = false;
-        btn.textContent = "Subscribe";
+        btn.textContent = form.dataset.cta || "Subscribe";
         msg.innerHTML = 'Something went wrong. Try again, or use the <a href="/subscribe/">signup page</a>.';
       }
     });
@@ -92,12 +98,15 @@ const id = `sf-${src}`;
   .sf--dark .sf-age input{accent-color:var(--paper)}
   .sf-msg{margin:8px 0 0;min-height:1em;font:400 13px/1.35 var(--sans);color:var(--ox)}
   .sf-msg:empty{display:none}
-  .sf-done{margin:0;font:400 italic 17px/1.4 var(--serif);color:var(--ink)}
+  .sf :global(.sf-done){margin:0;font:400 italic 17px/1.4 var(--serif);color:var(--ink)}
+  .sf :global(.sf-file){display:block;margin:12px 0;padding:14px 18px;background:var(--ink);color:var(--paper);font:600 13px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;text-align:center}
+  .sf :global(.sf-file:hover){background:var(--ox)}
+  .sf :global(.sf-next){margin:0;font:400 14px/1.45 var(--sans);color:var(--mute)}
   .sf--dark .sf-row{border-color:var(--paper)}
   .sf--dark .sf-in{color:var(--paper)}
   .sf--dark .sf-in::placeholder{color:#9A958A}
   .sf--dark .sf-btn{background:var(--paper);color:var(--ink)}
   .sf--dark .sf-btn:hover{background:#C9A36A}
-  .sf--dark .sf-done{color:var(--paper)}
+  .sf--dark :global(.sf-done){color:var(--paper)}
   .sf--dark .sf-msg{color:#E08A84}
 </style>

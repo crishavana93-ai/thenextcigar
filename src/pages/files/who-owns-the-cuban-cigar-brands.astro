@@ -3,50 +3,73 @@ import PaperLayout from "../../layouts/PaperLayout.astro";
 import SubscribeForm from "../../components/SubscribeForm.astro";
 /** /files/who-owns-the-cuban-cigar-brands/
  *  Landing page for the first Monday File data file (lead magnet).
- *  The PDF is sent in the welcome email and linked on the confirmation page,
- *  so everyone who confirms gets it. No price ticker on this page (noEar):
- *  brand names appear here only as ownership reporting. */
+ *  Offer first: free PDF in exchange for an email. The download link appears
+ *  as soon as the form is sent; confirming the email starts The Monday File.
+ *  No price ticker on this page (noEar): brand names appear only as ownership reporting. */
+const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
 ---
 <PaperLayout
-  title="Who owns the Cuban cigar brands? · A free data file · The Next Cigar"
-  description="Nine Havana names, who controls them in Cuba and who holds the same names in the United States. Checked against US trademark records. Free with The Monday File."
+  title="Free PDF: Who owns the Cuban cigar brands? · The Next Cigar"
+  description="Free 10-page PDF: nine Havana cigar names, who controls them in Cuba and who holds the same names in the United States, checked against US trademark records."
   image="/downloads/who-owns-the-cuban-cigar-brands-og.jpg"
   section="none"
   compact={true}
   noEar={true}
 >
-  <div class="dateline"><h1>Same name. <em>Two owners.</em></h1><p class="st">A free data file · 10 pages · December 2026</p></div>
-  <div class="front">
-    <section class="lm-main">
-      <div class="prose" style="max-width:none">
-        <p class="lm-lede">Who owns the Cuban cigar brands? Nine Havana names, who controls them in Cuba and who holds the very same names in the United States, checked line by line against US trademark records.</p>
-        <ul class="lm-list">
-          <li><b>The two-sided map.</b> Habanos S.A. on one side, two American trademark owners on the other, and who is behind each.</li>
-          <li><b>The table.</b> Nine names, US registration numbers and dates, and the three registrations older than the Revolution.</li>
-          <li><b>Cohiba in court.</b> The 29-year fight, from the 1997 lawsuit to the appeal argued in September 2026.</li>
-          <li><b>Every source.</b> USPTO records, court decisions and reporting, listed so you can check us.</li>
-        </ul>
-        <p>It's free when you subscribe to The Monday File: one email a week on who owns what, the courts, the taxes and the numbers. Confirm your address and the file arrives in your inbox.</p>
+  <div class="lm">
+    <div class="lm-copy">
+      <p class="lm-kick">Free PDF · 10 pages · December 2026</p>
+      <h1 class="lm-h1">Who owns the Cuban cigar brands?</h1>
+      <p class="lm-lede">Cohiba, Montecristo, Partagás and six more: who controls each name in Cuba, and who owns the very same name in the United States. Every line checked against US trademark records.</p>
+
+      <div class="lm-box">
+        <p class="lm-boxhead">Get the PDF free</p>
+        <ol class="lm-steps">
+          <li><b>Enter your email</b> and tick the 18+ box.</li>
+          <li><b>Download the PDF</b> straight away. The button appears right here.</li>
+          <li><b>Confirm your email</b> to get The Monday File: one short email every Monday on the business of cigars.</li>
+        </ol>
+        <SubscribeForm src="file-cuban-brands" cta="Send me the PDF" file={PDF} fileName="Who owns the Cuban cigar brands?" />
       </div>
-      <div class="lm-form"><SubscribeForm src="file-cuban-brands" /></div>
-      <p class="note">We don't email cigar prices, offers or new releases, and we never share your address. Information, not advertising.</p>
-    </section>
-    <aside class="lm-pages" aria-label="Pages from the file">
-      <img src="/downloads/who-owns-the-cuban-cigar-brands-preview.jpg" alt="Three pages from the file: the cover, the two-sided ownership map and the table of nine brand names with their US trademark owners." width="900" height="1120" loading="eager" />
-    </aside>
+      <p class="lm-fine">Free. Unsubscribe in one click. We don't email cigar prices, offers or new releases, and we never share your address. Information, not advertising.</p>
+    </div>
+    <figure class="lm-pages">
+      <img src="/downloads/who-owns-the-cuban-cigar-brands-preview.jpg" alt="The cover and two inside pages of the PDF: the two-sided ownership map and the table of nine brand names with their US trademark owners." width="900" height="1120" loading="eager" />
+    </figure>
   </div>
+
+  <section class="lm-inside" aria-labelledby="inside">
+    <h2 id="inside">What's inside</h2>
+    <ul>
+      <li><b>The two-sided map.</b> Habanos S.A. on one side, the two American trademark owners on the other, and who is behind each.</li>
+      <li><b>The table.</b> Nine names with their US registration numbers and dates, including three registrations older than the Cuban Revolution.</li>
+      <li><b>Brand by brand.</b> How each name crossed the Florida Straits after 1960.</li>
+      <li><b>Cohiba in court.</b> The 29-year fight, from the 1997 lawsuit to the appeal argued in September 2026.</li>
+      <li><b>Every source.</b> USPTO records, court decisions and reporting, listed so you can check us.</li>
+    </ul>
+  </section>
 </PaperLayout>
 
 <style>
-  .lm-main{grid-column:1 / span 2;border-right:1px solid var(--rule);padding-left:0}
-  .lm-lede{font:400 21px/1.45 var(--serif);margin-bottom:18px}
-  .lm-list{list-style:none;padding:0;margin:0 0 18px}
-  .lm-list li{padding:10px 0;border-top:1px solid var(--rule)}
-  .lm-list li:last-child{border-bottom:1px solid var(--rule)}
-  .lm-form{max-width:520px;margin:22px 0 10px}
+  .lm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start;padding:28px 0 36px;border-bottom:1px solid var(--rule)}
+  .lm-kick{margin:0 0 10px;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ox)}
+  .lm-h1{margin:0 0 16px;font:500 clamp(36px,5vw,60px)/1.03 var(--serif);letter-spacing:-.015em}
+  .lm-lede{margin:0 0 24px;font:400 20px/1.45 var(--serif);max-width:38em}
+  .lm-box{border:1.5px solid var(--ink);padding:22px 22px 20px;background:#fff8}
+  .lm-boxhead{margin:0 0 12px;font:500 24px/1.1 var(--serif)}
+  .lm-steps{margin:0 0 18px;padding-left:22px;font:400 15px/1.5 var(--sans)}
+  .lm-steps li{margin-bottom:6px}
+  .lm-box :global(.sf){margin:0;max-width:none}
+  .lm-fine{margin:12px 0 0;font:400 italic 14px/1.45 var(--serif);color:var(--mute)}
+  .lm-pages{margin:0}
   .lm-pages img{width:100%;height:auto;display:block}
+  .lm-inside{padding:28px 0 8px;max-width:760px}
+  .lm-inside h2{margin:0 0 10px;font:500 28px/1.1 var(--serif)}
+  .lm-inside ul{list-style:none;padding:0;margin:0}
+  .lm-inside li{padding:12px 0;border-top:1px solid var(--rule);font:400 18px/1.45 var(--serif)}
   @media (max-width: 860px){
-    .lm-main{grid-column:auto;border-right:0}
-    .lm-pages{margin-top:24px}
+    .lm{grid-template-columns:1fr;gap:24px;padding-top:18px}
+    .lm-pages{max-width:420px}
+    .lm-box{padding:18px 16px}
   }
 </style>
