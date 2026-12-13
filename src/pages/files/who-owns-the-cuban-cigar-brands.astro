@@ -1,0 +1,52 @@
+---
+import PaperLayout from "../../layouts/PaperLayout.astro";
+import SubscribeForm from "../../components/SubscribeForm.astro";
+/** /files/who-owns-the-cuban-cigar-brands/
+ *  Landing page for the first Monday File data file (lead magnet).
+ *  The PDF is sent in the welcome email and linked on the confirmation page,
+ *  so everyone who confirms gets it. No price ticker on this page (noEar):
+ *  brand names appear here only as ownership reporting. */
+---
+<PaperLayout
+  title="Who owns the Cuban cigar brands? · A free data file · The Next Cigar"
+  description="Nine Havana names, who controls them in Cuba and who holds the same names in the United States. Checked against US trademark records. Free with The Monday File."
+  image="/downloads/who-owns-the-cuban-cigar-brands-og.jpg"
+  section="none"
+  compact={true}
+  noEar={true}
+>
+  <div class="dateline"><h1>Same name. <em>Two owners.</em></h1><p class="st">A free data file · 10 pages · December 2026</p></div>
+  <div class="front">
+    <section class="lm-main">
+      <div class="prose" style="max-width:none">
+        <p class="lm-lede">Who owns the Cuban cigar brands? Nine Havana names, who controls them in Cuba and who holds the very same names in the United States, checked line by line against US trademark records.</p>
+        <ul class="lm-list">
+          <li><b>The two-sided map.</b> Habanos S.A. on one side, two American trademark owners on the other, and who is behind each.</li>
+          <li><b>The table.</b> Nine names, US registration numbers and dates, and the three registrations older than the Revolution.</li>
+          <li><b>Cohiba in court.</b> The 29-year fight, from the 1997 lawsuit to the appeal argued in September 2026.</li>
+          <li><b>Every source.</b> USPTO records, court decisions and reporting, listed so you can check us.</li>
+        </ul>
+        <p>It's free when you subscribe to The Monday File: one email a week on who owns what, the courts, the taxes and the numbers. Confirm your address and the file arrives in your inbox.</p>
+      </div>
+      <div class="lm-form"><SubscribeForm src="file-cuban-brands" /></div>
+      <p class="note">We don't email cigar prices, offers or new releases, and we never share your address. Information, not advertising.</p>
+    </section>
+    <aside class="lm-pages" aria-label="Pages from the file">
+      <img src="/downloads/who-owns-the-cuban-cigar-brands-preview.jpg" alt="Three pages from the file: the cover, the two-sided ownership map and the table of nine brand names with their US trademark owners." width="900" height="1120" loading="eager" />
+    </aside>
+  </div>
+</PaperLayout>
+
+<style>
+  .lm-main{grid-column:1 / span 2;border-right:1px solid var(--rule);padding-left:0}
+  .lm-lede{font:400 21px/1.45 var(--serif);margin-bottom:18px}
+  .lm-list{list-style:none;padding:0;margin:0 0 18px}
+  .lm-list li{padding:10px 0;border-top:1px solid var(--rule)}
+  .lm-list li:last-child{border-bottom:1px solid var(--rule)}
+  .lm-form{max-width:520px;margin:22px 0 10px}
+  .lm-pages img{width:100%;height:auto;display:block}
+  @media (max-width: 860px){
+    .lm-main{grid-column:auto;border-right:0}
+    .lm-pages{margin-top:24px}
+  }
+</style>
