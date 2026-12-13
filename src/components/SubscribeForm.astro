@@ -13,6 +13,7 @@ const id = `sf-${src}`;
     <input id={id} class="sf-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Your email" />
     <button class="sf-btn" type="submit">Subscribe</button>
   </div>
+  <label class="sf-age"><input class="sf-18" type="checkbox" name="age18" required /> <span>I'm 18 or older. One email a week, business news only; we don't sell tobacco. Unsubscribe in one click. <a href="/privacy/">Privacy</a></span></label>
   <p class="sf-msg" role="status" aria-live="polite"></p>
 </form>
 
@@ -26,6 +27,7 @@ const id = `sf-${src}`;
     const input = form.querySelector<HTMLInputElement>(".sf-in")!;
     const btn = form.querySelector<HTMLButtonElement>(".sf-btn")!;
     const msg = form.querySelector<HTMLElement>(".sf-msg")!;
+    const age = form.querySelector<HTMLInputElement>(".sf-18");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -33,6 +35,11 @@ const id = `sf-${src}`;
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         msg.textContent = "That doesn't look like an email address.";
         input.focus();
+        return;
+      }
+      if (age && !age.checked) {
+        msg.textContent = "Please confirm you're 18 or older.";
+        age.focus();
         return;
       }
       btn.disabled = true;
@@ -78,6 +85,11 @@ const id = `sf-${src}`;
   .sf-btn{flex:none;min-height:46px;border:0;background:var(--ink);color:var(--paper);padding:0 20px;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:0}
   .sf-btn:hover{background:var(--ox)}
   .sf-btn:disabled{opacity:.6;cursor:default}
+  .sf-age{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font:400 12.5px/1.45 var(--sans);color:var(--mute);text-align:left;cursor:pointer}
+  .sf-age input{margin-top:2px;flex:none;width:15px;height:15px;accent-color:var(--ink)}
+  .sf-age a{color:inherit;text-decoration:underline}
+  .sf--dark .sf-age{color:rgba(241,235,221,.72)}
+  .sf--dark .sf-age input{accent-color:var(--paper)}
   .sf-msg{margin:8px 0 0;min-height:1em;font:400 13px/1.35 var(--sans);color:var(--ox)}
   .sf-msg:empty{display:none}
   .sf-done{margin:0;font:400 italic 17px/1.4 var(--serif);color:var(--ink)}
