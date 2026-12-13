@@ -11,6 +11,7 @@ import Ear from "../components/paper/Ear.astro";
 import Masthead from "../components/paper/Masthead.astro";
 import PaperFooter from "../components/paper/PaperFooter.astro";
 import AnalyticsConsent from "../components/AnalyticsConsent.astro";
+import EditionPopup from "../components/EditionPopup.astro";
 
 interface Props {
   title: string;
@@ -234,5 +235,6 @@ const ogImage = new URL(image, Astro.site).toString();
       })();
     </script>
     <AnalyticsConsent />
+    <EditionPopup />
   </body>
 </html>

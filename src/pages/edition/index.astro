@@ -1,0 +1,400 @@
+---
+/**
+ * /edition/ — "Build your edition": a five-step reader's questionnaire printed
+ * on the newspaper the homepage reader is holding (desktop), or on a single
+ * newsprint sheet (phone). The answers ride along with the normal MailerLite
+ * signup (same form endpoint as SubscribeForm), so no API key is on the page.
+ * Fields sent: email, name, reader_type, region, topics, signup_source.
+ * Values match the Welcome-series survey so both routes land in the same fields.
+ */
+import "../../styles/paper.css";
+const title = "Build your edition · The Next Cigar";
+const description = "Three questions, twenty seconds. Pick what goes in your Monday File and get the free 10-page file on who owns the Cuban cigar brands.";
+const canonical = new URL("/edition/", Astro.site).toString();
+const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#1b130d" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="preload" as="image" href="/edition/room.webp" media="(min-width: 900px)" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-normal.woff2" crossorigin />
+  <meta property="og:title" content="Build your edition of The Monday File" />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL("/og-default.jpg", Astro.site).toString()} />
+</head>
+<body class="ed">
+  <header class="ed-top">
+    <a class="ed-logo" href="/">The Next Cigar</a>
+    <div class="ed-prog" aria-hidden="true"><span class="ed-prog-t">Question <b data-n>1</b> of 5</span><span class="ed-bar"><i data-bar></i></span></div>
+    <a class="ed-exit" href="/">Exit</a>
+  </header>
+
+  <main class="ed-stage" id="main">
+    <div class="ed-room" aria-hidden="true"></div>
+
+    <form class="ed-form" data-ed novalidate action="/subscribe/" method="get">
+      <!-- 1 · reader type -->
+      <section class="ed-step is-on" data-step="1" aria-labelledby="q1">
+        <div class="ed-l">
+          <p class="ed-kick"><span>Reader's questionnaire</span><span>No. 1</span></p>
+          <p class="ed-q">Q.1</p>
+          <h1 id="q1" class="ed-h">Which fits you <em>best?</em></h1>
+          <p class="ed-note">So the file is written at the right level for you.</p>
+        </div>
+        <fieldset class="ed-r">
+          <legend class="ed-leg">Tick one</legend>
+          <label class="ed-opt"><input type="radio" name="reader_type" value="Enthusiast" /><span class="ed-box ed-round"></span><span><b>Enthusiast</b><small>I follow the cigar world for interest</small></span></label>
+          <label class="ed-opt"><input type="radio" name="reader_type" value="Collector" /><span class="ed-box ed-round"></span><span><b>Collector</b><small>I keep and track a collection</small></span></label>
+          <label class="ed-opt"><input type="radio" name="reader_type" value="I work in the cigar trade" /><span class="ed-box ed-round"></span><span><b>I work in the trade</b><small>Importer, retailer, lounge, maker</small></span></label>
+          <label class="ed-opt"><input type="radio" name="reader_type" value="New to cigars" /><span class="ed-box ed-round"></span><span><b>New to this world</b><small>Start me with the basics</small></span></label>
+        </fieldset>
+      </section>
+
+      <!-- 2 · topics -->
+      <section class="ed-step" data-step="2" aria-labelledby="q2">
+        <div class="ed-l">
+          <p class="ed-kick"><span>Reader's questionnaire</span><span>No. 2</span></p>
+          <p class="ed-q">Q.2</p>
+          <h2 id="q2" class="ed-h">Which stories do you want <em>first?</em></h2>
+          <p class="ed-note">Tick as many as you like. Everyone gets the main story; these decide the extra sections.</p>
+        </div>
+        <fieldset class="ed-r ed-r--tight">
+          <legend class="ed-leg">Tick your sections</legend>
+          <label class="ed-opt"><input type="checkbox" name="topics" value="Ownership & deals" /><span class="ed-box"></span><span><b>Ownership &amp; deals</b></span></label>
+          <label class="ed-opt"><input type="checkbox" name="topics" value="Courts & trademarks" /><span class="ed-box"></span><span><b>Courts &amp; trademarks</b></span></label>
+          <label class="ed-opt"><input type="checkbox" name="topics" value="Taxes, customs & travel rules" /><span class="ed-box"></span><span><b>Taxes, customs &amp; travel rules</b></span></label>
+          <label class="ed-opt"><input type="checkbox" name="topics" value="Cuba & Habanos business" /><span class="ed-box"></span><span><b>Cuba &amp; Habanos business</b></span></label>
+          <label class="ed-opt"><input type="checkbox" name="topics" value="Humidors & storage" /><span class="ed-box"></span><span><b>Humidors &amp; storage</b></span></label>
+          <label class="ed-opt"><input type="checkbox" name="topics" value="Spotting fakes" /><span class="ed-box"></span><span><b>Spotting fakes</b></span></label>
+          <label class="ed-opt"><input type="checkbox" name="topics" value="Building a cigar room" /><span class="ed-box"></span><span><b>Building a cigar room</b></span></label>
+          <label class="ed-opt"><input type="checkbox" name="topics" value="History & famous smokers" /><span class="ed-box"></span><span><b>History &amp; famous names</b></span></label>
+        </fieldset>
+      </section>
+
+      <!-- 3 · region -->
+      <section class="ed-step" data-step="3" aria-labelledby="q3">
+        <div class="ed-l">
+          <p class="ed-kick"><span>Reader's questionnaire</span><span>No. 3</span></p>
+          <p class="ed-q">Q.3</p>
+          <h2 id="q3" class="ed-h">Where do you <em>read from?</em></h2>
+          <p class="ed-note">Customs, tax and trademark rules depend on it.</p>
+        </div>
+        <fieldset class="ed-r">
+          <legend class="ed-leg">Tick one</legend>
+          <label class="ed-opt"><input type="radio" name="region" value="United States" /><span class="ed-box ed-round"></span><span><b>United States</b><small>Embargo rules, US trademarks</small></span></label>
+          <label class="ed-opt"><input type="radio" name="region" value="United Kingdom" /><span class="ed-box ed-round"></span><span><b>United Kingdom</b><small>UK duty and importers</small></span></label>
+          <label class="ed-opt"><input type="radio" name="region" value="EU" /><span class="ed-box ed-round"></span><span><b>European Union</b><small>EU tax rules, 27 countries</small></span></label>
+          <label class="ed-opt"><input type="radio" name="region" value="Other" /><span class="ed-box ed-round"></span><span><b>Somewhere else</b><small>Middle East, Asia, the Americas</small></span></label>
+        </fieldset>
+      </section>
+
+      <!-- 4 · name -->
+      <section class="ed-step" data-step="4" aria-labelledby="q4">
+        <div class="ed-l">
+          <p class="ed-kick"><span>Reader's questionnaire</span><span>No. 4</span></p>
+          <p class="ed-q">Q.4</p>
+          <h2 id="q4" class="ed-h">Whose name goes on <em>the edition?</em></h2>
+          <p class="ed-note">Optional. First name only; we print it on your front page.</p>
+        </div>
+        <div class="ed-r">
+          <label class="ed-leg" for="ed-name">First name</label>
+          <input class="ed-line" id="ed-name" name="name" type="text" autocomplete="given-name" maxlength="40" placeholder="Your first name" />
+          <p class="ed-preview">Printed as: <em data-preview>Your Edition</em></p>
+        </div>
+      </section>
+
+      <!-- 5 · email -->
+      <section class="ed-step" data-step="5" aria-labelledby="q5">
+        <div class="ed-l">
+          <p class="ed-kick"><span>Delivery</span><span>No. 5</span></p>
+          <p class="ed-q">Q.5</p>
+          <h2 id="q5" class="ed-h">Where should we <em>deliver it?</em></h2>
+          <p class="ed-note">One email on Mondays. Business news only; we don't sell tobacco. Unsubscribe in one click.</p>
+        </div>
+        <div class="ed-r">
+          <label class="ed-leg" for="ed-email">Email address</label>
+          <input class="ed-line" id="ed-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
+          <label class="ed-age"><input type="checkbox" name="age18" required /><span class="ed-box"></span><span>I'm 18 or older. <a href="/privacy/">Privacy</a></span></label>
+          <p class="ed-msg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- result: your front page -->
+      <section class="ed-step ed-step--done" data-step="6" aria-labelledby="done-h" tabindex="-1">
+        <div class="ed-l">
+          <p class="ed-kick"><span>Your sections</span><span>Inside</span></p>
+          <ol class="ed-inside" data-inside></ol>
+          <p class="ed-note">Plus the main story every Monday, with the documents behind it.</p>
+        </div>
+        <div class="ed-r ed-front">
+          <p class="ed-kick"><span>Monday</span><span>Malmö</span></p>
+          <p class="ed-mast">The Next Cigar</p>
+          <p id="done-h" class="ed-edname" data-edname>Your Edition · No. 1</p>
+          <p class="ed-printed">Printed for you · every Monday</p>
+          <p class="ed-lead">Same name. <em>Two owners.</em></p>
+          <a class="ed-pdf" href={PDF} target="_blank" rel="noopener" download>Download your file (PDF, 10 pages)</a>
+          <p class="ed-confirm">Last step: open the email we just sent and click <b>confirm</b>. Not there? Check spam.</p>
+        </div>
+        <svg class="ed-stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="60" y="56" text-anchor="middle" font-family="Newsreader,serif" font-weight="700" font-size="19" fill="currentColor">FREE FILE</text><text x="60" y="74" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" letter-spacing="2" fill="currentColor">ENCLOSED</text></svg>
+      </section>
+
+      <nav class="ed-nav">
+        <button type="button" class="ed-back" data-back hidden>← Back</button>
+        <button type="submit" class="ed-next" data-next>Next question</button>
+      </nav>
+    </form>
+  </main>
+
+  <noscript><p class="ed-nojs">This questionnaire needs JavaScript. You can <a href="/subscribe/">sign up here</a> instead.</p></noscript>
+
+  <script>
+    const ENDPOINT = "https://assets.mailerlite.com/jsonp/2332920/forms/187086229900100777/subscribe";
+    const KEY = "tnc_edition_v1";
+    const form = document.querySelector<HTMLFormElement>("form[data-ed]")!;
+    const steps = [...form.querySelectorAll<HTMLElement>(".ed-step")];
+    const next = form.querySelector<HTMLButtonElement>("[data-next]")!;
+    const back = form.querySelector<HTMLButtonElement>("[data-back]")!;
+    const nEl = document.querySelector("[data-n]")!;
+    const bar = document.querySelector<HTMLElement>("[data-bar]")!;
+    const msg = form.querySelector<HTMLElement>(".ed-msg")!;
+    const nameIn = form.querySelector<HTMLInputElement>("#ed-name")!;
+    const preview = form.querySelector<HTMLElement>("[data-preview]")!;
+    let cur = 1;
+
+    const editionName = () => {
+      const n = nameIn.value.trim().replace(/[<>]/g, "");
+      return n ? n + (/s$/i.test(n) ? "' Edition" : "'s Edition") : "Your Edition";
+    };
+    const ticked = () => form.querySelectorAll('input[name="topics"]:checked').length;
+    const picked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value || "";
+
+    function label() {
+      if (cur === 1 || cur === 3) return picked(cur === 1 ? "reader_type" : "region") ? "Next question" : "Tick one to continue";
+      if (cur === 2) { const t = ticked(); return t ? `Next question · ${t} ticked` : "Tick at least one"; }
+      if (cur === 4) return nameIn.value.trim() ? "Next question" : "Skip";
+      if (cur === 5) return "Print my edition";
+      return "";
+    }
+    function canGo() {
+      if (cur === 1) return !!picked("reader_type");
+      if (cur === 2) return ticked() > 0;
+      if (cur === 3) return !!picked("region");
+      return true;
+    }
+    function render() {
+      steps.forEach((s) => s.classList.toggle("is-on", Number(s.dataset.step) === cur));
+      const done = cur === 6;
+      nEl.textContent = String(Math.min(cur, 5));
+      bar.style.width = (done ? 100 : ((cur - 1) / 5) * 100) + "%";
+      document.body.classList.toggle("is-done", done);
+      back.hidden = cur === 1 || done;
+      next.hidden = done;
+      next.textContent = label();
+      next.classList.toggle("is-wait", !canGo());
+      preview.textContent = editionName() + " · No. 1";
+      save();
+    }
+    function save() {
+      try {
+        const d = { cur: Math.min(cur, 5), rt: picked("reader_type"), rg: picked("region"), n: nameIn.value,
+          t: [...form.querySelectorAll<HTMLInputElement>('input[name="topics"]:checked')].map((i) => i.value) };
+        if (cur < 6) localStorage.setItem(KEY, JSON.stringify(d));
+      } catch {}
+    }
+    function restore() {
+      try {
+        const d = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (!d) return;
+        const set = (n: string, v: string) => { const i = form.querySelector<HTMLInputElement>(`input[name="${n}"][value="${CSS.escape(v)}"]`); if (i) i.checked = true; };
+        if (d.rt) set("reader_type", d.rt);
+        if (d.rg) set("region", d.rg);
+        (d.t || []).forEach((v: string) => set("topics", v));
+        nameIn.value = d.n || "";
+        cur = Math.max(1, Math.min(5, d.cur || 1));
+      } catch {}
+    }
+    function go(to: number) {
+      cur = to;
+      render();
+      const step = steps[cur - 1];
+      if (cur === 4 || cur === 5) step.querySelector<HTMLInputElement>("input.ed-line")?.focus({ preventScroll: true });
+      else if (cur === 6) step.focus({ preventScroll: true });
+      if (window.innerWidth < 900) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    form.addEventListener("change", render);
+    nameIn.addEventListener("input", render);
+    // single-choice questions move on by themselves after a short beat
+    form.addEventListener("click", (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.type === "radio" && (cur === 1 || cur === 3)) setTimeout(() => { if (canGo()) go(cur + 1); }, 320);
+    });
+    back.addEventListener("click", () => go(Math.max(1, cur - 1)));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (cur < 5) { if (canGo()) go(cur + 1); return; }
+      const email = (form.querySelector<HTMLInputElement>("#ed-email")!).value.trim();
+      const age = form.querySelector<HTMLInputElement>('input[name="age18"]')!;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "That doesn't look like an email address."; return; }
+      if (!age.checked) { msg.textContent = "Please confirm you're 18 or older."; return; }
+      msg.textContent = "";
+      next.disabled = true; next.textContent = "Printing…";
+      const topics = [...form.querySelectorAll<HTMLInputElement>('input[name="topics"]:checked')].map((i) => i.value);
+      const fd = new FormData();
+      fd.append("fields[email]", email);
+      if (nameIn.value.trim()) fd.append("fields[name]", nameIn.value.trim());
+      fd.append("fields[reader_type]", picked("reader_type"));
+      fd.append("fields[region]", picked("region"));
+      fd.append("fields[topics]", topics.join(", "));
+      fd.append("fields[signup_source]", "edition-quiz");
+      fd.append("ml-submit", "1");
+      fd.append("anticsrf", "true");
+      try {
+        const r = await fetch(ENDPOINT, { method: "POST", body: fd });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.success) throw new Error("rejected");
+        try { localStorage.setItem("tnc_subscribed", String(Date.now())); localStorage.removeItem(KEY); } catch {}
+        const list = form.querySelector("[data-inside]")!;
+        list.innerHTML = "";
+        topics.forEach((t) => { const li = document.createElement("li"); li.textContent = t.replace("History & famous smokers", "History & famous names"); list.appendChild(li); });
+        (form.querySelector("[data-edname]") as HTMLElement).textContent = editionName() + " · No. 1";
+        try { navigator.sendBeacon?.("/api/out", new Blob([JSON.stringify({ host: "signup.edition-quiz", page: location.pathname })], { type: "application/json" })); } catch {}
+        go(6);
+      } catch {
+        next.disabled = false; next.textContent = "Print my edition";
+        msg.innerHTML = 'Something went wrong. Try again, or use the <a href="/subscribe/">signup page</a>.';
+      }
+    });
+
+    restore();
+    render();
+  </script>
+
+  <style is:global>
+    :root{--room:#1b130d;--burg:#6E2620;--gold:#C9A961}
+    html,body{background:var(--room)}
+    body.ed{min-height:100svh;margin:0;color:var(--ink);font-family:var(--serif);overflow-x:hidden}
+    .ed-top{position:relative;z-index:3;height:64px;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,3vw,36px);color:var(--paper)}
+    .ed-logo{font:700 21px/1 var(--serif);letter-spacing:-.01em}
+    .ed-prog{flex:1;max-width:340px;margin:0 auto;display:flex;align-items:center;gap:14px;font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#e5d8c2}
+    .ed-prog-t{white-space:nowrap}
+    .ed-bar{flex:1;height:2px;background:rgba(242,240,234,.22)}
+    .ed-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+    .ed-exit{font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#e5d8c2}
+    .ed-exit:hover{color:var(--paper)}
+    .is-done .ed-prog{visibility:hidden}
+
+    .ed-step{display:none}
+    .ed-step.is-on{display:contents}
+    .ed-kick{display:flex;justify-content:space-between;font:500 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:5px}
+    .ed-q{font:700 4.6em/.85 var(--serif);color:var(--burg);margin-top:.18em;letter-spacing:-.02em}
+    .ed-h{font:600 2.05em/1.02 var(--serif);letter-spacing:-.012em;margin-top:.3em}
+    .ed-h em{font-weight:400}
+    .ed-note{font-size:.88em;line-height:1.4;color:#3a332c;margin-top:.7em}
+    fieldset{border:0;margin:0;padding:0;min-width:0}
+    .ed-leg{display:block;padding:0 0 6px;width:100%;font:500 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-bottom:3px double var(--ink)}
+    .ed-opt{display:flex;align-items:center;gap:.7em;padding:.55em 0;border-bottom:1px solid rgba(21,20,18,.32);cursor:pointer}
+    .ed-opt input,.ed-age input{position:absolute;opacity:0;pointer-events:none}
+    .ed-opt b{display:block;font-weight:400;font-size:1.06em;line-height:1.1}
+    .ed-opt small{display:block;font:400 .7em/1.3 var(--sans);color:#5a5249;margin-top:2px}
+    .ed-r--tight .ed-opt{padding:.38em 0}
+    .ed-box{position:relative;flex:none;width:1em;height:1em;border:1.5px solid var(--ink)}
+    .ed-box.ed-round{border-radius:50%}
+    .ed-box::after{content:"";position:absolute;inset:-.28em -.1em -.05em .05em;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.6 4.8 9.8 11 1.6' fill='none' stroke='%236E2620' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E");transform:scale(0);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+    .ed-round::after{inset:3px;border-radius:50%;background:var(--burg)}
+    input:checked + .ed-box::after{transform:scale(1)}
+    input:focus-visible + .ed-box{outline:2px solid var(--burg);outline-offset:2px}
+    .ed-opt:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+    .ed-line{width:100%;margin-top:.9em;border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:.3em 0;font:400 1.35em/1.2 var(--serif);color:var(--ink);border-radius:0}
+    .ed-line::placeholder{color:#8a8177;font-style:italic}
+    .ed-line:focus{outline:none;border-bottom-color:var(--burg)}
+    .ed-preview{margin-top:1em;font-size:.85em;color:#5a5249}
+    .ed-preview em{color:var(--burg)}
+    .ed-age{display:flex;gap:.6em;align-items:center;margin-top:1.1em;font:400 .78em/1.4 var(--sans);color:#3a332c;cursor:pointer}
+    .ed-age a{text-decoration:underline}
+    .ed-msg{margin-top:.7em;font:500 .78em/1.3 var(--sans);color:var(--burg);min-height:1em}
+    .ed-msg a{text-decoration:underline}
+
+    .ed-inside{list-style:none;margin:.9em 0 0;padding:0;counter-reset:s}
+    .ed-inside li{counter-increment:s;display:flex;gap:.6em;align-items:baseline;padding:.45em 0;border-bottom:1px solid rgba(21,20,18,.3);font-size:1.05em;line-height:1.15}
+    .ed-inside li::before{content:counter(s,decimal-leading-zero);font:700 .8em/1 var(--serif);color:var(--burg)}
+    .ed-front{text-align:center}
+    .ed-mast{font:700 2.2em/1 var(--serif);letter-spacing:-.02em;margin-top:.35em}
+    .ed-edname{font:italic 400 1.15em/1.2 var(--serif);color:var(--burg);margin-top:.35em;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:.35em 0}
+    .ed-printed{font:500 .62em/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-top:.7em;color:#5a5249}
+    .ed-lead{font:600 1.55em/1.05 var(--serif);margin-top:.6em}
+    .ed-lead em{font-weight:400;color:var(--burg)}
+    .ed-pdf{display:block;margin-top:1em;background:var(--ink);color:var(--paper);font:600 .74em/1.25 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:1em .8em;box-shadow:3px 3px 0 var(--burg);mix-blend-mode:normal}
+    .ed-pdf:hover{background:var(--burg);box-shadow:3px 3px 0 var(--ink)}
+    .ed-confirm{font:400 .72em/1.4 var(--sans);color:#3a332c;margin-top:.9em}
+    .ed-stamp{position:absolute;color:var(--burg);opacity:.85;transform:rotate(-11deg);mix-blend-mode:multiply;display:none}
+    .is-done .ed-stamp{display:block;animation:stamp .45s cubic-bezier(.2,1.5,.4,1) .25s both}
+    @keyframes stamp{from{opacity:0;transform:rotate(-11deg) scale(1.6)}to{opacity:.85;transform:rotate(-11deg) scale(1)}}
+
+    .ed-nav{display:flex;align-items:center;gap:16px}
+    .ed-back{background:none;border:0;color:#e5d8c2;font:500 13px/1 var(--sans);letter-spacing:.06em;cursor:pointer;padding:12px 4px}
+    .ed-back:hover{color:var(--paper)}
+    .ed-next{margin-left:auto;min-height:52px;padding:0 28px;border:0;background:var(--paper);color:var(--ink);font:600 14px/1 var(--sans);letter-spacing:.04em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .ed-next:hover{background:#fff}
+    .ed-next.is-wait{opacity:.55;cursor:default}
+    .ed-next:disabled{opacity:.6}
+    .ed-nojs{color:var(--paper);text-align:center;font-family:var(--sans)}
+    .ed-nojs a{text-decoration:underline}
+
+    /* ---- desktop: printed on the reader's newspaper ---------------------------
+       The stage keeps the photo's aspect ratio (1154 × 752) and scales to the
+       window, so every block stays on the paper. Usable paper, clear of the
+       hands: left page x 19–40 %, right page x 43.5–64.5 %, y 17–74 %. */
+    @media (min-width:900px) and (min-height:560px){
+      .ed-stage{position:relative;container-type:inline-size;width:min(100vw,(100svh - 64px) * 1.5346);aspect-ratio:1154/752;margin:0 auto}
+      .ed-room{position:absolute;inset:0;background:url(/edition/room.webp) center/100% 100% no-repeat}
+      .ed-stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 40px var(--room)}
+      .ed-form{position:absolute;inset:0;font-size:max(12px,1.3cqw)}
+      .ed-l,.ed-r{position:absolute;top:17.5%;mix-blend-mode:multiply}
+      .ed-step--done .ed-l{top:19%}
+      .ed-l{left:19%;width:20.5%}
+      .ed-r{left:43.6%;width:20.6%}
+      .ed-step--done .ed-r{top:19%}
+      .ed-stamp{left:31%;top:58%;width:9.5%}
+      .ed-nav{position:absolute;left:0;right:0;bottom:2.5%;padding:0 4%;z-index:2}
+      .ed-next{font-size:max(13px,1.05cqw)}
+    }
+
+    /* ---- phone & small screens: one newsprint sheet -------------------------- */
+    @media (max-width:899.98px),(max-height:559.98px){
+      body.ed{background:var(--room) url(/edition/room-sm.webp) -140px -30px/760px auto no-repeat}
+      .ed-top{height:72px}
+      .ed-prog{max-width:none}
+      .ed-prog .ed-bar{display:none}
+      .ed-logo{font-size:18px}
+      .ed-stage{position:relative;padding:0 10px}
+      .ed-form{position:relative;min-height:calc(100svh - 72px);background:var(--paper) url(/edition/paper-grain.webp) 0 0/360px;box-shadow:0 -10px 40px rgba(0,0,0,.55);padding:20px 18px calc(92px + env(safe-area-inset-bottom));font-size:17px;display:flex;flex-direction:column;gap:22px}
+      .ed-step.is-on{display:flex;flex-direction:column;gap:20px}
+      .ed-q{font-size:58px}
+      .ed-h{font-size:32px}
+      .ed-opt{min-height:56px}
+      .ed-opt b{font-size:19px}
+      .ed-opt small{font-size:12.5px}
+      .ed-r--tight .ed-opt{min-height:48px}
+      .ed-step--done{position:relative}
+      .ed-step--done .ed-front{order:-1}
+      .ed-stamp{position:relative;align-self:flex-end;width:100px;margin:-8px 4px 0 0}
+      .ed-nav{position:fixed;left:10px;right:10px;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 30%);z-index:4}
+      .ed-back{color:var(--ink)}
+      .ed-next{flex:1;background:var(--ink);color:var(--paper);box-shadow:none}
+      .ed-next:hover{background:var(--burg)}
+      .is-done .ed-nav{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  </style>
+</body>
+</html>

@@ -1,0 +1,163 @@
+---
+/**
+ * EditionPopup — the "special edition" page that offers the free file.
+ *
+ * Rules (decided 13 Dec 2026):
+ *  - never for subscribers (localStorage tnc_subscribed, set by every signup form)
+ *  - never on pages that already carry a signup or are private/legal
+ *  - shown at most once per visit; if closed, not again for 7 days
+ *  - opens after the reader has scrolled half the page or spent 25 s on it;
+ *    on phones only after scrolling (never over the first screen)
+ *  - waits while the analytics-choice banner is open, so the two never stack
+ * The room photo and the file image load only when the pop-up opens.
+ */
+import SubscribeForm from "./SubscribeForm.astro";
+const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
+---
+<div class="ep" id="tnc-edition" role="dialog" aria-modal="true" aria-labelledby="ep-h" hidden>
+  <div class="ep-room" aria-hidden="true"></div>
+  <div class="ep-sheet">
+    <button class="ep-x" type="button" aria-label="Close" data-ep-close>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <header class="ep-mast">
+      <p class="ep-name">The Next Cigar</p>
+      <p class="ep-ed"><span>Special edition</span><span>Free file enclosed</span><span>December 2026</span></p>
+    </header>
+    <div class="ep-body">
+      <div class="ep-copy">
+        <p class="ep-kick">A data file · 10 pages</p>
+        <h2 id="ep-h" class="ep-h">Same name. <em>Two owners.</em></h2>
+        <p class="ep-p">Outside the US, Cohiba, Montecristo and seven other Havana names are marketed by Habanos S.A. Inside the US, the same names are trademarks of two other companies, and one of them, Cohiba, is still in court. Who owns which, in one file.</p>
+      </div>
+      <div class="ep-art" aria-hidden="true">
+        <img class="ep-file" data-src="/edition/file-cover.webp" alt="" width="900" height="1120" />
+        <svg class="ep-stamp" viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="60" y="58" text-anchor="middle" font-family="Newsreader,serif" font-weight="700" font-size="24" fill="currentColor">FREE</text><text x="60" y="76" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" letter-spacing="2" fill="currentColor">10 PAGES</text></svg>
+      </div>
+      <div class="ep-coupon">
+        <svg class="ep-cut" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg>
+        <p class="ep-ckick">Clip this coupon · send my copy to</p>
+        <SubscribeForm src="popup" cta="Send me the file" file={PDF} fileName="the file" />
+        <a class="ep-alt" href="/edition/">Or build your own edition · 30 seconds →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SEEN = "tnc_edition_popup"; // timestamp of the last close
+  const WEEK = 7 * 24 * 3600 * 1000;
+  const SKIP = /^\/(edition|subscribe|files|monday-file|lounge|admin|shop\/cart|privacy|terms|contact)(\/|$)/;
+
+  function setup() {
+    const el = document.getElementById("tnc-edition");
+    if (!el || el.dataset.bound === "1") return;
+    el.dataset.bound = "1";
+    try {
+      if (localStorage.getItem("tnc_subscribed")) return;
+      const last = Number(localStorage.getItem(SEEN) || 0);
+      if (last && Date.now() - last < WEEK) return;
+    } catch { return; }
+    if (SKIP.test(location.pathname)) return;
+    if (sessionStorage.getItem(SEEN)) return;
+
+    const phone = matchMedia("(max-width: 720px)").matches;
+    let opened = false;
+    let lastFocus: Element | null = null;
+
+    const consentOpen = () => { const c = document.getElementById("tnc-consent"); return !!c && !c.hidden; };
+
+    function open() {
+      if (opened) return;
+      if (consentOpen()) { setTimeout(open, 2000); return; }
+      opened = true;
+      cleanup();
+      try { sessionStorage.setItem(SEEN, "1"); } catch {}
+      const img = el!.querySelector<HTMLImageElement>("img[data-src]");
+      if (img && !img.src) img.src = img.dataset.src!;
+      el!.classList.add("is-room");
+      lastFocus = document.activeElement;
+      el!.hidden = false;
+      document.documentElement.classList.add("ep-lock");
+      requestAnimationFrame(() => requestAnimationFrame(() => el!.classList.add("is-open")));
+      setTimeout(() => el!.querySelector<HTMLInputElement>("input[type=email]")?.focus({ preventScroll: true }), phone ? 450 : 250);
+    }
+    function close() {
+      el!.classList.remove("is-open");
+      document.documentElement.classList.remove("ep-lock");
+      try { if (!localStorage.getItem("tnc_subscribed")) localStorage.setItem(SEEN, String(Date.now())); } catch {}
+      setTimeout(() => { el!.hidden = true; (lastFocus as HTMLElement | null)?.focus?.(); }, 350);
+    }
+
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (max <= 0) return;
+      const past = scrollY / max >= 0.5 && (!phone || scrollY > innerHeight);
+      if (past) open();
+    };
+    const timer = phone ? 0 : window.setTimeout(open, 25000);
+    function cleanup() { removeEventListener("scroll", onScroll); if (timer) clearTimeout(timer); }
+    addEventListener("scroll", onScroll, { passive: true });
+
+    el.querySelectorAll("[data-ep-close]").forEach((b) => b.addEventListener("click", close));
+    el.addEventListener("click", (e) => { if (e.target === el || (e.target as HTMLElement).classList.contains("ep-room")) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && opened && !el.hidden) close(); });
+    document.addEventListener("tnc:subscribed", () => { try { localStorage.removeItem(SEEN); } catch {} });
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>
+
+<style is:global>
+  .ep[hidden]{display:none}
+  .ep{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;--burg:#6E2620}
+  .ep-room{position:absolute;inset:-30px;background:#1b130d;opacity:0;transition:opacity .35s}
+  .ep.is-room .ep-room{background:#1b130d url(/edition/room-sm.webp) center/cover;filter:blur(14px) brightness(.45)}
+  .ep.is-open .ep-room{opacity:1}
+  html.ep-lock{overflow:hidden}
+  .ep-sheet{position:relative;width:min(940px,100%);max-height:calc(100svh - 48px);overflow:auto;background:#F2F0EA url(/edition/paper-grain.webp) 0 0/360px;color:#151412;padding:26px 40px 30px;
+    transform:rotate(-1.2deg) translateY(24px) scale(.98);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;
+    box-shadow:0 1px 0 #d8d2c5,0 3px 0 #cfc8ba,0 40px 80px -20px rgba(0,0,0,.75),0 18px 30px rgba(0,0,0,.35)}
+  .ep-sheet::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;margin-left:-14px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(21,20,18,.06) 45%,rgba(255,255,255,.25) 55%,transparent)}
+  .ep.is-open .ep-sheet{transform:rotate(-1.2deg);opacity:1}
+  .ep-x{position:absolute;top:12px;right:12px;width:40px;height:40px;display:grid;place-items:center;border:0;background:transparent;color:#151412;cursor:pointer;z-index:2}
+  .ep-x:hover{color:var(--burg)}
+  .ep-mast{text-align:center}
+  .ep-name{font:700 44px/1 var(--serif);letter-spacing:-.02em}
+  .ep-ed{margin-top:12px;display:flex;justify-content:space-between;border-top:2px solid #151412;border-bottom:3px double #151412;padding:7px 0;font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+  .ep-ed span:nth-child(2){color:var(--burg);font-weight:600}
+  .ep-body{display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:"copy art" "coupon art";column-gap:40px;row-gap:22px;margin-top:24px}
+  .ep-copy{grid-area:copy}
+  .ep-kick{font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--burg)}
+  .ep-h{font:600 54px/.98 var(--serif);letter-spacing:-.02em;margin-top:10px}
+  .ep-h em{font-weight:400;color:var(--burg)}
+  .ep-p{font-size:16.5px;line-height:1.5;color:#3a332c;margin-top:14px}
+  .ep-art{grid-area:art;position:relative;align-self:center}
+  .ep-file{width:82%;margin:0 auto;transform:rotate(2.5deg);mix-blend-mode:multiply;box-shadow:0 2px 0 #d8d2c5,0 4px 0 #cfc8ba,0 26px 40px -14px rgba(21,20,18,.55)}
+  .ep-stamp{position:absolute;left:-4%;bottom:6%;width:112px;color:var(--burg);opacity:.85;transform:rotate(-12deg);mix-blend-mode:multiply}
+  .ep.is-open .ep-stamp{animation:epstamp .45s cubic-bezier(.2,1.5,.4,1) .45s both}
+  @keyframes epstamp{from{opacity:0;transform:rotate(-12deg) scale(1.7)}to{opacity:.85;transform:rotate(-12deg) scale(1)}}
+  .ep-coupon{grid-area:coupon;position:relative;border:1.5px dashed #151412;padding:22px 20px 16px}
+  .ep-cut{position:absolute;left:18px;top:-12px;background:#F2F0EA;padding:0 4px;box-sizing:content-box}
+  .ep-ckick{font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+  .ep-coupon .sf{max-width:none}
+  .ep-alt{display:inline-block;margin-top:12px;font:600 13.5px/1.3 var(--sans);color:var(--burg);border-bottom:1px solid var(--burg)}
+  .ep-alt:hover{color:#151412;border-color:#151412}
+
+  @media (max-width:720px){
+    .ep{padding:0;place-items:end stretch}
+    .ep-sheet{width:100%;max-height:92svh;padding:20px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);box-shadow:0 -20px 50px rgba(0,0,0,.5)}
+    .ep.is-open .ep-sheet{transform:none}
+    .ep-sheet::before{display:none}
+    .ep-name{font-size:30px}
+    .ep-ed{font-size:9px;letter-spacing:.1em}
+    .ep-ed span:nth-child(3){display:none}
+    .ep-body{grid-template-columns:1fr 96px;grid-template-areas:"copy art" "coupon coupon";column-gap:14px;row-gap:18px;margin-top:16px}
+    .ep-h{font-size:34px}
+    .ep-p{font-size:15px}
+    .ep-art{align-self:start;margin-top:22px}
+    .ep-file{width:100%}
+    .ep-stamp{width:64px;left:-28px;bottom:-18px}
+  }
+  @media (prefers-reduced-motion:reduce){.ep-sheet,.ep-room{transition:none}.ep.is-open .ep-stamp{animation:none}}
+</style>
