@@ -30,6 +30,20 @@ const id = `sf-${src}`;
     const msg = form.querySelector<HTMLElement>(".sf-msg")!;
     const age = form.querySelector<HTMLInputElement>(".sf-18");
 
+    // Count the form once when at least half of it is on screen, so each spot's
+    // real conversion rate can be read from the same counter as the signups.
+    try {
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((es) => {
+          if (!es.some((x) => x.isIntersecting)) return;
+          io.disconnect();
+          const b = JSON.stringify({ host: "formview." + (form.dataset.src || "form"), page: location.pathname });
+          navigator.sendBeacon?.("/api/out", new Blob([b], { type: "application/json" }));
+        }, { threshold: 0.5 });
+        io.observe(form);
+      }
+    } catch {}
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = input.value.trim();

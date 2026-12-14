@@ -148,6 +148,7 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
 
       <nav class="ed-nav">
         <button type="button" class="ed-back" data-back hidden>← Back</button>
+        <button type="button" class="ed-skip" data-skip>Skip the questions</button>
         <button type="submit" class="ed-next" data-next>Next question</button>
       </nav>
     </form>
@@ -164,6 +165,7 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
     const steps = [...form.querySelectorAll<HTMLElement>(".ed-step")];
     const next = form.querySelector<HTMLButtonElement>("[data-next]")!;
     const back = form.querySelector<HTMLButtonElement>("[data-back]")!;
+    const skip = form.querySelector<HTMLButtonElement>("[data-skip]")!;
     const nEl = document.querySelector("[data-n]")!;
     const bar = document.querySelector<HTMLElement>("[data-bar]")!;
     const msg = form.querySelector<HTMLElement>(".ed-msg")!;
@@ -198,6 +200,7 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
       bar.style.width = (done ? 100 : ((cur - 1) / 5) * 100) + "%";
       document.body.classList.toggle("is-done", done);
       back.hidden = cur === 1 || done;
+      skip.hidden = cur >= 5;
       next.hidden = done;
       next.textContent = label();
       next.classList.toggle("is-wait", !canGo());
@@ -240,6 +243,9 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
       if (t.type === "radio" && (cur === 1 || cur === 3)) setTimeout(() => { if (canGo()) go(cur + 1); }, 320);
     });
     back.addEventListener("click", () => go(Math.max(1, cur - 1)));
+    // Readers who only want the file can go straight to the email step.
+    skip.addEventListener("click", () => go(5));
+    try { navigator.sendBeacon?.("/api/out", new Blob([JSON.stringify({ host: "formview.edition-quiz", page: location.pathname })], { type: "application/json" })); } catch {}
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -294,6 +300,8 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
     .ed-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s cubic-bezier(.2,.7,.2,1)}
     .ed-exit{font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#e5d8c2}
     .ed-exit:hover{color:var(--paper)}
+    .ed-skip{background:none;border:0;padding:8px 4px;font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;color:inherit;opacity:.75;cursor:pointer}
+    .ed-skip:hover{opacity:1}
     .is-done .ed-prog{visibility:hidden}
 
     .ed-step{display:none}

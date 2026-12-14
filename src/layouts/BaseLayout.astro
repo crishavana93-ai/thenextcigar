@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import SubscribeModal from "../components/SubscribeModal.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 import TravelSheet from "../components/lounge/TravelSheet.astro";
 import LoungeSkin from "../components/lounge/LoungeSkin.astro";
@@ -196,8 +195,6 @@ const loungeSkin = path.startsWith("/lounge/app");
 
     {!skipPublicChrome && <Footer />}
 
-    {/* SubscribeModal is for the public magazine only — Lounge has its own onboarding flow. */}
-    {!isLoungeApp && <SubscribeModal />}
     <CookieBanner />
 
     {/* Travel sheet + FAB — only on Lounge app pages (excluding /travel itself, handled in component). */}

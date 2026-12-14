@@ -43,8 +43,12 @@ const INTERNAL = new Set(["shop"]);
 // Source prefixes the page adds for readers arriving from social or the
 // newsletter: "ig.amazon.com" (a click) or "ig.land" (a landing).
 const SOURCES = new Set(["ig", "tt", "nl", "rd", "pin", "yt", "li", "fb", "th", "bs"]);
-// Newsletter signups from the article box or the slide-in: "signup.box", "signup.slide".
-const SIGNUPS = new Set(["signup.box", "signup.slide"]);
+// Newsletter signups ("signup.<spot>") and signup forms actually seen on screen
+// ("formview.<spot>"), one spot per form on the site. Together they give the real
+// conversion rate per spot; nothing about the reader is stored.
+const FORM_SPOTS = ["box", "slide", "popup", "subscribe-page", "monday-file", "monday-file-issue",
+  "file-cuban-brands", "edition-quiz", "home-top", "home-bottom"];
+const SIGNUPS = new Set(FORM_SPOTS.flatMap((s) => ["signup." + s, "formview." + s]));
 function internalOk(host: string): boolean {
   if (INTERNAL.has(host) || SIGNUPS.has(host)) return true;
   const [src, rest] = [host.split(".")[0], host.split(".").slice(1).join(".")];
