@@ -156,6 +156,8 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
   <noscript><p class="ed-nojs">This questionnaire needs JavaScript. You can <a href="/subscribe/">sign up here</a> instead.</p></noscript>
 
   <script>
+    import { captureRef, addRefFields } from "../../lib/ref";
+    captureRef();
     const ENDPOINT = "https://assets.mailerlite.com/jsonp/2332920/forms/187086229900100777/subscribe";
     const KEY = "tnc_edition_v1";
     const form = document.querySelector<HTMLFormElement>("form[data-ed]")!;
@@ -256,6 +258,7 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
       fd.append("fields[region]", picked("region"));
       fd.append("fields[topics]", topics.join(", "));
       fd.append("fields[signup_source]", "edition-quiz");
+      addRefFields(fd);
       fd.append("ml-submit", "1");
       fd.append("anticsrf", "true");
       try {

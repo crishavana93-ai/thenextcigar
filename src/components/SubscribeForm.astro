@@ -18,6 +18,7 @@ const id = `sf-${src}`;
 </form>
 
 <script>
+  import { captureRef, addRefFields } from "../lib/ref";
   const ENDPOINT = "https://assets.mailerlite.com/jsonp/2332920/forms/187086229900100777/subscribe";
   const OK_KEY = "tnc_subscribed";
 
@@ -48,6 +49,7 @@ const id = `sf-${src}`;
       const fd = new FormData();
       fd.append("fields[email]", email);
       fd.append("fields[signup_source]", form.dataset.src || "form");
+      addRefFields(fd);
       fd.append("ml-submit", "1");
       fd.append("anticsrf", "true");
       try {
@@ -76,7 +78,7 @@ const id = `sf-${src}`;
     });
   }
 
-  const run = () => document.querySelectorAll<HTMLFormElement>("form[data-ml]").forEach(bind);
+  const run = () => { captureRef(); document.querySelectorAll<HTMLFormElement>("form[data-ml]").forEach(bind); };
   run();
   document.addEventListener("astro:page-load", run);
 </script>
