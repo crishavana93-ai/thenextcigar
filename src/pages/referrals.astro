@@ -1,0 +1,61 @@
+---
+import PaperLayout from "../layouts/PaperLayout.astro";
+/** /referrals/ — rules for the Monday File referral ladder. */
+const lastUpdated = "December 14, 2026";
+const steps = [
+  { n: 5, card: "$5", total: "$5" },
+  { n: 15, card: "$10", total: "$15" },
+  { n: 40, card: "$20", total: "$35" },
+  { n: 100, card: "$30", total: "$65" },
+];
+---
+
+<PaperLayout title="Refer a friend · The Monday File · The Next Cigar" description="Bring friends to The Monday File and earn gift cards. What counts, what you get, and how we count." section="legal" compact={true}>
+  <div class="dateline"><h1>Refer a friend</h1><p class="st">The Monday File · rules · last updated {lastUpdated}</p></div>
+  <article class="art">
+    <div class="prose" style="max-width:720px">
+      <p>Every subscriber to The Monday File has a personal share link. When friends sign up through it, you earn gift cards. This page is the full set of rules: what counts, what you get, and how we count.</p>
+
+      <h2>What you get</h2>
+      <table class="rf-t">
+        <thead><tr><th>Confirmed friends</th><th>Gift card</th><th>Total so far</th></tr></thead>
+        <tbody>{steps.map((s) => <tr><td>{s.n}</td><td>{s.card}</td><td>{s.total}</td></tr>)}</tbody>
+      </table>
+      <p>Each step is paid once. The most anyone can receive is $65 in any 12 months. Gift cards are digital, sent to the email address you subscribe with, within 30 days of reaching a step. They are for a general retailer, never a tobacco or alcohol seller, and cannot be exchanged for cash.</p>
+
+      <h2>Your link</h2>
+      <p>Your link is printed at the bottom of every Monday File. It looks like <code>thenextcigar.com/subscribe/?ref=abc123</code>. The code is random; it contains no name or email. Lost it? Email us from your subscribed address and we send it.</p>
+
+      <h2>What counts as a friend</h2>
+      <p>A friend counts when all three are true:</p>
+      <ul>
+        <li>they signed up through your link,</li>
+        <li>they clicked the confirmation link in their inbox, and</li>
+        <li>they are still subscribed 30 days after confirming.</li>
+      </ul>
+      <p>These do not count: sign-ups that are never confirmed, people who unsubscribe within 30 days, people who were already subscribed, your own extra addresses, throwaway or role addresses, addresses added without the person's own consent, and sign-ups we judge to be fake or automated. If we remove a sign-up from your count, we tell you why.</p>
+
+      <h2>How you see your count</h2>
+      <p>Every Monday File shows how many confirmed friends you have and how many are still in their first 30 days. The numbers come straight from our mailing list at MailerLite, updated each week. If you want to check them, email us and we send your list: each friend's address partly hidden (like j•••@gmail.com) with the date they signed up and confirmed.</p>
+
+      <h2>Budget</h2>
+      <p>All rewards together are capped at €100 a month. If the cap is reached, the remaining gift cards are sent the following month, in the order they were earned. Nothing you have earned is lost.</p>
+
+      <h2>The small print</h2>
+      <ul>
+        <li>For subscribers aged 18 or over. No purchase is needed, and nothing here involves buying tobacco. We don't sell tobacco.</li>
+        <li>Share your link with people who would want the newsletter. Don't spam, buy lists or sign people up yourself; those sign-ups don't count, and repeated abuse ends your participation.</li>
+        <li>We may change or end the programme with 30 days' notice in The Monday File. Steps already reached are still paid.</li>
+        <li>Any tax on a gift card in your country is yours to handle.</li>
+        <li>How we store the codes is explained in our <a href="/privacy/">privacy policy</a>.</li>
+      </ul>
+      <p>Questions: <a href="mailto:contact@thenextcigar.com">contact@thenextcigar.com</a>.</p>
+    </div>
+  </article>
+</PaperLayout>
+
+<style>
+  .rf-t { border-collapse: collapse; width: 100%; max-width: 480px; margin: 8px 0 18px; font-variant-numeric: tabular-nums; }
+  .rf-t th, .rf-t td { border-bottom: 1px solid currentColor; padding: 8px 10px; text-align: left; }
+  .rf-t th { font-size: .85em; letter-spacing: .06em; text-transform: uppercase; }
+</style>
