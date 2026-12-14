@@ -1,0 +1,27 @@
+---
+import PaperLayout from "../layouts/PaperLayout.astro";
+/** /confirmed/
+ *  Where MailerLite sends readers after they click "Confirm my email" in the
+ *  double opt-in email. No signup form here: they are already subscribed. */
+const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
+---
+<PaperLayout title="You're in · The Monday File" description="Your subscription to The Monday File is confirmed." section="none" compact={true} noEar={true} noIndex={true}>
+  <div class="dateline"><h1>You're in. <em>— your file is on its way.</em></h1><p class="st">Confirmed · The Monday File · every Monday</p></div>
+  <div class="front">
+    <section style="grid-column:1 / span 2;border-right:1px solid var(--rule);padding-left:0">
+      <div class="prose" style="max-width:none">
+        <p>Thanks for confirming. Your free file, <strong>Who owns the Cuban cigar brands?</strong>, is in your inbox now. On Gmail, check the Promotions tab.</p>
+        <p style="margin:22px 0"><a href={PDF} style="display:inline-block;background:#151412;color:#F2F0EA;padding:14px 22px;text-decoration:none;font-weight:600">Download the PDF now (10 pages)</a></p>
+        <p>The next Monday File arrives on Monday morning. So it doesn't land in spam, add <a href="mailto:contact@thenextcigar.com">contact@thenextcigar.com</a> to your contacts.</p>
+        <p>Can't wait until Monday? <a href="/monday-file/">Read the past files</a>.</p>
+      </div>
+    </section>
+    <aside class="rail">
+      <div class="rulehead"><h2>Questions?</h2></div>
+      <ul class="eds">
+        <li><a href="mailto:contact@thenextcigar.com">Reply to any issue</a><span>we read every one</span></li>
+        <li><a href="/">Front page</a><span>today's paper</span></li>
+      </ul>
+    </aside>
+  </div>
+</PaperLayout>
