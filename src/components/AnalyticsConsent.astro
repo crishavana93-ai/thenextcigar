@@ -54,4 +54,11 @@ const GA_ID = "G-T2404DGQ4G";
   .tnc-consent__btns{display:flex;gap:8px}
   .tnc-consent__btns button{flex:1;min-height:44px;border:1.5px solid #151311;background:#fff;color:#151311;font:600 13px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
   .tnc-consent__btns button:hover{background:#151311;color:#F7F3EA}
+  /* Phones: same choice, same two equal buttons, but a slim bar so the page (and its signup form) stays visible */
+  @media (max-width:600px){
+    .tnc-consent{left:8px;right:8px;bottom:8px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:4px 4px 0 #151311}
+    .tnc-consent__brand{display:none}
+    .tnc-consent p{margin:0 0 8px}
+    .tnc-consent__btns button{min-height:40px;font-size:12px}
+  }
 </style>
