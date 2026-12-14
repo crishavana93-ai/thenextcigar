@@ -46,6 +46,8 @@ for (const p of related) relCovers.set(p.id, await coverSet(p.data.cover, [320, 
 
 const words = post.body?.split(/\s+/).length ?? 0;
 const readMinutes = Math.max(1, Math.round(words / 220));
+// Visible ad label on any article with affiliate links (MFL 9 §: marketing must be recognisable as marketing; FTC: say "paid link").
+const hasAffiliate = Boolean((d as any).oneToBuy) || /amazon\.|amzn\.to|awin1\.com|impact\.com|refersion|partnerize|prf\.hn/i.test(post.body ?? "");
 const published = new Date(d.publishedAt);
 const modified = d.updatedAt ? new Date(d.updatedAt) : null;
 const fmt = (x: Date) => x.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -165,6 +167,11 @@ const bleed = !!(d as any).heroBleed && !!coverUrl && coverUrl !== "/og-default.
       {modified && modified.getTime() - published.getTime() > 86400000 && <span>Updated {fmt(modified)}</span>}
       <span>{readMinutes} min read</span>
     </p>
+    {hasAffiliate && (
+      <p class="adlabel" style="margin:0 0 14px;font:600 12px/1.5 var(--font-mono, 'IBM Plex Mono', monospace);letter-spacing:.04em;text-transform:uppercase;color:#6E2620">
+        Ad · This article contains paid links. If you buy through them we may earn a commission, at no extra cost to you.
+      </p>
+    )}
 
     {(d as any).oneToBuy && <OneToBuy {...(d as any).oneToBuy} />}
     {(d as any).oneToBuy && isBfSeason() && d.slug !== "black-friday-cigar-accessory-deals-2026" && <BfWatch />}
