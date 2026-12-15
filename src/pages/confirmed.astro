@@ -15,6 +15,11 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
         <p>The next Monday File arrives on Monday morning. So it doesn't land in spam, add <a href="mailto:contact@thenextcigar.com">contact@thenextcigar.com</a> to your contacts.</p>
         <p>Can't wait until Monday? <a href="/monday-file/">Read the past files</a>.</p>
       </div>
+      <nav class="cf-next" aria-label="Where next">
+        <p class="cf-k">Where next</p>
+        <a class="cf-go" href="/"><b>Today's front page</b><span>the whole paper →</span></a>
+        <a class="cf-go" href="/category/latest-news/"><b>Latest news</b><span>the newest stories →</span></a>
+      </nav>
     </section>
     <aside class="rail">
       <div class="rulehead"><h2>Questions?</h2></div>
@@ -24,4 +29,20 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
       </ul>
     </aside>
   </div>
+  <script is:inline>
+    // A confirmed reader is a subscriber, even when the confirm link opened in a
+    // different browser from the one they signed up in (mail apps do this). Same
+    // key every signup form sets, so the pop-up and the article slide stay away.
+    try { localStorage.setItem("tnc_subscribed", String(Date.now())); } catch (e) {}
+  </script>
+  <style>
+    .cf-next{margin:26px 0 0;max-width:520px}
+    .cf-k{margin:0 0 10px;font:600 11.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ox)}
+    .cf-go{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border:1.5px solid var(--ink);text-decoration:none;color:var(--ink)}
+    .cf-go + .cf-go{margin-top:10px}
+    .cf-go b{font:600 20px/1.15 var(--serif);letter-spacing:-.01em}
+    .cf-go span{font:500 12.5px/1.2 var(--sans);color:var(--ink-2);text-align:right;white-space:nowrap}
+    .cf-go:hover{background:var(--ink);color:var(--paper)}
+    .cf-go:hover span{color:var(--paper)}
+  </style>
 </PaperLayout>

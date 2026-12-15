@@ -72,13 +72,17 @@ const id = `sf-${src}`;
         if (!r.ok || !j.success) throw new Error("rejected");
         try { localStorage.setItem(OK_KEY, String(Date.now())); } catch {}
         form.classList.add("is-done");
+        // Success state. The confirm step is the part readers miss, so it gets a
+        // label, a headline and the address we wrote to (typos show at once).
         const file = form.dataset.file;
-        if (file) {
-          const name = form.dataset.fileName || "the PDF";
-          form.innerHTML = '<p class="sf-done">Done. Here is your file:</p><a class="sf-file" href="' + file + '" target="_blank" rel="noopener" download>Download ' + name + ' (PDF)</a><p class="sf-next">One more step for The Monday File: check your inbox and click the confirm link. Not there? Look in spam.</p>';
-        } else {
-          form.innerHTML = '<p class="sf-done">Almost there: check your inbox and click the link to confirm. Not there? Look in spam.</p>';
-        }
+        const name = form.dataset.fileName || "the PDF";
+        form.innerHTML = '<div class="sf-ok">'
+          + (file ? '<p class="sf-ok-k">Step 1 of 2 · your file</p><a class="sf-file" href="' + file + '" target="_blank" rel="noopener" download>Download ' + name + ' (PDF)</a>' : '')
+          + '<p class="sf-ok-k">' + (file ? 'Step 2 of 2' : 'One step left') + '</p>'
+          + '<p class="sf-done">Check your inbox and tap Confirm.</p>'
+          + '<p class="sf-next">We sent the link to <b class="sf-to"></b>. The Monday File only starts once you tap it. Not there after a minute? Look in spam or Promotions.</p>'
+          + '</div>';
+        form.querySelector(".sf-to")!.textContent = email;
         try {
           const b = JSON.stringify({ host: "signup." + (form.dataset.src || "form"), page: location.pathname });
           navigator.sendBeacon?.("/api/out", new Blob([b], { type: "application/json" }));
@@ -114,15 +118,21 @@ const id = `sf-${src}`;
   .sf--dark .sf-age input{accent-color:var(--paper)}
   .sf-msg{margin:8px 0 0;min-height:1em;font:400 13px/1.35 var(--sans);color:var(--ox)}
   .sf-msg:empty{display:none}
-  .sf :global(.sf-done){margin:0;font:400 italic 17px/1.4 var(--serif);color:var(--ink)}
-  .sf :global(.sf-file){display:block;margin:12px 0;padding:14px 18px;background:var(--ink);color:var(--paper);font:600 13px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;text-align:center}
+  .sf :global(.sf-ok){text-align:left;border-left:3px solid var(--ox);padding:2px 0 2px 14px}
+  .sf :global(.sf-ok-k){margin:0 0 6px;font:600 11.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ox)}
+  .sf :global(.sf-done){margin:0;font:600 23px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+  .sf :global(.sf-file){display:block;margin:0 0 16px;padding:15px 18px;background:var(--ink);color:var(--paper);font:600 13px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;text-align:center}
   .sf :global(.sf-file:hover){background:var(--ox)}
-  .sf :global(.sf-next){margin:0;font:400 14px/1.45 var(--sans);color:var(--mute)}
+  .sf :global(.sf-next){margin:8px 0 0;font:400 15px/1.5 var(--sans);color:var(--ink-2)}
+  .sf :global(.sf-to){font-weight:600;color:var(--ink);overflow-wrap:anywhere}
   .sf--dark .sf-row{border-color:var(--paper)}
   .sf--dark .sf-in{color:var(--paper)}
   .sf--dark .sf-in::placeholder{color:#9A958A}
   .sf--dark .sf-btn{background:var(--paper);color:var(--ink)}
   .sf--dark .sf-btn:hover{background:#C9A36A}
-  .sf--dark :global(.sf-done){color:var(--paper)}
+  .sf--dark :global(.sf-done),.sf--dark :global(.sf-to){color:var(--paper)}
+  .sf--dark :global(.sf-ok){border-left-color:#C9A36A}
+  .sf--dark :global(.sf-ok-k){color:#C9A36A}
+  .sf--dark :global(.sf-next){color:#C7C2B6}
   .sf--dark .sf-msg{color:#E08A84}
 </style>
