@@ -1,0 +1,146 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Abril';src:url(fonts/abril.woff2) format('woff2')}
+@font-face{font-family:'Bebas';src:url(fonts/bebas.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 700;src:url(fonts/newsreader-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 700;src:url(fonts/newsreader-italic.woff2) format('woff2-variations')}
+@font-face{font-family:'Plex';font-weight:500;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+:root{--cream:#F1E6CF;--red:#B8322A;--navy:#1E2A44;--mus:#E3A23B;--ink:#1B1612}
+html,body{margin:0;background:var(--cream)}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:'Bebas',sans-serif;color:var(--ink)}
+.paper{position:absolute;inset:0;z-index:40;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.frame{position:absolute;inset:26px;border:6px solid var(--ink);z-index:39;pointer-events:none}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+.scene img.bg{position:absolute;left:0;top:-8px;width:1080px;height:1935px;object-fit:cover}
+.shade{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(20,16,12,.78),rgba(20,16,12,0))}
+#brand{position:absolute;left:70px;top:78px;font-size:32px;letter-spacing:.2em;color:var(--cream);z-index:45;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#brand b{color:var(--mus);font-weight:400}
+#ep{position:absolute;right:70px;top:66px;z-index:45;background:var(--red);color:var(--cream);font-size:34px;letter-spacing:.12em;padding:6px 18px 2px}
+#cap{position:absolute;left:60px;right:60px;top:170px;text-align:center;font-size:96px;line-height:.98;letter-spacing:.01em;z-index:45;color:var(--cream);text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 30px rgba(0,0,0,.45);text-transform:uppercase}
+#cap span{display:inline-block;margin:0 .12em}
+#cap span.k{color:var(--mus)}
+#src{position:absolute;left:70px;right:70px;bottom:368px;font-family:'Plex';font-size:21px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);z-index:45;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.ticket{position:absolute;left:80px;right:80px;top:1180px;background:var(--cream);color:var(--ink);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);display:flex;opacity:0}
+.ticket .l{flex:1;padding:24px 30px}
+.ticket .r{width:190px;border-left:5px dashed var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--red);color:var(--cream)}
+.ticket .r b{font-family:'Abril';font-size:64px;line-height:1;font-weight:400}
+.ticket .r i{font-style:normal;font-size:28px;letter-spacing:.12em}
+.ticket .kick{font-size:28px;letter-spacing:.2em;color:var(--red)}
+.ticket .who{font-family:'Abril';font-size:56px;line-height:1.02;margin:6px 0 8px}
+.ticket .route{font-size:42px;letter-spacing:.06em}
+.ticket .names{font-family:'Plex';font-size:26px;margin-top:10px;color:#5a4b3a}
+.stamp{position:absolute;width:250px;height:250px;border:10px solid var(--red);border-radius:50%;color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:96px;line-height:.9;opacity:0;background:rgba(241,230,207,.92);z-index:30}
+.stamp small{font-size:26px;letter-spacing:.14em}
+.banner{position:absolute;left:0;right:0;background:var(--red);color:var(--cream);font-size:64px;letter-spacing:.06em;text-align:center;padding:18px 0 10px;opacity:0;border-top:6px solid var(--ink);border-bottom:6px solid var(--ink)}
+.case{position:absolute;left:90px;right:90px;top:1060px;background:var(--cream);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);padding:34px 40px;opacity:0;font-family:'Newsreader',serif;color:var(--ink)}
+.case h3{margin:0;font-family:'Bebas';font-weight:400;font-size:58px;letter-spacing:.04em;line-height:1}
+.case .sub{font-family:'Plex';font-size:24px;color:#6b5a46;margin:8px 0 18px;letter-spacing:.04em}
+.case p{margin:0;font-size:42px;line-height:1.3}
+.case u{text-decoration:none;background:linear-gradient(transparent 80%,var(--mus) 80%);background-size:0% 100%;background-repeat:no-repeat}
+#mapwrap{position:absolute;left:0;top:470px;width:1080px;height:980px}
+#mapwrap svg{width:1080px;height:980px;overflow:visible}
+.mapbg{position:absolute;inset:0;background:var(--navy)}
+.mapbg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(241,230,207,.10) 2px,transparent 2.5px);background-size:16px 16px}
+.land{fill:#E9DCC0;stroke:var(--ink);stroke-width:1.4}
+#cuba{fill:var(--red);stroke:var(--ink);stroke-width:2}
+.arrow{fill:none;stroke:var(--mus);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 0}
+.lbl{font-family:'Bebas';font-size:26px;fill:var(--cream);letter-spacing:.06em}
+.duo{position:absolute;left:70px;right:70px;top:1140px;display:flex;gap:28px;opacity:0}
+.duo div{flex:1;background:var(--cream);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:22px 20px;text-align:center}
+.duo b{display:block;font-family:'Abril';font-weight:400;font-size:62px;color:var(--red)}
+.duo span{font-size:36px;letter-spacing:.04em}
+.duo em{display:block;font-style:normal;font-family:'Plex';font-size:22px;color:#5a4b3a;margin-top:8px}
+.big{position:absolute;left:0;right:0;text-align:center;font-family:'Abril';color:var(--red);opacity:0}
+.tagc{position:absolute;width:400px;height:540px;background:var(--cream);border:6px solid var(--ink);box-shadow:14px 14px 0 var(--ink);opacity:0;text-align:center}
+.tagc .t1{margin-top:60px;font-size:34px;letter-spacing:.2em;color:var(--red)}
+.tagc .t2{margin-top:30px;font-family:'Abril';font-size:84px;line-height:1}
+.tagc .t3{position:absolute;left:0;right:0;bottom:40px;font-size:40px;letter-spacing:.12em}
+.tagc .bar{margin:28px auto 0;width:240px;height:10px;background:var(--ink)}
+#end{position:absolute;inset:0;background:var(--red);opacity:0;z-index:35}
+#end .h{position:absolute;left:80px;right:80px;top:520px;font-family:'Abril';font-size:150px;line-height:.95;color:var(--cream)}
+#end .s{position:absolute;left:80px;right:80px;top:870px;font-family:'Newsreader',serif;font-style:italic;font-size:62px;line-height:1.15;color:var(--mus)}
+#end .l{position:absolute;left:80px;top:1130px;font-size:72px;letter-spacing:.08em;color:var(--cream);border:5px solid var(--cream);padding:10px 26px 2px}
+#end .n{position:absolute;left:80px;right:80px;top:1320px;font-size:40px;letter-spacing:.12em;color:var(--cream)}
+#end .d{position:absolute;left:80px;right:80px;top:1500px;font-family:'Plex';font-size:24px;color:var(--cream);opacity:.85}
+#brand.lt{color:var(--ink);text-shadow:none}#brand.lt b{color:var(--red)}#src.lt{color:var(--ink);text-shadow:none}#end .s{color:var(--cream)!important}#src{background:rgba(20,16,12,.6);padding:8px 14px;left:90px;right:90px;border-radius:4px}#src:empty{display:none}#src.lt{background:none}.q{position:absolute;left:110px;right:110px;background:var(--cream);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);text-align:center;font-size:70px;padding:22px 20px 12px;opacity:0;line-height:1.05}.q.r{background:var(--red);color:var(--cream)}.led{position:absolute;left:70px;right:70px;top:1020px;display:flex;gap:24px}.led>div{flex:1;background:var(--cream);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:24px 22px;opacity:0}.led .k{font-size:30px;letter-spacing:.14em;color:var(--red)}.led .h{font-family:Abril;font-size:54px;line-height:1.02;margin:10px 0}.led .w{font-size:36px;letter-spacing:.03em}.bar{position:absolute;left:90px;right:90px;height:120px;display:flex;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);opacity:0}.bar>div{display:flex;flex-direction:column;justify-content:center;padding:0 20px;font-size:34px;letter-spacing:.06em;color:var(--cream)}.bar b{font-family:Abril;font-size:52px;font-weight:400}.memo{position:absolute;left:120px;right:120px;background:#F4EEDD;border:3px solid var(--ink);padding:40px 46px;box-shadow:12px 12px 0 var(--ink);opacity:0;font-family:Courier,monospace;color:var(--ink)}.memo .m1{font-size:30px;letter-spacing:.1em;color:#6a5a48}.memo .m2{font-size:70px;margin:20px 0 10px;font-weight:700}.memo .m3{font-size:26px;color:#6a5a48}.clipc{position:absolute;left:70px;right:70px;background:#fff;border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);opacity:0;z-index:20}
+.clipc .wb{height:46px;background:#E8E2D4;border-bottom:3px solid var(--ink);display:flex;align-items:center;gap:10px;padding:0 16px;font-family:'Plex';font-size:22px;color:#4a3f33;letter-spacing:.02em}
+.clipc .wb i{width:13px;height:13px;border-radius:50%;background:#B8322A;display:inline-block}
+.clipc .wb i+i{background:#E3A23B}.clipc .wb i+i+i{background:#6E8B4E}
+.clipc .wb span{margin-left:10px}
+.clipc img{display:block;width:100%;padding:14px 22px 30px;background:#fff;box-sizing:border-box}
+.clipc .lab{position:absolute;right:-10px;bottom:-40px;background:var(--red);color:var(--cream);font-size:34px;letter-spacing:.08em;padding:6px 16px 2px;border:4px solid var(--ink)}
+
+.scene img.bg{filter:sepia(.25) contrast(1.05)}
+.docbg{position:absolute;inset:0;background:var(--navy)}
+.docbg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(241,230,207,.10) 2px,transparent 2.5px);background-size:16px 16px}
+.clipc img.doc{padding:18px 26px 26px}
+.chain{position:absolute;left:110px;right:110px;top:560px}
+.chain .it{background:var(--cream);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:16px 24px 10px;margin-bottom:46px;opacity:0;position:relative}
+.chain .it b{font-family:'Abril';font-weight:400;font-size:44px;line-height:1.05;display:block}
+.chain .it span{font-size:34px;letter-spacing:.1em;color:var(--red)}
+.chain .it:not(:last-child):after{content:"";position:absolute;left:50%;bottom:-46px;width:6px;height:40px;background:var(--mus);transform:translateX(-50%)}
+</style></head><body><div id="st">
+<div class="scene" id="s1"><img class="bg" src="img/belas.jpg" style="object-position:38% 50%"><div class="shade" style="height:1400px;background:linear-gradient(180deg,rgba(20,16,12,.88),rgba(20,16,12,.65) 60%,rgba(20,16,12,0))"></div>
+ <div class="big" id="kk" style="top:520px;font-family:Bebas;font-size:64px;letter-spacing:.06em;color:var(--cream)">WHO OWNS ROMEO Y JULIETA?</div>
+ <div class="q" id="h1" style="top:690px;font-size:92px">CUBA TOOK<br>THE FACTORY.</div>
+ <div class="q r" id="h2" style="top:1010px;font-size:92px">NOT THE<br>U.S. NAME.</div></div>
+<div class="scene" id="s2"><img class="bg" src="img/strip.jpg" style="object-position:50% 50%"><div class="shade"></div>
+ <div class="stamp" id="st03" style="left:700px;top:560px">1903<small>HAVANA</small></div>
+ <div class="case" id="pep" style="top:1020px;text-align:center"><h3 style="font-size:60px">JOS&Eacute; &lsquo;PEP&Iacute;N&rsquo; RODR&Iacute;GUEZ</h3><p style="margin-top:10px;font-size:42px">buys the brand<br><span style="font-size:32px;color:#6b5a46">(the brand dates itself to 1875)</span></p></div></div>
+<div class="scene" id="s3"><img class="bg" src="img/inspect.jpg" style="object-position:55% 50%;filter:blur(14px) grayscale(.6) brightness(.55)"><div class="shade"></div>
+ <div class="stamp" id="st46" style="left:700px;top:560px">1946<small>CUBA</small></div>
+ <div class="case" id="chu" style="top:1020px;text-align:center"><h3 style="font-size:62px">WINSTON CHURCHILL</h3><p style="margin-top:10px;font-size:42px">visits Cuba. A cigar size later carries his name.</p></div></div>
+<div class="scene" id="s4"><img class="bg" src="img/reader.jpg" style="object-position:62% 50%;filter:grayscale(1) contrast(1.1) brightness(.85)"><div class="shade"></div>
+ <div class="stamp" id="st60" style="left:700px;top:560px">1960<small>HAVANA</small></div>
+ <div class="banner" id="rev" style="top:1180px">THE STATE TAKES THE FACTORY</div></div>
+<div class="scene" id="s5"><div class="docbg"></div>
+ <div class="banner" id="tm" style="top:520px">U.S. TRADEMARK, 1975&ndash;77</div>
+ <div class="clipc" id="d1" style="top:700px;left:120px;right:120px"><div class="wb"><i></i><i></i><i></i><span>tsdr.uspto.gov &middot; Reg. 1,047,827</span></div><img class="doc" src="shots/st_top.png"><div class="lab">FILED: 24 MAR 1975</div></div>
+ <div class="clipc" id="d2" style="top:820px;left:90px;right:150px"><div class="wb"><i></i><i></i><i></i><span>tsdr.uspto.gov &middot; assignments</span></div><img class="doc" src="shots/as1c.png"><div class="lab">RECORDED: 1 APR 1977</div></div></div>
+<div class="scene" id="s6"><div class="docbg"></div>
+ <div class="clipc" id="d3" style="top:760px"><div class="wb"><i></i><i></i><i></i><span>cigaraficionado.com &middot; Jan/Feb 2018 (quote shortened)</span></div><img class="doc" src="shots/ca_quote.png"><div class="lab">AS REPORTED BY CIGAR AFICIONADO</div></div></div>
+<div class="scene" id="s7"><img class="bg" src="img/loc.jpg" style="object-position:50% 50%;filter:grayscale(1) brightness(.55)"><div class="shade" style="height:1920px;background:rgba(20,16,12,.35)"></div>
+ <div class="chain" id="ch"><div class="it" id="c1"><span>1975</span><b>Lankering Cigar Co.</b></div><div class="it" id="c2"><span>1977</span><b>Wally Frank Ltd., New York</b></div><div class="it" id="c3"><span>1993</span><b>Max Rohr</b></div><div class="it" id="c4"><span>2020</span><b>AUSA Premium Cigar Holdings</b></div></div>
+ <div class="banner" id="dom" style="top:1330px;font-size:44px">1978: PRODUCTION MOVES TO THE DOMINICAN REPUBLIC</div></div>
+<div class="scene" id="s8"><img class="bg" src="img/belas.jpg" style="object-position:70% 50%;filter:grayscale(1) brightness(.5)"><div class="shade"></div>
+ <div class="q r" id="y20" style="top:640px;font-size:80px">2020: TWO DEALS</div>
+ <div class="duo" id="du1" style="top:900px"><div><b>U.S.</b><span>The U.S. business</span><em>Altadis U.S.A. (now Tabacalera USA)</em></div><div><b>HAVANA</b><span>Half of Habanos S.A.</span><em>Cuba's cigar exporter</em></div></div>
+ <div class="q" id="inv" style="top:1250px;font-size:50px">INVESTORS REPORTED<br>TO BE THE SAME</div></div>
+<div class="scene" id="s9"><img class="bg" src="img/belas.jpg" style="object-position:70% 50%;filter:grayscale(1) brightness(.4)"><div class="shade"></div>
+ <div class="q r" id="y25" style="top:640px;font-size:80px">2025: THEY SPLIT</div>
+ <div class="duo" id="du2" style="top:900px"><div id="dl"><b>U.S.</b><span>Separate business</span><em>halfwheel</em></div><div id="dr"><b>HAVANA</b><span>Foreign half of Habanos</span><em>Tied up in sanctions and courts</em></div></div></div>
+<div class="scene" id="s10"><div class="docbg"></div>
+ <div class="clipc" id="d4" style="top:640px"><div class="wb"><i></i><i></i><i></i><span>tsdr.uspto.gov &middot; Reg. 1,047,827</span></div><img class="doc" src="shots/st_ren.png" style="width:60%"><div class="lab">STATUS, 11 DEC 2026</div></div>
+ <div class="clipc" id="d5" style="top:1010px"><div class="wb"><i></i><i></i><i></i><span>tsdr.uspto.gov &middot; prosecution history</span></div><img class="doc" src="shots/st_hist.png"></div>
+ <div class="stamp" id="ren" style="left:700px;top:1150px;width:290px;height:290px;font-size:70px">RENEWED<small>8 NOV 2026</small></div></div>
+<div class="scene" id="s11"><img class="bg" src="img/strip.jpg" style="filter:grayscale(1) brightness(.45)"><div class="shade"></div>
+ <div class="q r" id="one" style="top:640px;font-size:84px">SAME NAME.<br>TWO OWNERS.</div>
+ <div class="duo" id="du3" style="top:1000px"><div><b>CUBA</b><span>Habanos S.A.</span><em>Half owned by the Cuban state</em></div><div><b>U.S.</b><span>AUSA Premium Cigar Holdings</span><em>Fort Lauderdale (trademark owner)</em></div></div></div>
+<div id="end"><div class="h" style="font-size:118px">Who owns the next one?</div><div class="s" style="top:820px">Follow for the next one.</div><div class="l" style="top:1050px">LINK IN BIO</div><div class="d" style="top:1220px">Information, not advertising. We don't sell tobacco. Voice made with AI (ElevenLabs). Images: public-domain postcards (Wikimedia Commons) and Library of Congress; U.S. trademark records (USPTO, 11 Dec 2026).</div></div>
+<div id="brand"><b>The Next Cigar</b> &middot; Who owns it?</div>
+<div id="cap"></div><div id="src"></div>
+<div class="frame"></div><div class="paper"></div>
+</div>
+<script>
+const CH=[[[0.25, 0.49, "Cuba"], [0.49, 0.75, "took"], [0.75, 0.93, "the"], [0.93, 1.39, "Romeo"]], [[1.39, 1.71, "y"], [1.71, 2.35, "Julieta"], [2.35, 2.59, "factory."]], [[3.17, 3.27, "In"], [3.27, 3.65, "America,"]], [[4.07, 4.25, "the"], [4.25, 4.49, "name"], [4.49, 4.85, "went"], [4.85, 5.09, "another"]], [[5.09, 5.41, "way."]], [[5.9, 6.28, "Havana,"]], [[6.58, 7.4, "1903."]], [[8.12, 8.3, "José"], [8.3, 8.78, "“Pepín”"], [8.78, 9.32, "Rodríguez"], [9.32, 10.08, "buys"]], [[10.08, 10.32, "a"], [10.32, 10.58, "cigar"], [10.58, 11.02, "brand"], [11.02, 11.4, "that"]], [[11.4, 11.64, "dates"], [11.64, 12.04, "itself"], [12.04, 12.48, "to"], [12.48, 13.58, "1875."]], [[14.27, 14.41, "In"], [14.41, 15.15, "1946,"]], [[15.45, 15.61, "Winston"], [15.61, 16.09, "Churchill"], [16.09, 16.53, "visits"], [16.53, 16.99, "Cuba."]], [[17.53, 17.61, "A"], [17.61, 17.91, "cigar"], [17.91, 18.27, "size"], [18.27, 18.49, "will"]], [[18.49, 18.67, "later"], [18.67, 18.95, "carry"], [18.95, 19.23, "his"], [19.23, 19.49, "name."]], [[20.06, 20.2, "In"], [20.2, 20.76, "1960,"]], [[21.32, 21.36, "the"], [21.36, 21.62, "Cuban"], [21.62, 21.94, "state"], [21.94, 22.32, "takes"]], [[22.32, 22.6, "over"], [22.6, 22.74, "the"], [22.74, 22.98, "factory."]], [[23.67, 23.79, "But"], [23.79, 23.91, "in"], [23.91, 24.05, "the"], [24.05, 24.33, "U.S.,"]], [[24.79, 24.97, "a"], [24.97, 25.27, "trademark"], [25.27, 25.57, "is"], [25.57, 25.87, "filed"]], [[25.87, 26.23, "in"], [26.23, 27.09, "1975."]], [[27.77, 27.85, "In"], [27.85, 28.81, "1977,"]], [[29.53, 29.61, "Wally"], [29.61, 29.91, "Frank"], [29.91, 30.27, "Ltd.,"]], [[30.81, 30.89, "a"], [30.89, 31.03, "New"], [31.03, 31.29, "York"], [31.29, 32.05, "pipe-and-tobacco"]], [[32.05, 32.51, "company,"]], [[32.67, 32.93, "takes"], [32.93, 33.11, "it"], [33.11, 33.31, "over."]], [[33.8, 34.22, "Cigar"], [34.22, 34.9, "Aficionado"], [35.1, 35.48, "reports"], [35.48, 35.78, "Frank"]], [[35.78, 36.1, "also"], [36.1, 36.34, "bought"], [36.34, 36.5, "the"], [36.5, 36.9, "exiled"]], [[36.9, 37.3, "Rodríguez"], [37.3, 37.9, "family's"], [37.9, 38.24, "trademarks."]], [[39.07, 39.21, "From"], [39.21, 39.47, "there,"]], [[39.73, 39.91, "the"], [39.91, 40.09, "name"], [40.09, 40.47, "passes"], [40.47, 40.73, "from"]], [[40.73, 40.91, "owner"], [40.91, 41.17, "to"], [41.17, 41.53, "owner."]], [[42.05, 42.13, "From"], [42.13, 42.93, "1978,"]], [[43.39, 43.49, "the"], [43.49, 44.05, "non-Cuban"], [44.05, 44.39, "cigars"], [44.39, 44.87, "were"]], [[44.87, 45.11, "made"], [45.11, 45.45, "in"], [45.45, 45.55, "the"], [45.55, 45.87, "Dominican"]], [[45.87, 46.23, "Republic."]], [[46.88, 47.04, "In"], [47.04, 47.52, "2020,"]], [[48.08, 48.12, "the"], [48.12, 48.58, "U.S."]], [[48.58, 48.68, "business"], [48.68, 49.02, "and"], [49.02, 49.32, "half"], [49.32, 49.54, "of"]], [[49.54, 50.0, "Habanos,"]], [[50.56, 50.8, "Cuba's"], [50.8, 51.12, "cigar"], [51.12, 51.68, "exporter,"]], [[51.98, 52.16, "are"], [52.16, 52.44, "sold"], [52.44, 52.76, "in"], [52.76, 52.98, "two"]], [[52.98, 53.5, "deals,"]], [[53.92, 54.04, "to"], [54.04, 54.46, "investors"], [54.46, 55.08, "reported"], [55.08, 55.32, "to"]], [[55.32, 55.44, "be"], [55.44, 55.56, "the"], [55.56, 55.78, "same."]], [[56.4, 56.52, "By"], [56.52, 57.22, "2025,"]], [[57.88, 57.92, "the"], [57.92, 58.1, "trade"], [58.1, 58.42, "site"], [58.42, 58.88, "halfwheel"]], [[58.88, 59.46, "reports,"]], [[59.76, 59.9, "the"], [59.9, 60.08, "two"], [60.08, 60.54, "sides"], [60.54, 60.9, "had"]], [[60.9, 61.22, "split."]], [[61.72, 61.82, "The"], [61.82, 62.06, "foreign"], [62.06, 62.36, "half"], [62.36, 62.52, "of"]], [[62.52, 62.96, "Habanos"], [62.96, 63.52, "is"], [63.52, 63.74, "tied"], [63.74, 63.94, "up"]], [[63.94, 64.1, "in"], [64.1, 64.46, "sanctions"], [64.46, 64.72, "and"], [64.72, 65.0, "courts."]], [[65.68, 65.82, "And"], [65.82, 65.92, "that"], [65.92, 66.7, "1975"], [66.7, 67.04, "U.S."]], [[67.04, 67.52, "trademark?"]], [[68.1, 68.36, "Renewed"], [68.36, 68.66, "last"], [68.66, 69.04, "month,"]], [[69.04, 69.46, "on"], [69.46, 69.56, "the"], [69.56, 69.86, "8th"], [69.86, 69.92, "of"]], [[69.92, 70.16, "November."]], [[70.86, 71.1, "Same"], [71.1, 71.38, "name."]], [[71.9, 72.06, "Two"], [72.06, 72.4, "owners."]], [[73.02, 73.1, "An"], [73.1, 73.42, "embargo"], [73.42, 73.66, "in"], [73.66, 73.98, "between."]], [[74.71, 74.93, "Follow"], [74.93, 75.21, "for"], [75.21, 75.37, "who"], [75.37, 75.63, "owns"]], [[75.63, 75.83, "the"], [75.83, 76.05, "next"], [76.05, 76.27, "one."]]];const TOTAL=79.4;
+
+const E=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const B=x=>{if(x<=0)return 0;if(x>=1)return 1;const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);const lerp=(a,b,x)=>a+(b-a)*x;
+const KEYW=["1875","1903","1946","1960","1975","1977","1978","2020","2025","1993","Cuba","Havana","Romeo","Julieta","Habanos","Renewed","Dominican","Churchill","Frank","8th"];
+function caption(t,stop){const capEl=$('cap');let ci=-1;for(let i=0;i<CH.length;i++)if(t>=CH[i][0][0]-0.05)ci=i;
+ if(ci>=0&&t<CH[ci][CH[ci].length-1][1]+0.8&&t<stop){capEl.innerHTML=CH[ci].map(([s,e,w])=>{const on=t>=s-0.03;const k=KEYW.some(x=>w.replace(/[.,?:]/g,'').startsWith(x));const p=B((t-s+0.03)/.22);return `<span class="${k?'k':''}" style="opacity:${on?1:0};transform:scale(${on?(0.6+0.4*Math.min(p,1)):1})">${w}</span>`}).join(' ');}else capEl.innerHTML='';}
+function show(id,a,b,t){const e=$(id);const o=(t>=a&&t<b)?Math.min(E((t-a)/.25),1-E((t-(b-.2))/.2)):0;e.style.opacity=o;return o;}
+function kb(id,a,b,t,z0,z1,x0,x1){const e=document.querySelector('#'+id+' img.bg');if(!e)return;const p=Math.max(0,Math.min(1,(t-a)/(b-a)));e.style.transform=`scale(${lerp(z0,z1,p)}) translateX(${lerp(x0,x1,p)}px)`;}
+function pop(id,t0,t,mode,base){const e=$(id);const p=B((t-t0)/.35);const pc=Math.min(Math.max(p,0),1);e.style.opacity=Math.min(1,Math.max(0,p*1.6));
+ if(mode=='stamp')e.style.transform=`rotate(-12deg) scale(${2.4-1.4*pc})`;else if(mode=='slam')e.style.transform=`scale(${1.6-0.6*pc})`;else e.style.transform=(base||'')+` translateY(${(1-pc)*60}px) rotate(${(1-pc)*-3}deg)`;}
+const SRC=[[0, 5.8, "Postcard: Belascoaín Ave., Havana (c.1925), public domain · Sources: Excelencias; USPTO"], [5.8, 14.1, "Postcard: Stripping tobacco, Havana (c.1907), public domain · Sources: Excelencias; Habanos S.A."], [14.1, 19.9, "Postcard (blurred): Inspecting tobacco, Havana (c.1910), public domain · Sources: Habanos S.A.; Cigar Aficionado"], [19.9, 23.5, "Postcard: Reader in a cigar factory, Havana (c.1907), public domain · Source: Excelencias"], [23.5, 33.6, "Source: USPTO TSDR, Reg. 1,047,827 (status and assignments, 11 Dec 2026); Pipedia"], [33.6, 38.9, "Source: Cigar Aficionado, “What’s in a Brand Name” (Mottola, Jan/Feb 2018)"], [38.9, 46.7, "Photo: Havana cigar factory, Bain News Service (Library of Congress), public domain · Sources: USPTO; Cigar Aficionado"], [46.7, 56.2, "Postcard: Belascoaín Ave., Havana (c.1925), public domain · Sources: Imperial Brands (27 Apr 2020); halfwheel (Dec 2025)"], [56.2, 65.5, "Postcard: Belascoaín Ave., Havana (c.1925), public domain · Sources: halfwheel (Dec 2025, Nov 2026); Tobacco Reporter (6 Nov 2026)"], [65.5, 70.7, "Source: USPTO TSDR, Reg. 1,047,827 (11 Dec 2026)"], [70.7, 74.6, "Postcard: Stripping tobacco, Havana (c.1907), public domain · Sources: halfwheel (Dec 2025); USPTO TSDR"]];
+const SC=[["s1", -1, 5.8, 1.12, 1.04, 0, 0, [["kk", 0.0, ""], ["h1", 0.0, "slam"], ["h2", 3.1, "slam"]]], ["s2", 5.8, 14.1, 1.03, 1.12, 0, -20, [["st03", 6.5, "stamp"], ["pep", 8.0, ""]]], ["s3", 14.1, 19.9, 1.03, 1.12, 0, -20, [["st46", 14.35, "stamp"], ["chu", 15.4, ""]]], ["s4", 19.9, 23.5, 1.03, 1.12, 0, -20, [["st60", 20.15, "stamp"], ["rev", 21.3, "slam"]]], ["s5", 23.5, 33.6, 1.0, 1.0, 0, 0, [["tm", 23.65, "slam"], ["d1", 24.9, ""], ["d2", 27.8, ""]]], ["s6", 33.6, 38.9, 1.0, 1.0, 0, 0, [["d3", 33.75, ""]]], ["s7", 38.9, 46.7, 1.03, 1.12, 0, -20, [["c1", 39.1, ""], ["c2", 39.75, ""], ["c3", 40.4, ""], ["c4", 41.1, ""], ["dom", 42.0, "slam"]]], ["s8", 46.7, 56.2, 1.03, 1.1, 0, -20, [["y20", 46.9, "slam"], ["du1", 48.05, ""], ["inv", 53.9, "slam"]]], ["s9", 56.2, 65.5, 1.03, 1.1, 0, -20, [["y25", 56.4, "slam"], ["du2", 59.7, ""]]], ["s10", 65.5, 70.7, 1.0, 1.0, 0, 0, [["d4", 65.7, ""], ["d5", 66.9, ""], ["ren", 68.05, "stamp"]]], ["s11", 70.7, 74.6, 1.03, 1.1, 0, -20, [["one", 70.85, "slam"], ["du3", 71.85, ""]]]];
+function render(t){
+ caption(t,74.6);
+ const s=SRC.find(([a,b])=>t>=a&&t<b);$('src').textContent=s?s[2]:'';
+ SC.forEach(([id,a,b,z0,z1,x0,x1,pops])=>{show(id,a,b,t);kb(id,a,b,t,z0,z1,x0,x1);pops.forEach(([pid,pt,mode])=>pop(pid,pt,t,mode));});
+ $('end').style.opacity=E((t-74.6)/.35);
+ const d=$('dl'),r=$('dr');if(d){const p=E((t-60.3)/.6);d.style.transform=`translateX(${-40*p}px) rotate(${-3*p}deg)`;r.style.transform=`translateX(${40*p}px) rotate(${3*p}deg)`;}
+}
+render(0);
+</script></body></html>

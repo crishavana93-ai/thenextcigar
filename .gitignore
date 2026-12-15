@@ -57,3 +57,7 @@ functions/api/shop/catalogue.json
 
 # local screenshot staging, not part of the site
 _preview/
+
+# Reel engine scratch copies of third-party pages (fact-check working files)
+docs/social/reels/_engine/*/work/
+docs/social/reels/*.tgz

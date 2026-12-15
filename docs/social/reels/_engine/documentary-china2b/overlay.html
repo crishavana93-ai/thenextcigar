@@ -1,0 +1,183 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="d3.min.js"></script><script src="topojson-client.min.js"></script><script src="countries.js"></script>
+<style>
+@font-face{font-family:'NR';src:url('newsreader-normal.woff2') format('woff2')}
+@font-face{font-family:'PX';src:url('ibm-plex-sans-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'BB';src:url('bebas.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;font-family:'PX',sans-serif;color:#EDE8E0}
+.bar{position:absolute;left:0;width:1080px;background:#0B0A09;z-index:60}
+.bar.top{top:0;height:300px;border-bottom:2px solid #C9A36A}
+.bar.bot{top:1620px;height:300px;border-top:2px solid #7A2E2A}
+.t1{position:absolute;left:60px;right:60px;top:92px;text-align:center;font-size:46px;letter-spacing:.14em;color:#fff;line-height:1.5;text-transform:uppercase}
+.t2{position:absolute;left:50px;right:50px;top:92px;text-align:center;font-size:40px;letter-spacing:.1em;color:#fff;line-height:1.45;text-transform:uppercase}
+.part{position:absolute;left:0;right:0;top:218px;text-align:center;font-size:26px;letter-spacing:.3em;color:#C9A36A}
+.badge{position:absolute;top:322px;right:44px;font-size:22px;letter-spacing:.22em;color:#C9A36A;z-index:61;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+#prog{position:absolute;top:300px;left:0;height:6px;background:#C24A44;z-index:62;width:0}
+#mid{position:absolute;top:300px;left:0;width:1080px;height:1320px;overflow:hidden}
+#solid{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#24201c 0%,#121110 70%);opacity:0}
+#solid:after{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(rgba(241,230,207,.25) 1px,transparent 1.5px);background-size:6px 6px}
+#photo{position:absolute;left:50%;top:50%;width:1180px;height:1440px;object-fit:cover;transform:translate(-50%,-50%);opacity:0}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.55),rgba(11,10,9,.25) 40%,rgba(11,10,9,.75));opacity:0}
+#map{position:absolute;inset:0;opacity:0;background:#121110}
+.el{position:absolute;opacity:0;z-index:20}
+.clip{left:60px;right:60px;background:#fff;border:5px solid #0B0A09;box-shadow:12px 12px 0 rgba(0,0,0,.6)}
+.clip .wb{height:44px;background:#E8E2D4;border-bottom:3px solid #0B0A09;display:flex;align-items:center;gap:9px;padding:0 14px;font-size:21px;color:#4a3f33}
+.clip .wb i{width:12px;height:12px;border-radius:50%;background:#B8322A;display:inline-block}
+.clip .wb i+i{background:#E3A23B}.clip .wb i+i+i{background:#6E8B4E}
+.clip .wb span{margin-left:8px}
+.clip img{display:block;width:100%;padding:14px 16px;background:#fff}
+.tag{position:absolute;right:-12px;bottom:-34px;background:#C24A44;color:#fff;font-family:'BB';font-size:34px;letter-spacing:.08em;padding:4px 16px 0;border:4px solid #0B0A09}
+.hl{position:absolute;height:22%;background:rgba(227,162,59,.35);mix-blend-mode:multiply;width:0}
+.qcard{left:80px;right:80px;background:#FBF9F4;color:#1C1A17;border-left:12px solid #C24A44;padding:46px 50px 40px;box-shadow:12px 12px 0 rgba(0,0,0,.6)}
+.qcard .src{font-family:'PX';font-size:24px;letter-spacing:.12em;color:#7A2E2A;text-transform:uppercase;margin-bottom:18px}
+.qcard .q{font-family:'NR',serif;font-size:56px;line-height:1.18}
+.qcard .by{font-size:22px;color:#6b5a46;margin-top:18px;letter-spacing:.04em}
+.big{left:0;right:0;text-align:center;font-family:'BB';color:#F7F4EE;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+.cnt{font-family:'NR',serif;color:#C9A36A}
+.sub{font-family:'PX';font-size:28px;letter-spacing:.12em;color:#DCD4C6;text-transform:uppercase;margin-top:14px}
+.stamp{left:0;right:0;text-align:center}
+.stamp span{display:inline-block;font-family:'BB';font-size:96px;letter-spacing:.1em;color:#E2574F;border:9px solid #E2574F;padding:14px 40px 2px;background:rgba(11,10,9,.45);line-height:1}
+.stamp small{display:block;font-family:'PX';font-size:30px;letter-spacing:.2em;margin-top:6px}
+.label{left:60px;font-family:'BB';font-size:46px;letter-spacing:.1em;color:#fff;background:#0B0A09;padding:8px 20px 2px;border-left:8px solid #C9A36A}
+.poster{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:300;background:#121110 url(photo/hav_blur.jpg) center/cover}
+.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.55),rgba(18,17,16,.35) 40%,rgba(18,17,16,.92) 62%)}
+.poster .ph{position:absolute;left:150px;top:230px;width:780px;height:760px;background:url(photo/cz.jpg) 50% 18%/cover;border:4px solid #C9A36A;box-shadow:0 30px 80px rgba(0,0,0,.7);filter:contrast(1.05)}
+.poster .kk{position:absolute;left:0;right:0;top:150px;text-align:center;font-family:'PX';font-size:26px;letter-spacing:.3em;color:#C9A36A}
+.poster .st{position:absolute;right:90px;top:900px;font-family:'BB';font-size:120px;color:#E2574F;border:8px solid #E2574F;padding:10px 26px 0;background:rgba(11,10,9,.75);transform:rotate(-5deg);line-height:1}
+.poster .h{position:absolute;left:40px;right:40px;top:1090px;text-align:center;font-family:'BB';font-size:150px;line-height:.92;color:#F7F4EE;text-shadow:0 8px 30px #000}
+.poster .h span{color:#C9A36A}
+.poster .s{position:absolute;left:70px;right:70px;top:1430px;text-align:center;font-family:'PX';font-size:30px;letter-spacing:.12em;color:#F1E7D6;text-transform:uppercase;line-height:1.5}
+.poster .cr{position:absolute;left:150px;top:1000px;font-family:'PX';font-size:16px;color:#9b9082}
+.slot{left:250px;width:580px;height:700px;border:2px solid #C9A36A;background:#191714;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.slot b{font-family:'BB';font-size:72px;letter-spacing:.08em;color:#F7F4EE}
+.slot i{font-style:normal;font-size:24px;color:#C9A36A;letter-spacing:.06em;margin-top:16px;line-height:1.5}
+.own{left:70px;right:70px}
+.own .row{display:flex;height:150px;border:5px solid #0B0A09;box-shadow:10px 10px 0 rgba(0,0,0,.6)}
+.own .a{flex:1;background:#2C3A55;display:flex;flex-direction:column;justify-content:center;padding:0 22px;font-family:'BB';font-size:40px;letter-spacing:.05em;color:#fff}
+.own .b{flex:1;background:#7A2E2A;display:flex;position:relative;overflow:hidden}
+.own .b .bl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 22px;font-family:'BB';font-size:40px;color:#fff;letter-spacing:.05em}
+.own .b .s1{position:absolute;left:0;top:0;bottom:0;background:#C9A36A;width:0}
+.own .b .s2{position:absolute;right:0;top:0;bottom:0;background:#5b554d;width:0}
+.own small{display:block;font-family:'PX';font-size:20px;letter-spacing:.08em;opacity:.9}
+.own .ttl{font-family:'BB';font-size:52px;letter-spacing:.1em;color:#fff;margin-bottom:14px;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.own .res{font-family:'NR',serif;font-size:86px;color:#C9A36A;margin-top:30px;text-align:center;text-shadow:0 4px 20px rgba(0,0,0,.8);opacity:0}
+.own .res small{font-family:'PX';font-size:24px;color:#DCD4C6;letter-spacing:.1em;text-transform:uppercase}
+#cap{position:absolute;left:70px;right:70px;top:1468px;text-align:center;z-index:40}
+#cap span{display:inline-block;font-family:'PX';font-size:40px;line-height:1.25;color:#fff;background:rgba(11,10,9,.82);padding:8px 20px;border-radius:6px}
+#cap b{color:#E3A23B;font-weight:500}
+#src{position:absolute;left:60px;right:60px;top:1570px;text-align:center;font-size:19px;letter-spacing:.06em;color:rgba(230,224,214,.8);z-index:41;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+#wipe{position:absolute;top:300px;left:0;width:1080px;height:1320px;background:#0B0A09;border-right:10px solid #C24A44;z-index:50;transform:translateX(-1090px)}
+#end{position:absolute;top:300px;left:0;width:1080px;height:1320px;background:#121110;opacity:0;z-index:45;display:flex;flex-direction:column;justify-content:center;padding:0 80px}
+#end .h{font-family:'NR',serif;font-size:76px;line-height:1.15;color:#F7F4EE}
+#end .h em{font-style:normal;color:#C9A36A}
+#end .m{font-family:'NR',serif;font-size:58px;color:#C9A36A;margin-top:70px}
+#end .s{font-size:26px;letter-spacing:.2em;color:#B5AEA2;margin-top:18px;text-transform:uppercase}
+</style></head><body>
+<div id="stage">
+ <div class="bar top"><div class="t1">The real story behind<br>the Cuban cigar crisis</div></div>
+ <div id="prog"></div><div class="badge">THE NEXT CIGAR</div>
+ <div id="mid">
+  <div id="solid"></div><img id="photo" src=""><svg id="map" width="1080" height="1320"></svg><div id="shade"></div>
+  <div class="el clip" id="c_doj0" style="top:520px"><div class="wb"><i></i><i></i><i></i><span>justice.gov · 14 Oct 2025</span></div><img src="docs/k_doj0.png"><div class="tag">US DEPT. OF JUSTICE</div></div>
+  <div class="el clip" id="c_doj1" style="top:500px"><div class="wb"><i></i><i></i><i></i><span>justice.gov · press release</span></div><img src="docs/k_doj1.png"><div class="tag">DOJ</div></div>
+  <div class="el big" id="cnt15" style="top:430px"><div class="cnt" id="cnt15v" style="font-size:118px">$0</div><div class="sub">in bitcoin · DOJ estimate, Oct 2025</div></div>
+  <div class="el slot" id="slot" style="top:200px;padding:0;justify-content:flex-end;background:#191714 url(photo/cz.jpg) 50% 20%/cover"><div style="width:100%;padding:120px 30px 34px;background:linear-gradient(180deg,rgba(18,17,16,0),rgba(18,17,16,.92) 45%)"><b style="font-size:84px">CHEN ZHI</b><i style="display:block">CHAIRMAN · PRINCE GROUP</i><i style="display:block;color:#B9AE9C;font-size:20px;margin-top:10px">Indicted in the US, Oct 2025. Presumed innocent.</i></div></div>
+  <div class="el label" id="lbl_pp" style="top:980px">PHNOM PENH, CAMBODIA</div>
+  <div class="el clip" id="c_doj2" style="top:500px"><div class="wb"><i></i><i></i><i></i><span>justice.gov · press release</span></div><img src="docs/k_doj2.png"><div class="tag">DOJ ALLEGES</div></div>
+  <div class="el clip" id="c_doj3" style="top:520px"><div class="wb"><i></i><i></i><i></i><span>justice.gov · press release</span></div><img src="docs/k_doj3.png"><div class="tag">DOJ</div></div>
+  <div class="el clip" id="c_star" style="top:520px"><div class="wb"><i></i><i></i><i></i><span>thestar.com.my · 12 Nov 2025</span></div><img src="docs/star_1.png"><div class="tag">AFP · PRINCE GROUP STATEMENT</div></div>
+  <div class="el clip" id="c_ofac" style="top:520px"><div class="wb"><i></i><i></i><i></i><span>ofac.treasury.gov · Oct 2025</span></div><img src="docs/ofac_title.png"><div class="tag">US TREASURY DESIGNATION</div></div>
+  <div class="el stamp" id="st_uk" style="top:520px"><span>UK SANCTIONS<small>14 OCT 2025</small></span></div>
+  <div class="el big" id="kick" style="top:520px;font-size:120px;letter-spacing:.06em">HOW DID HE<br><span style="color:#C9A36A">END UP THERE?</span></div>
+  <div class="el qcard" id="q_hw1" style="top:430px"><div class="src">halfwheel.com · Sep 2026</div><div class="q" style="font-size:50px">“Through that stake, he is also the owner of 28.55 percent of Habanos S.A., the largest single shareholder outside of Cuba.”</div><div class="by">halfwheel, on Chen Zhi’s stake via Allied Cigar</div></div>
+  <div class="el big" id="cnt571" style="top:470px"><div class="cnt" id="cnt571v" style="font-size:170px">0%</div><div class="sub">of the Allied Cigar group<br>via a chain of companies · per halfwheel</div></div>
+  <div class="el own" id="own" style="top:430px"><div class="ttl">HABANOS S.A.</div>
+    <div class="row"><div class="a">CUBAN STATE<small>50%</small></div><div class="b"><div class="bl">ALLIED'S GROUP<small>50%</small></div><div class="s1" id="s1"></div><div class="s2" id="s2"></div></div></div>
+    <div class="res" id="res">≈ 28.55%<br><small>57.1% × 50% · indirect stake (halfwheel's figure)</small></div></div>
+  <div class="el stamp" id="st_jan" style="top:560px"><span>ARRESTED<small>6 JAN 2026 · CAMBODIA</small></span></div>
+  <div class="el clip" id="c_ag" style="top:520px"><div class="wb"><i></i><i></i><i></i><span>agbrief.com · 29 Jul 2026</span></div><img src="docs/agbrief_top.png"><div class="tag">CITING CAIXIN</div></div>
+  <div class="el label" id="lbl_bvi" style="top:1000px">BRITISH VIRGIN ISLANDS</div>
+  <div class="el qcard" id="q_hw2" style="top:470px"><div class="src">BVI court ruling · Oct 2026</div><div class="q">“Mere association is not enough.”</div><div class="by">Justice Gerhard Wallbank, as quoted by halfwheel</div></div>
+  <div class="el big" id="court" style="top:520px;font-size:96px;line-height:1.05">LIQUIDATORS DISCHARGED<br><span style="color:#C9A36A">MORE FILINGS PENDING</span></div>
+  <div class="el big" id="quarter" style="top:470px"><div class="cnt" style="font-size:150px">&gt; ¼</div><div class="sub" style="font-size:34px">of Habanos S.A. · indirect stake</div></div>
+  <div class="el big" id="held" style="top:560px;font-size:100px;line-height:1.05">HELD IN CHINA<br><span style="color:#C9A36A">SINCE JANUARY</span></div>
+ </div>
+ <div id="end"><div class="h">More than a quarter of Cuba's cigar company.<br><em>Its holder is in custody in China. The legal fight is not over.</em></div><div class="m">The Next Cigar</div><div class="s">Sources in the caption · thenextcigar.com</div></div>
+ <div id="cap"></div><div id="src"></div><div id="wipe"></div>
+ <div class="bar bot"><div class="t2">Who really owns<br>Cuban cigars?</div><div class="part">THE PRINCE GROUP LINK</div></div>
+  <div class="el poster" id="poster"><div class="kk">THE REAL STORY BEHIND THE CUBAN CIGAR CRISIS</div><div class="ph"></div><div class="st">28.55%</div><div class="h">WHO REALLY OWNS<br><span>CUBAN CIGARS?</span></div><div class="s">He’s in custody in China<br>since January 2026 · presumed innocent</div></div>
+
+</div>
+<script>
+let SHOTS=[],CH=[],SRC=[],TOTAL=80,ENDT=78;
+const E=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const B=x=>{if(x<=0)return 0;if(x>=1)return 1;const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+// ---- map
+const world=topojson.feature(COUNTRIES,COUNTRIES.objects.countries);
+const svg=d3.select('#map');
+const P={pp:[104.92,11.56],mad:[-3.70,40.42],hav:[-82.37,23.11],bei:[116.40,39.90],bvi:[-64.62,18.43],lon:[-0.13,51.5],hk:[114.17,22.32],dxb:[55.27,25.2],par:[2.35,48.86],tor:[-79.38,43.65],mos:[37.62,55.75]};
+const MAPS={
+ m1:{fit:['pp','mad'],pad:150,routes:[['pp','mad']],dots:{pp:'PHNOM PENH',mad:'SPAIN'}},
+ m2:{fit:['hav','bei','mad','tor'],pad:110,routes:[['hav','mad'],['hav','lon'],['hav','bei'],['hav','hk'],['hav','dxb'],['hav','par'],['hav','tor'],['hav','mos']],dots:{hav:'HAVANA'},note:'Habanos sells in 130+ territories (company figure)'},
+ m3:{fit:['pp','bei'],pad:220,routes:[['pp','bei']],dots:{pp:'PHNOM PENH',bei:'BEIJING'}},
+};
+let curMap=null;
+function drawMap(key){
+ const m=MAPS[key];svg.selectAll('*').remove();
+ const pts={type:'MultiPoint',coordinates:m.fit.map(k=>P[k])};
+ const proj=d3.geoNaturalEarth1().fitExtent([[m.pad,m.pad+80],[1080-m.pad,1320-m.pad-160]],pts);
+ const path=d3.geoPath(proj);
+ svg.append('rect').attr('width',1080).attr('height',1320).attr('fill','#121110');
+ svg.append('path').datum(d3.geoGraticule10()).attr('d',path).attr('fill','none').attr('stroke','rgba(201,163,106,.10)').attr('stroke-width',1);
+ svg.selectAll('.c').data(world.features).enter().append('path').attr('d',path).attr('fill','#2a2622').attr('stroke','#4d463e').attr('stroke-width',1);
+ m.routes.forEach(([a,b],i)=>{const g={type:'LineString',coordinates:[P[a],P[b]]};
+   svg.append('path').attr('class','route').attr('data-i',i).datum(g).attr('d',path).attr('fill','none').attr('stroke',key=='m2'?'#C9A36A':'#E2574F').attr('stroke-width',key=='m2'?4:7).attr('stroke-linecap','round');});
+ Object.entries(m.dots).forEach(([k,l])=>{const [x,y]=proj(P[k]);
+   svg.append('circle').attr('class','pulse').attr('cx',x).attr('cy',y).attr('r',14).attr('fill','none').attr('stroke','#C9A36A').attr('stroke-width',4);
+   svg.append('circle').attr('cx',x).attr('cy',y).attr('r',11).attr('fill','#C9A36A').attr('stroke','#0B0A09').attr('stroke-width',3);
+   svg.append('text').attr('x',x).attr('y',y-30).attr('text-anchor','middle').attr('font-family','BB').attr('font-size',46).attr('letter-spacing','.08em').attr('fill','#fff').attr('stroke','#0B0A09').attr('stroke-width',7).attr('paint-order','stroke').text(l);});
+ if(m.note) svg.append('text').attr('x',540).attr('y',1180).attr('text-anchor','middle').attr('font-family','PX').attr('font-size',26).attr('fill','#DCD4C6').attr('letter-spacing','.06em').text(m.note);
+ svg.selectAll('.route').each(function(){const L=this.getTotalLength();this.dataset.len=L;this.style.strokeDasharray=L;this.style.strokeDashoffset=L;});
+ curMap=key;
+}
+function animMap(p,stag){svg.selectAll('.route').each(function(){const i=+this.dataset.i;const L=+this.dataset.len;const q=E(cl((p-i*stag)/0.5,0,1));this.style.strokeDashoffset=L*(1-q);});
+ svg.selectAll('.pulse').attr('r',14+30*((p*3)%1)).attr('opacity',1-((p*3)%1));}
+// ---- render
+function render(t){
+ $('prog').style.width=(1080*cl(t/TOTAL,0,1))+'px';
+ let s=SHOTS.find(x=>t>=x.t0&&t<x.t1)||SHOTS[SHOTS.length-1];
+ const lt=t-s.t0,dur=s.t1-s.t0,kp=cl(lt/dur,0,1);
+ // backgrounds
+ $('solid').style.opacity=(s.bg=='solid')?1:0;
+ const ph=$('photo');
+ if(s.bg.startsWith('img:')){if(!ph.src.endsWith(s.bg.slice(4)))ph.src=s.bg.slice(4);ph.style.opacity=1;ph.style.transform=`translate(calc(-50% + ${-24*kp}px),-50%) scale(${1.02+0.10*kp})`;}else ph.style.opacity=0;
+ const mp=$('map');
+ if(s.bg.startsWith('map:')){const k=s.bg.slice(4);if(curMap!==k)drawMap(k);mp.style.opacity=1;animMap(cl(lt/Math.min(dur,3.2),0,1),k=='m2'?0.08:0);mp.style.transform=`scale(${1+0.05*kp})`;}else mp.style.opacity=0;
+ $('shade').style.opacity=(s.bg.startsWith('v:')||s.bg.startsWith('img:'))?1:0;
+ // elements
+ document.querySelectorAll('.el').forEach(e=>e.style.opacity=0);
+ (s.els||[]).forEach(([id,at,mode])=>{const e=$(id);const p=B((t-at)/.35);const pc=cl(p,0,1);e.style.opacity=cl(p*1.6,0,1);
+   if(mode=='stamp')e.style.transform=`rotate(-8deg) scale(${2.2-1.2*pc})`;
+   else if(mode=='slam')e.style.transform=`scale(${1.5-0.5*pc})`;
+   else e.style.transform=`translateY(${(1-pc)*60}px) rotate(${(1-pc)*-2}deg) scale(${1+0.04*kp})`;});
+ if(s.els&&s.els.find(x=>x[0]=='cnt15')){const at=s.els.find(x=>x[0]=='cnt15')[1];$('cnt15v').textContent='≈ $'+Math.round(15*E(cl((t-at-0.2)/1.8,0,1)))+' BILLION';}
+ if(s.els&&s.els.find(x=>x[0]=='cnt571')){const at=s.els.find(x=>x[0]=='cnt571')[1];$('cnt571v').textContent=(57.1*E(cl((t-at-0.2)/1.5,0,1))).toFixed(1)+'%';}
+ if(s.els&&s.els.find(x=>x[0]=='own')){const at=s.els.find(x=>x[0]=='own')[1];const sp=s.split?E(cl((t-s.t0-0.3)/1.2,0,1)):0;
+   $('s1').style.width=(57.1*sp)+'%';$('s2').style.width=(42.9*sp)+'%';$('res').style.opacity=s.split?E(cl((t-s.t0-1.4)/0.5,0,1)):0;}
+ // wipe between shots marked w
+ const w=$('wipe');const rem=s.t1-t;
+ if(s.wipe&&rem<0.3)w.style.transform=`translateX(${-1090+(1-rem/0.3)*1090}px)`;
+ else if(s.win&&lt<0.22)w.style.transform=`translateX(${(lt/0.22)*1090}px)`;else w.style.transform='translateX(-1090px)';
+ // end
+ $('end').style.opacity=E((t-ENDT)/.4);
+ // captions
+ let ci=-1;for(let i=0;i<CH.length;i++)if(t>=CH[i][0][0]-0.05)ci=i;
+ if(ci>=0&&t<CH[ci][CH[ci].length-1][1]+0.5&&t<ENDT){$('cap').innerHTML='<span>'+CH[ci].map(([a,b2,wd,k])=>`<b style="color:${k?'#E3A23B':'#fff'};opacity:${t>=a-0.03?1:0.35}">${wd}</b>`).join(' ')+'</span>';}else $('cap').innerHTML='';
+ const sr=SRC.find(([a,b2])=>t>=a&&t<b2);$('src').textContent=sr?sr[2]:'';
+}
+window.render=render;
+</script></body></html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="d3.min.js"></script><script src="topojson-client.min.js"></script><script src="countries.js"></script>
+<style>
+@font-face{font-family:'NR';src:url('newsreader-normal.woff2') format('woff2')}
+@font-face{font-family:'PX';src:url('ibm-plex-sans-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'BB';src:url('bebas.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;font-family:'PX',sans-serif;color:#EDE8E0}
+.bar{position:absolute;left:0;width:1080px;background:#0B0A09;z-index:60}
+.bar.top{top:0;height:300px;border-bottom:2px solid #C9A36A}
+.bar.bot{top:1620px;height:300px;border-top:2px solid #7A2E2A}
+.t1{position:absolute;left:60px;right:60px;top:92px;text-align:center;font-size:46px;letter-spacing:.14em;color:#fff;line-height:1.5;text-transform:uppercase}
+.t2{position:absolute;left:50px;right:50px;top:92px;text-align:center;font-size:40px;letter-spacing:.1em;color:#fff;line-height:1.45;text-transform:uppercase}
+.part{position:absolute;left:0;right:0;top:218px;text-align:center;font-size:26px;letter-spacing:.3em;color:#C9A36A}
+.badge{position:absolute;top:322px;right:44px;font-size:22px;letter-spacing:.22em;color:#C9A36A;z-index:61;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+#prog{position:absolute;top:300px;left:0;height:6px;background:#C24A44;z-index:62;width:0}
+#mid{position:absolute;top:300px;left:0;width:1080px;height:1320px;overflow:hidden}
+#solid{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#24201c 0%,#121110 70%);opacity:0}
+#solid:after{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(rgba(241,230,207,.25) 1px,transparent 1.5px);background-size:6px 6px}
+#photo{position:absolute;left:50%;top:50%;width:1180px;height:1440px;object-fit:cover;transform:translate(-50%,-50%);opacity:0}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.55),rgba(11,10,9,.25) 40%,rgba(11,10,9,.75));opacity:0}
+#map{position:absolute;inset:0;opacity:0;background:#121110}
+.el{position:absolute;opacity:0;z-index:20}
+.clip{left:60px;right:60px;background:#fff;border:5px solid #0B0A09;box-shadow:12px 12px 0 rgba(0,0,0,.6)}
+.clip .wb{height:44px;background:#E8E2D4;border-bottom:3px solid #0B0A09;display:flex;align-items:center;gap:9px;padding:0 14px;font-size:21px;color:#4a3f33}
+.clip .wb i{width:12px;height:12px;border-radius:50%;background:#B8322A;display:inline-block}
+.clip .wb i+i{background:#E3A23B}.clip .wb i+i+i{background:#6E8B4E}
+.clip .wb span{margin-left:8px}
+.clip img{display:block;width:100%;padding:14px 16px;background:#fff}
+.tag{position:absolute;right:-12px;bottom:-34px;background:#C24A44;color:#fff;font-family:'BB';font-size:34px;letter-spacing:.08em;padding:4px 16px 0;border:4px solid #0B0A09}
+.hl{position:absolute;height:22%;background:rgba(227,162,59,.35);mix-blend-mode:multiply;width:0}
+.qcard{left:80px;right:80px;background:#FBF9F4;color:#1C1A17;border-left:12px solid #C24A44;padding:46px 50px 40px;box-shadow:12px 12px 0 rgba(0,0,0,.6)}
+.qcard .src{font-family:'PX';font-size:24px;letter-spacing:.12em;color:#7A2E2A;text-transform:uppercase;margin-bottom:18px}
+.qcard .q{font-family:'NR',serif;font-size:56px;line-height:1.18}
+.qcard .by{font-size:22px;color:#6b5a46;margin-top:18px;letter-spacing:.04em}
+.big{left:0;right:0;text-align:center;font-family:'BB';color:#F7F4EE;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+.cnt{font-family:'NR',serif;color:#C9A36A}
+.sub{font-family:'PX';font-size:28px;letter-spacing:.12em;color:#DCD4C6;text-transform:uppercase;margin-top:14px}
+.stamp{left:0;right:0;text-align:center}
+.stamp span{display:inline-block;font-family:'BB';font-size:96px;letter-spacing:.1em;color:#E2574F;border:9px solid #E2574F;padding:14px 40px 2px;background:rgba(11,10,9,.45);line-height:1}
+.stamp small{display:block;font-family:'PX';font-size:30px;letter-spacing:.2em;margin-top:6px}
+.label{left:60px;font-family:'BB';font-size:46px;letter-spacing:.1em;color:#fff;background:#0B0A09;padding:8px 20px 2px;border-left:8px solid #C9A36A}
+.poster{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:300;background:#121110 url(photo/hav_blur.jpg) center/cover}
+.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.55),rgba(18,17,16,.35) 40%,rgba(18,17,16,.92) 62%)}
+.poster .ph{position:absolute;left:150px;top:230px;width:780px;height:760px;background:url(photo/ph.jpg) 50% 50%/cover;border:4px solid #C9A36A;box-shadow:0 30px 80px rgba(0,0,0,.7);filter:contrast(1.05)}
+.poster .kk{position:absolute;left:0;right:0;top:150px;text-align:center;font-family:'PX';font-size:26px;letter-spacing:.3em;color:#C9A36A}
+.poster .st{position:absolute;right:90px;top:900px;font-family:'BB';font-size:120px;color:#E2574F;border:8px solid #E2574F;padding:10px 26px 0;background:rgba(11,10,9,.75);transform:rotate(-5deg);line-height:1}
+.poster .h{position:absolute;left:40px;right:40px;top:1090px;text-align:center;font-family:'BB';font-size:150px;line-height:.92;color:#F7F4EE;text-shadow:0 8px 30px #000}
+.poster .h span{color:#C9A36A}
+.poster .s{position:absolute;left:70px;right:70px;top:1430px;text-align:center;font-family:'PX';font-size:30px;letter-spacing:.12em;color:#F1E7D6;text-transform:uppercase;line-height:1.5}
+.poster .cr{position:absolute;left:150px;top:1000px;font-family:'PX';font-size:16px;color:#9b9082}
+.slot{left:250px;width:580px;height:700px;border:2px solid #C9A36A;background:#191714;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.slot b{font-family:'BB';font-size:72px;letter-spacing:.08em;color:#F7F4EE}
+.slot i{font-style:normal;font-size:24px;color:#C9A36A;letter-spacing:.06em;margin-top:16px;line-height:1.5}
+.own{left:70px;right:70px}
+.own .row{display:flex;height:150px;border:5px solid #0B0A09;box-shadow:10px 10px 0 rgba(0,0,0,.6)}
+.own .a{flex:1;background:#2C3A55;display:flex;flex-direction:column;justify-content:center;padding:0 22px;font-family:'BB';font-size:40px;letter-spacing:.05em;color:#fff}
+.own .b{flex:1;background:#7A2E2A;display:flex;position:relative;overflow:hidden}
+.own .b .bl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 22px;font-family:'BB';font-size:40px;color:#fff;letter-spacing:.05em}
+.own .b .s1{position:absolute;left:0;top:0;bottom:0;background:#C9A36A;width:0}
+.own .b .s2{position:absolute;right:0;top:0;bottom:0;background:#5b554d;width:0}
+.own small{display:block;font-family:'PX';font-size:20px;letter-spacing:.08em;opacity:.9}
+.own .ttl{font-family:'BB';font-size:52px;letter-spacing:.1em;color:#fff;margin-bottom:14px;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.own .res{font-family:'NR',serif;font-size:86px;color:#C9A36A;margin-top:30px;text-align:center;text-shadow:0 4px 20px rgba(0,0,0,.8);opacity:0}
+.own .res small{font-family:'PX';font-size:24px;color:#DCD4C6;letter-spacing:.1em;text-transform:uppercase}
+#cap{position:absolute;left:70px;right:70px;top:1468px;text-align:center;z-index:40}
+#cap span{display:inline-block;font-family:'PX';font-size:40px;line-height:1.25;color:#fff;background:rgba(11,10,9,.82);padding:8px 20px;border-radius:6px}
+#cap b{color:#E3A23B;font-weight:500}
+#src{position:absolute;left:60px;right:60px;top:1570px;text-align:center;font-size:19px;letter-spacing:.06em;color:rgba(230,224,214,.8);z-index:41;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+#wipe{position:absolute;top:300px;left:0;width:1080px;height:1320px;background:#0B0A09;border-right:10px solid #C24A44;z-index:50;transform:translateX(-1090px)}
+#end{position:absolute;top:300px;left:0;width:1080px;height:1320px;background:#121110;opacity:0;z-index:45;display:flex;flex-direction:column;justify-content:center;padding:0 80px}
+#end .h{font-family:'NR',serif;font-size:76px;line-height:1.15;color:#F7F4EE}
+#end .h em{font-style:normal;color:#C9A36A}
+#end .m{font-family:'NR',serif;font-size:58px;color:#C9A36A;margin-top:70px}
+#end .s{font-size:26px;letter-spacing:.2em;color:#B5AEA2;margin-top:18px;text-transform:uppercase}
+.rec{left:70px;right:70px;background:#fff;border:5px solid #0B0A09;box-shadow:12px 12px 0 rgba(0,0,0,.6);color:#1C1A17}
+.rec .wb{height:44px;background:#E8E2D4;border-bottom:3px solid #0B0A09;display:flex;align-items:center;gap:9px;padding:0 14px;font-size:21px;color:#4a3f33}
+.rec .wb i{width:12px;height:12px;border-radius:50%;background:#B8322A;display:inline-block}.rec .wb i+i{background:#E3A23B}.rec .wb i+i+i{background:#6E8B4E}.rec .wb span{margin-left:8px}
+.rec .bd{padding:26px 34px 30px;font-family:Georgia,'NR',serif;font-size:36px;line-height:1.45}
+.rec .bd .k{display:block;font-family:'PX';font-size:20px;letter-spacing:.12em;color:#6b5a46;text-transform:uppercase;margin-top:12px}
+.rec .bd mark{background:linear-gradient(90deg,rgba(227,162,59,.55) var(--p,0%),transparent var(--p,0%));color:inherit;padding:0 2px}
+.rec .tag{position:absolute;right:-12px;bottom:-34px;background:#C24A44;color:#fff;font-family:'BB';font-size:34px;letter-spacing:.08em;padding:4px 16px 0;border:4px solid #0B0A09}
+.rec .mono{font-family:'Courier New',monospace;font-size:29px;line-height:1.5;padding:26px 30px 30px}
+.tl{left:80px;right:80px}
+.tl .r{display:flex;align-items:baseline;gap:26px;padding:20px 0;border-bottom:2px solid rgba(201,163,106,.35);opacity:0}
+.tl .r b{font-family:'NR',serif;font-size:64px;color:#C9A36A;min-width:150px}
+.tl .r span{font-family:'BB';font-size:50px;letter-spacing:.05em;color:#F7F4EE;line-height:1.05}
+.two{left:70px;right:70px}
+.two .c{display:flex;align-items:center;min-height:190px;border:5px solid #0B0A09;box-shadow:10px 10px 0 rgba(0,0,0,.6);margin-bottom:40px;opacity:0}
+.two .c .w{width:250px;align-self:stretch;display:flex;align-items:center;justify-content:center;font-family:'BB';font-size:46px;letter-spacing:.08em;color:#fff;text-align:center;line-height:1}
+.two .c .o{flex:1;padding:22px 28px;background:#F7F4EE;color:#1C1A17;font-family:'BB';font-size:56px;line-height:1;letter-spacing:.03em}
+.two .c .o small{display:block;font-family:'PX';font-size:22px;letter-spacing:.06em;color:#6b5a46;margin-top:10px;text-transform:uppercase}
+.namec{left:250px;width:580px;height:620px;border:2px solid #C9A36A;background:linear-gradient(180deg,#24201c,#121110);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:30px}
+.namec .sil{position:absolute;top:60px;left:50%;width:240px;height:300px;transform:translateX(-50%);opacity:.35}
+.namec b{font-family:'BB';font-size:80px;letter-spacing:.06em;color:#F7F4EE}
+.namec i{font-style:normal;font-size:24px;color:#C9A36A;letter-spacing:.06em;margin-top:12px;line-height:1.5}
+</style></head><body>
+<div id="stage">
+ <div class="bar top"><div class="t1">The real story behind<br>Cuba&rsquo;s exiled cigar names</div></div>
+ <div id="prog"></div><div class="badge">THE NEXT CIGAR</div>
+ <div id="mid">
+  <div id="solid"></div><img id="photo" src=""><svg id="map" width="1080" height="1320"></svg><div id="shade"></div>
+  <div class="el two" id="two" style="top:300px">
+    <div class="c" id="two1"><div class="w" style="background:#2C3A55">IN<br>CUBA</div><div class="o">HABANOS S.A.<small>50% Cuban state &middot; 50% Allied Cigar group</small></div></div>
+    <div class="c" id="two2"><div class="w" style="background:#7A2E2A">IN THE<br>US</div><div class="o">GENERAL CIGAR CO.<small>100% owned by Scandinavian Tobacco Group &middot; Denmark</small></div></div>
+  </div>
+  <div class="el big" id="k_names" style="top:470px;font-size:110px;line-height:1.02">TWO NAMES<br><span style="color:#C9A36A">FROM 19TH-CENTURY HAVANA</span><div class="sub">Names in the voice only &middot; no products shown</div></div>
+  <div class="el namec" id="namec" style="top:250px"><svg class="sil" viewBox="0 0 100 125"><circle cx="50" cy="38" r="24" fill="#C9A36A"/><path d="M8 125 C8 85 30 70 50 70 C70 70 92 85 92 125Z" fill="#C9A36A"/></svg><b>FERNANDO PALICIO</b><i>Cigar maker &middot; fled to the US after<br>Cuba&rsquo;s mass nationalisation</i><i style="color:#9b9082;font-size:19px">No photo licensed &middot; silhouette</i></div>
+  <div class="el rec" id="r_hoyo" style="top:360px"><div class="wb"><i></i><i></i><i></i><span>tsdr.uspto.gov &middot; US Reg. No. 836999</span></div><div class="bd"><span class="k">Cuban name No. 2</span>Registrant: <mark id="m1">F. PALICIO, INC.</mark><span class="k">Registration date</span><mark id="m2">Oct. 17, 1967</mark><span class="k">Status</span>LIVE/REGISTRATION/Issued and Active</div><div class="tag">US TRADEMARK RECORD</div></div>
+  <div class="el rec" id="r_punch" style="top:360px"><div class="wb"><i></i><i></i><i></i><span>tsdr.uspto.gov &middot; US Reg. No. 833576</span></div><div class="bd"><span class="k">Cuban name No. 1</span>Registrant: <mark id="m3">F. PALICIO, INC.</mark><span class="k">Registration date</span><mark id="m4">Aug. 15, 1967</mark><span class="k">Status</span>LIVE/REGISTRATION/Issued and Active</div><div class="tag">US TRADEMARK RECORD</div></div>
+  <div class="el qcard" id="q_ca" style="top:420px"><div class="src">Cigar Aficionado &middot; 2018</div><div class="q" style="font-size:52px">&ldquo;Palicio sold his brands for almost $700,000.&rdquo;</div><div class="by">Reported figure; the buyers were Villazon&rsquo;s owners</div></div>
+  <div class="el rec" id="r_sec" style="top:330px"><div class="wb"><i></i><i></i><i></i><span>sec.gov &middot; 10-K, fiscal 1997, Note 3</span></div><div class="mono">On <mark id="m5">January 21, 1997</mark>, the Company completed its acquisition of two affiliated companies, Villazon and Company, Inc., &hellip; for approximately $81.2 million consisting of <mark id="m6">$91.1 million of purchase price and direct acquisition costs</mark>, less $9.9 million of cash acquired.</div><div class="tag">SEC FILING</div></div>
+  <div class="el big" id="cnt91" style="top:560px"><div class="cnt" id="cnt91v" style="font-size:150px">$0</div><div class="sub">purchase price + acquisition costs &middot; Jan 1997</div></div>
+  <div class="el tl" id="tl" style="top:300px"><div class="r" id="tr1"><b>1997</b><span>General Cigar buys Villazon</span></div><div class="r" id="tr2"><b>2000</b><span>Swedish Match takes control (64%)</span></div><div class="r" id="tr3"><b>2005</b><span>Swedish Match buys the rest</span></div><div class="r" id="tr4"><b>2010</b><span>Its cigars merge into Scandinavian Tobacco Group</span></div></div>
+  <div class="el clip" id="c_stg" style="top:520px"><div class="wb"><i></i><i></i><i></i><span>st-group.com &middot; Annual Report 2025 &middot; p. 143</span></div><div style="position:relative;background:#fff"><img src="shots/stg.png"><div class="hlw" style="position:absolute;left:16px;right:16px;top:14px;bottom:14px"><i class="hl" style="left:2.92%;top:30.99%;height:58.32%" data-w="29.99"></i><i class="hl" style="left:88.08%;top:30.99%;height:58.32%" data-w="8.44"></i></div></div><div class="tag">STG SUBSIDIARIES</div></div>
+  <div class="el stamp" id="st100" style="top:900px"><span>100%<small>SUBSIDIARY</small></span></div>
+  <div class="el rec" id="r_own" style="top:420px"><div class="wb"><i></i><i></i><i></i><span>tsdr.uspto.gov &middot; both registrations, Dec 2026</span></div><div class="bd"><span class="k">Owner name</span><mark id="m7">GENERAL CIGAR CO., INC.</mark><span class="k">Status</span>LIVE/REGISTRATION/Issued and Active</div><div class="tag">CURRENT OWNER</div></div>
+  <div class="el rec" id="r_asg" style="top:380px"><div class="wb"><i></i><i></i><i></i><span>tsdr.uspto.gov &middot; assignment records</span></div><div class="bd"><span class="k">Assigns as of</span><mark id="m8">July 30, 1973</mark><span class="k">From</span>F. PALICIO, INC.<span class="k">To</span><mark id="m9">VILLAZON &amp; COMPANY, INC.</mark> &middot; Tampa, Florida</div><div class="tag">RECORDED NOV. 30, 1973</div></div>
+  <div class="el big" id="k_same" style="top:520px;font-size:130px;line-height:1">SAME NAMES<br><span style="color:#C9A36A">TWO OWNERS</span></div>
+ </div>
+ <div id="end"><div class="h">Same names.<br><em>In Havana, Habanos S.A. In America, a Danish group&rsquo;s subsidiary.</em></div><div class="m">Comment FILE</div><div class="s">The Monday File &middot; free every Monday &middot; sources in the caption</div></div>
+ <div id="cap"></div><div id="src"></div><div id="wipe"></div>
+ <div class="bar bot"><div class="t2">Same names.<br>Two owners?</div><div class="part">THE PALICIO TRADEMARKS</div></div>
+  <div class="el poster" id="poster"><div class="kk">THE REAL STORY BEHIND CUBA&rsquo;S EXILED CIGAR NAMES</div><div class="ph"></div><div class="st">$91.1M<small style="display:block;font-family:PX;font-size:26px;letter-spacing:.12em;margin:6px 0 4px">INCL. COSTS &middot; 1997</small></div><div class="h">SAME NAMES.<br><span>TWO OWNERS.</span></div><div class="s">Two 19th-century Havana cigar names<br>in America: a Danish group&rsquo;s subsidiary</div></div>
+</div>
+<script>
+let SHOTS=[],CH=[],SRC=[],TOTAL=80,ENDT=78;
+const E=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const B=x=>{if(x<=0)return 0;if(x>=1)return 1;const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+// ---- map
+const world=topojson.feature(COUNTRIES,COUNTRIES.objects.countries);
+const svg=d3.select('#map');
+const P={tpa:[-82.46,27.95],rva:[-77.44,37.54],cph:[12.57,55.68],pp:[104.92,11.56],mad:[-3.70,40.42],hav:[-82.37,23.11],bei:[116.40,39.90],bvi:[-64.62,18.43],lon:[-0.13,51.5],hk:[114.17,22.32],dxb:[55.27,25.2],par:[2.35,48.86],tor:[-79.38,43.65],mos:[37.62,55.75]};
+const MAPS={
+ m1:{fit:['hav','tpa'],pad:300,routes:[['hav','tpa']],dots:{hav:'HAVANA',tpa:'TAMPA, FLORIDA'}},
+ m4:{fit:['rva','cph'],pad:250,routes:[['rva','cph']],dots:{rva:'GENERAL CIGAR · USA',cph:'STG · DENMARK'}},
+ m2:{fit:['hav','bei','mad','tor'],pad:110,routes:[['hav','mad'],['hav','lon'],['hav','bei'],['hav','hk'],['hav','dxb'],['hav','par'],['hav','tor'],['hav','mos']],dots:{hav:'HAVANA'},note:'Habanos sells in 130+ territories (company figure)'},
+ m3:{fit:['pp','bei'],pad:220,routes:[['pp','bei']],dots:{pp:'PHNOM PENH',bei:'BEIJING'}},
+};
+let curMap=null;
+function drawMap(key){
+ const m=MAPS[key];svg.selectAll('*').remove();
+ const pts={type:'MultiPoint',coordinates:m.fit.map(k=>P[k])};
+ const proj=d3.geoNaturalEarth1().fitExtent([[m.pad,m.pad+80],[1080-m.pad,1320-m.pad-160]],pts);
+ const path=d3.geoPath(proj);
+ svg.append('rect').attr('width',1080).attr('height',1320).attr('fill','#121110');
+ svg.append('path').datum(d3.geoGraticule10()).attr('d',path).attr('fill','none').attr('stroke','rgba(201,163,106,.10)').attr('stroke-width',1);
+ svg.selectAll('.c').data(world.features).enter().append('path').attr('d',path).attr('fill','#2a2622').attr('stroke','#4d463e').attr('stroke-width',1);
+ m.routes.forEach(([a,b],i)=>{const g={type:'LineString',coordinates:[P[a],P[b]]};
+   svg.append('path').attr('class','route').attr('data-i',i).datum(g).attr('d',path).attr('fill','none').attr('stroke',key=='m2'?'#C9A36A':'#E2574F').attr('stroke-width',key=='m2'?4:7).attr('stroke-linecap','round');});
+ Object.entries(m.dots).forEach(([k,l])=>{const [x,y]=proj(P[k]);
+   svg.append('circle').attr('class','pulse').attr('cx',x).attr('cy',y).attr('r',14).attr('fill','none').attr('stroke','#C9A36A').attr('stroke-width',4);
+   svg.append('circle').attr('cx',x).attr('cy',y).attr('r',11).attr('fill','#C9A36A').attr('stroke','#0B0A09').attr('stroke-width',3);
+   svg.append('text').attr('x',x).attr('y',y-30).attr('text-anchor','middle').attr('font-family','BB').attr('font-size',46).attr('letter-spacing','.08em').attr('fill','#fff').attr('stroke','#0B0A09').attr('stroke-width',7).attr('paint-order','stroke').text(l);});
+ if(m.note) svg.append('text').attr('x',540).attr('y',1180).attr('text-anchor','middle').attr('font-family','PX').attr('font-size',26).attr('fill','#DCD4C6').attr('letter-spacing','.06em').text(m.note);
+ svg.selectAll('.route').each(function(){const L=this.getTotalLength();this.dataset.len=L;this.style.strokeDasharray=L;this.style.strokeDashoffset=L;});
+ curMap=key;
+}
+function animMap(p,stag){svg.selectAll('.route').each(function(){const i=+this.dataset.i;const L=+this.dataset.len;const q=E(cl((p-i*stag)/0.5,0,1));this.style.strokeDashoffset=L*(1-q);});
+ svg.selectAll('.pulse').attr('r',14+30*((p*3)%1)).attr('opacity',1-((p*3)%1));}
+// ---- render
+function render(t){
+ $('prog').style.width=(1080*cl(t/TOTAL,0,1))+'px';
+ let s=SHOTS.find(x=>t>=x.t0&&t<x.t1)||SHOTS[SHOTS.length-1];
+ const lt=t-s.t0,dur=s.t1-s.t0,kp=cl(lt/dur,0,1);
+ // backgrounds
+ $('solid').style.opacity=(s.bg=='solid')?1:0;
+ const ph=$('photo');
+ if(s.bg.startsWith('img:')){if(!ph.src.endsWith(s.bg.slice(4)))ph.src=s.bg.slice(4);ph.style.opacity=1;ph.style.transform=`translate(calc(-50% + ${-24*kp}px),-50%) scale(${1.02+0.10*kp})`;}else ph.style.opacity=0;
+ const mp=$('map');
+ if(s.bg.startsWith('map:')){const k=s.bg.slice(4);if(curMap!==k)drawMap(k);mp.style.opacity=1;animMap(cl(lt/Math.min(dur,3.2),0,1),k=='m2'?0.08:0);mp.style.transform=`scale(${1+0.05*kp})`;}else mp.style.opacity=0;
+ $('shade').style.opacity=(s.bg.startsWith('v:')||s.bg.startsWith('img:'))?1:0;
+ // elements
+ document.querySelectorAll('.el').forEach(e=>e.style.opacity=0);
+ (s.els||[]).forEach(([id,at,mode])=>{const e=$(id);const p=B((t-at)/.35);const pc=cl(p,0,1);e.style.opacity=cl(p*1.6,0,1);
+   if(mode=='stamp')e.style.transform=`rotate(-8deg) scale(${2.2-1.2*pc})`;
+   else if(mode=='slam')e.style.transform=`scale(${1.5-0.5*pc})`;
+   else e.style.transform=`translateY(${(1-pc)*60}px) rotate(${(1-pc)*-2}deg) scale(${1+0.04*kp})`;});
+ if(s.els&&s.els.find(x=>x[0]=='cnt15')){const at=s.els.find(x=>x[0]=='cnt15')[1];$('cnt15v').textContent='≈ $'+Math.round(15*E(cl((t-at-0.2)/1.8,0,1)))+' BILLION';}
+ if(s.els&&s.els.find(x=>x[0]=='cnt571')){const at=s.els.find(x=>x[0]=='cnt571')[1];$('cnt571v').textContent=(57.1*E(cl((t-at-0.2)/1.5,0,1))).toFixed(1)+'%';}
+ if(s.els&&s.els.find(x=>x[0]=='own')){const at=s.els.find(x=>x[0]=='own')[1];const sp=s.split?E(cl((t-s.t0-0.3)/1.2,0,1)):0;
+   $('s1').style.width=(57.1*sp)+'%';$('s2').style.width=(42.9*sp)+'%';$('res').style.opacity=s.split?E(cl((t-s.t0-1.4)/0.5,0,1)):0;}
+
+ // R7 extras
+ const has=id=>s.els&&s.els.find(x=>x[0]==id);const at=id=>has(id)?has(id)[1]:0;
+ if(has('cnt91')){$('cnt91v').textContent='$'+(91.1*E(cl((t-at('cnt91')-0.2)/1.6,0,1))).toFixed(1)+' MILLION';}
+ [['m1','r_hoyo',0.4],['m2','r_hoyo',1.2],['m3','r_punch',0.4],['m4','r_punch',1.2],['m5','r_sec',0.5],['m6','r_sec',1.6],['m7','r_own',0.5],['m8','r_asg',0.4],['m9','r_asg',1.1]].forEach(([m,r,d])=>{$(m).style.setProperty('--p',(has(r)?100*E(cl((t-at(r)-d)/0.7,0,1)):0)+'%');});
+ document.querySelectorAll('#c_stg .hl').forEach(e=>{e.style.width=(has('c_stg')?parseFloat(e.dataset.w)*E(cl((t-at('c_stg')-0.6)/0.7,0,1)):0)+'%';});
+ ['tr1','tr2','tr3','tr4'].forEach((id,i)=>{const T=(s.tl||[])[i];const p=(has('tl')&&T!=null)?E(cl((t-T)/0.4,0,1)):0;$(id).style.opacity=p;$(id).style.transform=`translateX(${(1-p)*-60}px)`;});
+ ['two1','two2'].forEach((id,i)=>{const T=(s.two||[])[i];const p=(has('two')&&T!=null)?E(cl((t-T)/0.4,0,1)):0;$(id).style.opacity=p;$(id).style.transform=`translateY(${(1-p)*40}px)`;});
+ // wipe between shots marked w
+ const w=$('wipe');const rem=s.t1-t;
+ if(s.wipe&&rem<0.3)w.style.transform=`translateX(${-1090+(1-rem/0.3)*1090}px)`;
+ else if(s.win&&lt<0.22)w.style.transform=`translateX(${(lt/0.22)*1090}px)`;else w.style.transform='translateX(-1090px)';
+ // end
+ $('end').style.opacity=E((t-ENDT)/.4);
+ // captions
+ let ci=-1;for(let i=0;i<CH.length;i++)if(t>=CH[i][0][0]-0.05)ci=i;
+ if(ci>=0&&t<CH[ci][CH[ci].length-1][1]+0.5&&t<ENDT){$('cap').innerHTML='<span>'+CH[ci].map(([a,b2,wd,k])=>`<b style="color:${k?'#E3A23B':'#fff'};opacity:${t>=a-0.03?1:0.35}">${wd}</b>`).join(' ')+'</span>';}else $('cap').innerHTML='';
+ const sr=SRC.find(([a,b2])=>t>=a&&t<b2);$('src').textContent=sr?sr[2]:'';
+}
+window.render=render;
+</script></body></html>
