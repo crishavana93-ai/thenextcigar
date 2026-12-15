@@ -9,6 +9,8 @@
  *  - opens after the reader has scrolled half the page or spent 25 s on it;
  *    on phones only after scrolling (never over the first screen)
  *  - waits while the analytics-choice banner is open, so the two never stack
+ *  - one prompt per visit: never after the article slide-in has shown, and the
+ *    slide-in never shows after this has opened (15 Dec 2026)
  * The room photo and the file image load only when the pop-up opens.
  */
 import SubscribeForm from "./SubscribeForm.astro";
@@ -69,6 +71,8 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
 
     function open() {
       if (opened) return;
+      // One prompt per visit: not after the article slide has shown.
+      try { if (sessionStorage.getItem("tnc_slide_shown")) { cleanup(); return; } } catch {}
       if (consentOpen()) { setTimeout(open, 2000); return; }
       opened = true;
       cleanup();

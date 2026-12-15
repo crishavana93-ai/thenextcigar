@@ -53,13 +53,19 @@ import SubscribeForm from "../SubscribeForm.astro";
       setTimeout(() => el.setAttribute("hidden", ""), 300);
     };
 
+    // One prompt per visit: if the file pop-up has opened in this visit, the
+    // slide stays away (and the pop-up stays away once the slide has shown).
+    const popupSeen = () => { try { return !!sessionStorage.getItem("tnc_edition_popup"); } catch { return false; } };
+
     const onScroll = () => {
       if (shown) return;
+      if (popupSeen()) { window.removeEventListener("scroll", onScroll); return; }
       const h = document.documentElement;
       const max = h.scrollHeight - h.clientHeight;
       if (max <= 0) return;
       if (h.scrollTop / max < 0.6 || endBoxVisible) return;
       shown = true;
+      try { sessionStorage.setItem("tnc_slide_shown", "1"); } catch {}
       el.removeAttribute("hidden");
       requestAnimationFrame(() => el.classList.add("is-open"));
     };

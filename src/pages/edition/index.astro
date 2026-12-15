@@ -275,7 +275,8 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
         try { localStorage.setItem("tnc_subscribed", String(Date.now())); localStorage.removeItem(KEY); } catch {}
         const list = form.querySelector("[data-inside]")!;
         list.innerHTML = "";
-        topics.forEach((t) => { const li = document.createElement("li"); li.textContent = t.replace("History & famous smokers", "History & famous names"); list.appendChild(li); });
+        // Skipped the questions: list the two parts every reader gets, not an empty box.
+        (topics.length ? topics : ["The week in sixty seconds", "One chart"]).forEach((t) => { const li = document.createElement("li"); li.textContent = t.replace("History & famous smokers", "History & famous names"); list.appendChild(li); });
         (form.querySelector("[data-edname]") as HTMLElement).textContent = editionName() + " · No. 1";
         try { navigator.sendBeacon?.("/api/out", new Blob([JSON.stringify({ host: "signup.edition-quiz", page: location.pathname })], { type: "application/json" })); } catch {}
         go(6);
