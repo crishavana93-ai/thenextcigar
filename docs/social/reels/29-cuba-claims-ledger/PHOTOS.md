@@ -30,12 +30,34 @@ Cris asked for a front page in the manner of a magazine cover: masthead, datelin
 
 Every figure printed on the cover is from an opened primary source: 8,821 claims, 5,913 awards, $1,902,202,284.95 principal, Amount of Fund $0, the talks of 2015 and 2016, and the 7 December denial in No. 26-416. An earlier draft said "no settlement in sixty-seven years"; that unanchored count was cut to "Still no settlement", for the same reason the fact-check cut "sixty-five years" from the script.
 
+## Moving footage (18 Dec, Cris's direction: real video, nothing generic)
+
+| Clip | Shows | Source and licence | Credit on screen |
+|---|---|---|---|
+| `cf/dc_*`, `cf/dc2_*` | Miguel Díaz-Canel speaking at a press conference | Commons, "Miguel Diaz-Canel pardoning people serving sentences is a sovereign decision.webm", **teleSUR**, **public domain**. Cropped to remove the broadcaster's chyron, ticker and corner logos — no third-party branding is shown | Díaz-Canel press conference · teleSUR (public domain) |
+| `cf/orroom_*`, `cf/orwide_*`, `cf/orraul1_*`, `cf/orraul2_*` | Raúl Castro speaking, and both leaders at the podiums with the Cuban and US flags | Commons, "President Obama and President Raul Castro of Cuba Hold a Joint Press Conference.webm", **The White House**, 22 March 2016, **public domain**. Cropped to remove the WH.GOV corner mark | Obama–Castro joint press conference, Havana, 22 Mar 2016 · The White House (public domain) |
+
+**Why this footage and not other Cuban footage.** The press-conference clip is the Havana normalisation period in which the claims talks actually ran — first round 8 December 2015, second July 2016 — so it carries the line about those talks. The on-screen source line names the date of the footage *and* the dates of the talks separately, so nobody can read the pictures as footage of the claims meetings themselves, which we do not have.
+
+## Archive stills for the 1959 line
+
+| File | Shows | Licence | Credit |
+|---|---|---|---|
+| `photos/sugar_mill.jpg` | Sugar mill, Matanzas Province, Cuba, c. 1898 | public domain | Cuban sugar mill, Matanzas, c.1898 — public domain |
+| `photos/sugar_ref.jpg` | Sugar refinery, Cárdenas, Cuba, 1909 | public domain | Refinery, Cárdenas, 1909 — public domain |
+
+Both predate the nationalisation by decades, so the on-screen source line gives their dates. They illustrate the industry the script names; they are not presented as pictures of the 1960 takings.
+
 ## Considered and rejected
 - **"Habana basura 2026-01-26.jpg"** (CC BY-SA 4.0, Escla) and **"El capitolio no power.png"** (PD, La Prensa Gráfica): current Havana, but a rubbish-strewn street or a blacked-out Capitolio under a line about sixty-five years reads as a political verdict on Cuba today. The reel attributes and does not editorialise, so both are out.
 - **"Havana - Tobacco Warehouse.jpg"** and **"Ouvrières cubaines préparant les feuilles de tabac"** (both PD): tobacco leaf in shot. Not a cigar and not smoking imagery, but close enough to the KOVFS line that a neutral Havana street is the safer picture.
 - **Díaz-Canel crowd and group shots** (Commons): he is not identifiable, or other heads of state dominate the frame.
 - **Raúl Castro, other Commons options**: the 2016 categories are Colombia peace-deal group photographs where he is one of a row of heads of state. The White House photograph crops to a clean three-quarter portrait, and is public domain rather than share-alike.
-- **`photos/havana_puerto.jpg`**: downloaded, then dropped — flat grey harbour, no subject.
+- **`photos/havana_puerto.jpg`**, **`photos/havana_rampa.jpg`**: downloaded, then **removed from the cut on 18 Dec** — modern skyline and street views are generic to this story. Replaced with archive sugar-industry stills and the press-conference footage.
+- **Havana street video** (Calzada de Managua ×2, collective taxi, all CC BY-SA 4.0, RG72): private individuals are the subject of every frame. Same reason the Cairo street-vendor photo was rejected.
+- **"Havanna Panorama.ogv"** (CC BY 3.0, InZweiZeiten): a tourist bay view. Real, licence-safe, and generic — it illustrates "Havana", not this news. Cut.
+- **"DOJ announces the indictment of Raúl Castro…webm"** (The White House, public domain): never actually shows Raúl Castro, is a government-produced advocacy card carrying its own headline and branding, and concerns a separate indictment. Running it as b-roll would import the White House's framing and imply a link this story does not make. Not used.
+- **Marco Rubio footage**: Wikimedia Commons holds no video of him. He is not named in the script, so no still was dropped in as decoration either.
 
 ## Share-alike note
 Four of the six photographs are CC BY-SA. The credit line on screen and in the caption names the author and the licence, as TNC has done since the Cairo and Upmann reels.

@@ -32,7 +32,9 @@ Voice made with AI.
 
 Sources: Foreign Claims Settlement Commission, justice.gov/fcsc/claims-against-cuba (US government work, public domain); 22 U.S.C. § 6082; US Supreme Court docket No. 26-416; US Court of Appeals for the Eleventh Circuit, No. 24-11487, 23 July 2026; The New York Times, 11 December 2026; AFP, 17 December 2026; US–Cuba claims talks, Havana, 8 December 2015 and July 2016.
 
-Photos, all via Wikimedia Commons: Miguel Díaz-Canel — Lula Oficial (CC BY-SA 4.0); U.S. Capitol — Ron Cogswell (CC BY 2.0); Havana — Antonio Schubert (CC BY-SA 2.0), Aniol (CC BY-SA 4.0) and Tacorontey (CC BY-SA 4.0); U.S. Department of Justice and U.S. National Archives — Gunnar Klack (CC BY-SA 4.0); U.S. Supreme Court — Beyond My Ken (CC BY-SA 4.0).
+Footage, via Wikimedia Commons: Díaz-Canel press conference — teleSUR (public domain); Obama–Castro joint press conference, Havana, 22 March 2016 — The White House (public domain). The claims talks themselves were held on 8 December 2015 and in July 2016; the footage is from the same normalisation period, not from those meetings.
+
+Stills, via Wikimedia Commons: Raúl Castro, Panama 2015 — The White House (public domain); Miguel Díaz-Canel, 2025 — Lula Oficial (CC BY-SA 4.0); sugar mill, Matanzas, c.1898, and refinery, Cárdenas, 1909 — public domain; U.S. Capitol — Ron Cogswell (CC BY 2.0); U.S. Department of Justice and U.S. National Archives — Gunnar Klack (CC BY-SA 4.0); U.S. Supreme Court — Beyond My Ken (CC BY-SA 4.0).
 
 Information, not advertising. We sell no tobacco.
 #thenextcigar #businessnews

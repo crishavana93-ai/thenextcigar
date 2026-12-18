@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'NR';src:url('newsreader-normal.woff2') format('woff2')}
+@font-face{font-family:'PX';src:url('ibm-plex-sans-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'BB';src:url('bebas.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#0B0A09;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;font-family:'PX',sans-serif;color:#F7F4EE}
+#photo,#photo2{position:absolute;left:50%;top:50%;width:1200px;height:2040px;object-fit:cover;transform:translate(-50%,-50%);}
+#photo2{opacity:0}
+#grade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.62) 0%,rgba(11,10,9,.18) 30%,rgba(11,10,9,.28) 55%,rgba(11,10,9,.88) 85%,rgba(11,10,9,.96) 100%)}
+#grain{position:absolute;inset:0;opacity:.14;background-image:radial-gradient(rgba(241,230,207,.3) 1px,transparent 1.5px);background-size:6px 6px}
+#prog{position:absolute;top:0;left:0;height:7px;background:#C24A44;z-index:62;width:0}
+.badge{position:absolute;top:54px;left:0;right:0;text-align:center;font-size:24px;letter-spacing:.28em;color:#C9A36A;z-index:61;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.el{position:absolute;opacity:0;z-index:20;left:70px;right:70px}
+.kick{font-family:'PX';font-size:28px;letter-spacing:.3em;color:#C9A36A;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.huge{font-family:'NR',serif;font-size:190px;line-height:1;color:#F7F4EE;text-shadow:0 8px 40px rgba(0,0,0,.9)}
+.sub{font-family:'PX';font-size:38px;line-height:1.5;color:#EDE8E0;text-shadow:0 3px 16px rgba(0,0,0,.95)}
+.sub b{color:#E3A23B;font-weight:500}
+.vname{font-family:'NR',serif;font-size:96px;line-height:1.05;color:#F7F4EE;text-shadow:0 6px 30px rgba(0,0,0,.95)}
+.vline{width:120px;height:5px;background:#C24A44;margin:28px 0}
+.vsub{font-family:'PX';font-size:36px;line-height:1.5;color:#EDE8E0;text-shadow:0 3px 14px rgba(0,0,0,.95)}
+.chip{display:inline-block;font-family:'BB';font-size:34px;letter-spacing:.12em;color:#0B0A09;background:#C9A36A;padding:8px 20px 2px;margin-top:30px}
+.chip.red{background:#E2574F;color:#fff}
+.made{font-family:'NR',serif;font-size:76px;line-height:1.2;color:#F7F4EE;text-shadow:0 6px 30px rgba(0,0,0,.95)}
+.made em{font-style:italic;color:#C9A36A}
+.law{background:rgba(11,10,9,.78);border-left:10px solid #C9A36A;padding:44px 48px;backdrop-filter:blur(2px)}
+.law .t{font-family:'PX';font-size:26px;letter-spacing:.22em;color:#C9A36A;text-transform:uppercase;margin-bottom:22px}
+.law .b{font-family:'NR',serif;font-size:47px;line-height:1.3;color:#F7F4EE}
+.law .b em{font-style:normal;color:#E3A23B}
+.law .f{font-family:'PX';font-size:28px;letter-spacing:.08em;color:#DCD4C6;margin-top:24px}
+.url{font-family:'BB';font-size:56px;letter-spacing:.06em;color:#E3A23B;text-shadow:0 4px 20px rgba(0,0,0,.95)}
+#src{position:absolute;left:60px;right:60px;bottom:46px;text-align:center;font-size:19px;letter-spacing:.05em;color:rgba(230,224,214,.85);z-index:41;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+#count{position:absolute;top:120px;right:70px;font-family:'BB';font-size:40px;letter-spacing:.1em;color:rgba(247,244,238,.85);z-index:61;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+</style></head><body>
+<div id="stage">
+ <img id="photo" src=""><img id="photo2" src="">
+ <div id="grade"></div><div id="grain"></div>
+ <div id="prog"></div><div class="badge">THE NEXT CIGAR</div><div id="count"></div>
+ <div class="el" id="s1" style="top:1180px"><div class="kick">The Lounge Map &middot; No. 2</div><div class="huge">Cairo.</div><div class="sub" style="margin-top:26px">Four cigar rooms, checked on<br>their own websites and profiles.</div></div>
+ <div class="el" id="s2" style="top:1210px"><div class="made">This one started with<br>a reader&rsquo;s tip from Cairo.<br><em>Thank you, Mahmoud.</em></div></div>
+ <div class="el" id="s3" style="top:1150px"><div class="kick">Garden City</div><div class="vname">il Salone</div><div class="vline"></div><div class="vsub">A private cigar lounge in Garden City.</div><div class="chip">BY RESERVATION</div></div>
+ <div class="el" id="s4" style="top:1110px"><div class="kick">New Cairo</div><div class="vname">1897 Bar &amp;<br>Cigar Lounge</div><div class="vline"></div><div class="vsub">Kempinski Palace Cairo, New Cairo.<br>Daily 18:00&ndash;01:00.</div><div class="chip red">RENOVATION SCHEDULED &middot; CHECK FIRST</div></div>
+ <div class="el" id="s5" style="top:1150px"><div class="kick">Heliopolis</div><div class="vname">Cigar Lounge</div><div class="vline"></div><div class="vsub">Hilton Cairo Heliopolis.<br>Daily 19:00&ndash;01:00.</div><div class="chip">HELIOPOLIS</div></div>
+ <div class="el" id="s6" style="top:1150px"><div class="kick">Zamalek</div><div class="vname">Billiard Bar</div><div class="vline"></div><div class="vsub">Cairo Marriott Hotel, Zamalek.<br>Daily 18:00&ndash;02:00.</div><div class="chip">ZAMALEK</div></div>
+ <div class="el" id="s7" style="top:980px"><div class="law"><div class="t">Good to know &middot; the law</div><div class="b">Egypt bans smoking in <em>government offices, schools, health facilities, and sports and social clubs.</em> In bars and hotels, the house rules decide.</div><div class="f">Source: Law 52/1981, as amended by Law 154/2007.</div></div></div>
+ <div class="el" id="s8" style="top:1140px"><div class="made" style="font-size:64px">All four are on the Lounge Map.</div><div class="url" style="margin-top:34px">thenextcigar.com/lounge/map/cairo</div><div class="sub" style="margin-top:30px">Been to Cairo? Tell us where to go next.<br><b>Link in bio.</b></div></div>
+ <div id="src"></div>
+</div>
+<script>
+const E=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const $=id=>document.getElementById(id);const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const SC=[
+ {t0:0.0, t1:5.22, img:'photos/ilsalone_goldchairs.jpg', el:'s1', n:'', src:'Photo: il Salone, with permission'},
+ {t0:5.22, t1:9.24, img:'photos/nile_night.jpg', el:'s2', n:'', src:'Photo: Vyacheslav Argenberg, Wikimedia Commons, CC BY 4.0'},
+ {t0:9.24, t1:14.26, img:'photos/ilsalone_logowall.jpg', el:'s3', n:'1 / 4', pos:'100% 50%', src:'Source: its Instagram profile · Photo: il Salone, with permission'},
+ {t0:14.26,t1:25.92, img:'photos/newcairo_90th.jpg', el:'s4', n:'2 / 4', dark:1, z:1.52, dy:-520, src:'Source: Kempinski; Hospitality Net · Photo: 90th St, New Cairo — Ashashyou, Wikimedia Commons, CC BY-SA 4.0'},
+ {t0:25.92,t1:31.74, img:'photos/heliopolis_baron.jpg', el:'s5', n:'3 / 4', src:'Source: Hilton · Photo: Baron Empain Palace, Heliopolis — Nabbegat, Wikimedia Commons, CC BY 4.0'},
+ {t0:31.74,t1:38.16, img:'photos/marriott_entrance.jpg', el:'s6', n:'4 / 4', src:'Source: Marriott · Photo: Gezirah Palace entrance, Cairo Marriott — Jean-Pierre Dalbéra, CC BY 2.0'},
+ {t0:38.16,t1:47.74, img:'photos/gardencity_street.jpg', el:'s7', n:'', dark:1, src:'Sources: Egypt Today (2026); Tobacco Control Laws (2022) · Photo: Sergeantsliz, Wikimedia Commons, CC0'},
+ {t0:47.74,t1:58.6, img:'photos/nile_bridge_night.jpg', el:'s8', n:'', src:'Information, not advertising · sources in the caption'}
+];
+const TOTAL=58.6;
+function render(t){
+ $('prog').style.width=(1080*cl(t/TOTAL,0,1))+'px';
+ let s=SC.find(x=>t>=x.t0&&t<x.t1)||SC[SC.length-1];
+ const lt=t-s.t0,dur=s.t1-s.t0,kp=cl(lt/dur,0,1);
+ const ph=$('photo');
+ if(!ph.src.endsWith(encodeURI(s.img)))ph.src=s.img;
+ const bz=s.z||1.04, bdy=s.dy||0; ph.style.transform=`translate(calc(-50% + ${-30*kp}px),calc(-50% + ${bdy-14*kp}px)) scale(${bz+0.09*kp})`;
+ // crossfade-in at scene start
+ ph.style.objectPosition=s.pos||'50% 50%'; ph.style.opacity=1; $('photo2').style.opacity=0; ph.style.filter=s.dark?'brightness(0.62) saturate(0.82)':'none';
+ document.querySelectorAll('.el').forEach(e=>e.style.opacity=0);
+ const e=$(s.el);const p=E(cl((lt-0.15)/0.55,0,1));
+ e.style.opacity=p; e.style.transform=`translateY(${(1-p)*70}px)`;
+ $('count').textContent=s.n;
+ $('src').textContent=s.src;
+}
+window.render=render;
+</script></body></html>
