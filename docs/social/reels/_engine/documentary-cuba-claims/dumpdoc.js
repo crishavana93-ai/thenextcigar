@@ -1,0 +1,12 @@
+const { chromium } = require('playwright');
+(async()=>{const name=process.argv[2];
+const b=await chromium.launch();
+const p=await b.newPage({viewport:{width:1180,height:1000},deviceScaleFactor:2});
+await p.goto('file://'+process.cwd()+'/src/'+name+'.html');
+await p.waitForTimeout(500);
+const h=await p.evaluate(()=>document.body.scrollHeight);
+await p.setViewportSize({width:1180,height:Math.min(h+20,12000)});
+await p.screenshot({path:'shots/'+name+'.png',fullPage:true});
+const boxes=await p.evaluate(()=>{const out=[];document.querySelectorAll('td,p,h1,h2,div.crumb,span.m').forEach(e=>{const t=(e.textContent||'').trim().replace(/\s+/g,' ');if(t&&t.length<400){const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)out.push([t.slice(0,120),Math.round(r.x),Math.round(r.y+window.scrollY),Math.round(r.width),Math.round(r.height)]);}});return out;});
+require('fs').writeFileSync('shots/boxes_'+name+'.json',JSON.stringify(boxes,null,1));
+await b.close();console.log(name,'page height',h);})();
