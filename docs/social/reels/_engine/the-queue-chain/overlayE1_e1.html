@@ -1,0 +1,288 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'BB';src:url('bebas.woff2') format('woff2')}
+@font-face{font-family:'PX';src:url('ibm-plex-sans-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'NR';src:url('newsreader-normal.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#0B0A09;overflow:hidden;font-family:'PX',sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.bar{position:absolute;left:0;width:1080px;background:#0B0A09;z-index:60}
+.bar.top{top:0;height:276px;border-bottom:2px solid #C9A36A}
+.bar.bot{top:1644px;height:276px;border-top:2px solid #7A2E2A}
+.bar .t1{position:absolute;left:60px;top:112px;font-family:'NR',serif;font-size:58px;line-height:1.08;color:#F7F4EE}
+.bar .part{position:absolute;left:60px;top:214px;font-family:'PX';font-size:23px;letter-spacing:.22em;color:#C9A36A}
+#prog{position:absolute;left:0;top:0;height:7px;background:#C9A36A;z-index:400}
+.badge{position:absolute;right:56px;top:92px;font-family:'PX';font-size:22px;letter-spacing:.24em;color:#C9A36A;z-index:70}
+#mid{position:absolute;left:0;top:276px;width:1080px;height:1368px;overflow:hidden}
+#photo{position:absolute;left:50%;top:50%;width:1080px;min-height:1368px;object-fit:cover;transform:translate(-50%,-50%);filter:saturate(.80) contrast(1.07)}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.78) 0%,rgba(11,10,9,.42) 40%,rgba(11,10,9,.86) 100%)}
+.el{position:absolute;opacity:0;z-index:50}
+
+/* ---------- the chain of custody ---------- */
+#chain{position:absolute;left:0;right:0;top:0;bottom:0;z-index:52}
+.trail{position:absolute;left:70px;right:70px;top:150px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;opacity:0}
+.trail b{font-family:'BB';font-size:30px;letter-spacing:.07em;color:#6f675c;line-height:1;
+  border:1px solid rgba(201,163,106,.28);padding:8px 13px 4px;white-space:nowrap}
+.trail b.on{color:#0B0A09;background:#C9A36A;border-color:#C9A36A}
+.trail b.past{color:#A89B88;border-color:rgba(201,163,106,.5)}
+.trail s{font-family:'PX';font-size:22px;color:#5c554c;text-decoration:none}
+.lnk{position:absolute;left:84px;right:84px;top:470px;opacity:0;
+     border:2px solid rgba(201,163,106,.65);background:rgba(14,12,10,.95);
+     padding:30px 34px 32px;box-shadow:0 22px 52px rgba(0,0,0,.7)}
+.lnk .yr{font-family:'BB';font-size:40px;letter-spacing:.10em;color:#C9A36A;line-height:1}
+.lnk .nm{font-family:'NR',serif;font-size:68px;line-height:1.04;color:#F7F4EE;margin-top:8px}
+.lnk .sub{font-family:'PX';font-size:25px;letter-spacing:.05em;color:#9b9183;margin-top:12px;line-height:1.4}
+.lnk.hot{border-color:#E2574F}
+.lnk.hot .yr{color:#E2574F}
+.rail{position:absolute;left:50%;width:3px;background:linear-gradient(180deg,rgba(201,163,106,0),rgba(201,163,106,.8),rgba(201,163,106,0));transform:translateX(-50%);opacity:0}
+
+/* the money token that rides the chain */
+#token{position:absolute;left:0;right:0;text-align:center;z-index:56;opacity:0}
+#token span{display:inline-block;font-family:'BB';font-size:78px;letter-spacing:.03em;color:#0B0A09;
+  background:#C9A36A;padding:10px 28px 4px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#token small{display:block;font-family:'PX';font-size:21px;letter-spacing:.17em;color:#C9A36A;margin-top:10px}
+
+/* ---------- the ledger ---------- */
+#ledger{position:absolute;left:70px;right:70px;top:120px;z-index:54;opacity:0}
+#ledger h5{font-family:'PX';font-size:23px;letter-spacing:.24em;color:#C9A36A;text-transform:uppercase;
+  border-bottom:2px solid rgba(201,163,106,.55);padding-bottom:14px;margin-bottom:8px}
+.row{display:flex;align-items:baseline;gap:18px;padding:17px 2px;border-bottom:1px solid rgba(201,163,106,.18);opacity:0}
+.row .rk{font-family:'BB';font-size:36px;color:#7f766a;width:112px;flex:none;letter-spacing:.04em}
+.row .amt{font-family:'BB';font-size:52px;color:#F7F4EE;width:330px;flex:none;letter-spacing:.02em}
+.row .who{font-family:'PX';font-size:26px;color:#C6BDAE;line-height:1.3}
+.row.hi .amt{color:#C9A36A}
+.row.last .amt{color:#FF6F63}
+.row.last .rk{color:#E2574F}
+
+/* ---------- generic document card ---------- */
+#doc{left:46px;right:46px;top:430px;background:#fff;border:5px solid #0B0A09;box-shadow:14px 14px 0 rgba(0,0,0,.62);z-index:58}
+#doc .wb{height:44px;background:#E8E2D4;border-bottom:3px solid #0B0A09;display:flex;align-items:center;gap:9px;padding:0 15px;font-size:20px;color:#4a3f33;white-space:nowrap;overflow:hidden}
+#doc .wb i{width:12px;height:12px;border-radius:50%;background:#B8322A;display:inline-block;flex:none}
+#doc .wb i+i{background:#E3A23B}#doc .wb i+i+i{background:#6E8B4E}
+#doc .wb span{margin-left:8px;overflow:hidden;text-overflow:ellipsis}
+#doc .im{position:relative;background:#fff;padding:16px 18px}
+#doc img{display:block;width:100%;height:auto}
+#doc .hlw{position:absolute;left:18px;right:18px;top:16px;bottom:16px;pointer-events:none}
+#doc .hl{position:absolute;background:rgba(227,162,59,.44);mix-blend-mode:multiply;width:0}
+#doc .tag{background:#0B0A09;color:#C9A36A;font-family:'PX';font-size:22px;letter-spacing:.14em;padding:12px 16px;text-transform:uppercase}
+
+/* ---------- quote ---------- */
+#quote{left:76px;right:76px;top:470px;background:#FBF9F4;color:#1C1A17;border-left:12px solid #C24A44;padding:46px 50px 40px;box-shadow:12px 12px 0 rgba(0,0,0,.6);z-index:58}
+#quote .q{font-family:'NR',serif;font-size:62px;line-height:1.16}
+#quote .by{font-size:22px;color:#6b5a46;margin-top:22px;letter-spacing:.04em;line-height:1.5}
+
+/* ---------- stamp ---------- */
+#stamp{left:0;right:0;top:900px;text-align:center;z-index:58}
+#stamp span{display:inline-block;font-family:'BB';font-size:96px;letter-spacing:.1em;color:#E2574F;border:9px solid #E2574F;padding:14px 40px 2px;background:rgba(11,10,9,.55);line-height:1}
+#stamp small{display:block;font-family:'PX';font-size:28px;letter-spacing:.18em;margin-top:12px;color:#F7F4EE;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+
+#cap{position:absolute;left:60px;right:60px;top:1672px;z-index:90;font-family:'BB';font-size:68px;line-height:1.1;letter-spacing:.015em;text-align:left}
+#cap b{font-weight:normal;display:inline-block}
+#src{position:absolute;left:60px;right:60px;top:1562px;z-index:90;font-family:'PX';font-size:21px;letter-spacing:.04em;color:#9b9183}
+#end{position:absolute;inset:0;background:#0B0A09;opacity:0;z-index:350;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 80px}
+#end .h{font-family:'NR',serif;font-size:80px;line-height:1.12;color:#F7F4EE}
+#end .h em{font-style:italic;color:#E3A23B}
+#end .m{margin-top:44px;font-family:'BB';font-size:86px;letter-spacing:.07em;color:#C9A36A}
+#end .s{margin-top:18px;font-family:'PX';font-size:26px;letter-spacing:.08em;color:#B5AEA2}
+#end .d{margin-top:48px;font-family:'PX';font-size:21px;line-height:1.6;color:#7e766b}
+
+.poster{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:300;background:#14120F;overflow:hidden}
+.poster:before{content:"";position:absolute;inset:0;opacity:.55;background-image:radial-gradient(rgba(201,163,106,.15) 1px,transparent 1.4px);background-size:5px 5px}
+.poster:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 38%,rgba(0,0,0,.6) 100%)}
+.pp{position:absolute;left:54px;right:54px;opacity:0}
+.pr1{top:58px;border-top:2px solid #C9A36A;opacity:.85}
+.pdate{top:70px;display:flex;justify-content:space-between;font-family:'PX';font-size:20px;letter-spacing:.17em;color:#A89B88;text-transform:uppercase}
+.pmast{top:112px;text-align:center;font-family:'NR',serif;font-size:88px;line-height:1;letter-spacing:.05em;color:#F7F4EE}
+.pr2{top:222px;border-top:4px solid #C9A36A}
+.pr3{top:230px;border-top:1px solid rgba(201,163,106,.6)}
+.pkick{top:248px;text-align:center;font-family:'PX';font-size:21px;letter-spacing:.3em;color:#E2574F;text-transform:uppercase}
+.phead{top:300px;font-family:'NR',serif;font-size:90px;line-height:1.03;color:#F7F4EE;text-shadow:0 6px 28px rgba(0,0,0,.7)}
+.phead em{font-style:italic;color:#E3A23B}
+.pdeck{font-family:'NR',serif;font-style:italic;font-size:33px;line-height:1.35;color:#CFC6B6}
+.pr4{border-top:1px solid rgba(201,163,106,.45)}
+.pbig{position:absolute;left:54px;right:54px;text-align:center;opacity:0}
+.pbig b{display:block;font-family:'BB';font-size:252px;letter-spacing:.01em;color:#C9A36A;line-height:.96}
+.pbig i{display:block;font-style:normal;font-family:'PX';font-size:24px;letter-spacing:.17em;color:#A89B88;margin-top:14px;text-transform:uppercase}
+.pcols{display:flex;gap:20px}
+.pcol{flex:1;opacity:0;border-top:2px solid rgba(201,163,106,.75);padding-top:12px}
+.pcol h4{font-family:'BB';font-size:29px;letter-spacing:.09em;color:#C9A36A;margin-bottom:9px;line-height:1}
+.pcol p{font-family:'PX';font-size:19px;line-height:1.46;color:#C6BDAE}
+.pcol p b{color:#F7F4EE;font-weight:500}
+.pcol p i{font-style:italic;color:#E2574F}
+.pshot{position:absolute;left:54px;right:54px;opacity:0}
+.pshot .fr{border:3px solid #C9A36A;overflow:hidden;background:#0B0A09}
+.pshot img{display:block;width:100%;height:424px;object-fit:cover;filter:saturate(.78) contrast(1.06)}
+.pshot .cr{font-family:'PX';font-size:15px;line-height:1.4;color:#8E8577;margin-top:7px}
+.pfoot{bottom:50px;border-top:2px solid #C9A36A;padding-top:13px;text-align:center;font-family:'PX';font-size:19px;letter-spacing:.14em;color:#A89B88;text-transform:uppercase}
+</style></head><body>
+<div id="stage">
+ <div class="bar top"><div class="t1">Who is first<br>in the queue?</div></div>
+ <div id="prog"></div><div class="badge">THE NEXT CIGAR</div>
+ <div id="mid">
+  <img id="photo" src=""><div id="shade"></div>
+  <div class="trail" id="trail"></div>
+  <div id="chain"></div>
+  <div id="token"><span></span><small></small></div>
+  <div class="el" id="ledger"><h5>Certified claims against Cuba</h5><div id="rows"></div></div>
+  <div class="el" id="doc"><div class="wb"><i></i><i></i><i></i><span></span></div><div class="im"><img src=""><div class="hlw"></div></div><div class="tag"></div></div>
+  <div class="el" id="quote"><div class="q"></div><div class="by"></div></div>
+  <div class="el" id="stamp"><span></span><small></small></div>
+ </div>
+ <div id="end"><div class="h">Sixty-six years.<br><em>Nothing paid.</em></div><div class="m">Comment QUEUE</div><div class="s">The Monday File &middot; free every Monday &middot; sources in the caption</div><div class="d">Information, not advertising. We don&rsquo;t sell tobacco. Voice made with AI.<br>Documents: U.S. Supreme Court, Exxon Mobil v. Corporaci&oacute;n Cimex, 609 U.S. 108, 111 (2026);<br>SEC Form 8-K, The ODP Corporation, 10 December 2025 &mdash; both public domain.</div></div>
+ <div id="cap"></div><div id="src"></div>
+ <div class="bar bot"><div class="part">THE QUEUE &middot; PART ONE</div></div>
+ <div class="el poster" id="poster">
+   <div class="pp pr1"></div>
+   <div class="pp pdate"><span>No. 31</span><span>Saturday 19 December 2026</span><span>Malm&ouml;</span></div>
+   <div class="pp pmast">THE NEXT CIGAR</div>
+   <div class="pp pr2"></div><div class="pp pr3"></div>
+   <div class="pp pkick">The Queue &mdash; Part One &middot; Who Gets Paid First</div>
+   <div class="pp phead">Who gets paid <em>first</em>?</div>
+   <div class="pp pdeck" style="top:520px">Americans filed 8,821 claims for property Cuba seized. The largest sits inside a company an office-supplies chain owns 88% of &mdash; and in July the claim holder sued Havana.</div>
+   <div class="pp pr4" style="top:668px"></div>
+   <div class="pbig" style="top:694px"><b>$0</b><i>Amount of fund &middot; 5,913 certified claims &middot; 66 years</i></div>
+   <div class="pshot" style="top:1032px"><div class="fr"><img src="photos/hav_galiano.jpg"></div><div class="cr">Galiano Street, Havana &middot; public domain</div></div>
+   <div class="pp pcols" style="top:1516px">
+     <div class="pcol"><h4>THE REGISTER</h4><p><b>8,821</b> claims filed. <b>5,913</b> certified. <b>$1,902,202,284.95</b>. Amount of fund: <i>$0</i>.</p></div>
+     <div class="pcol"><h4>THE HOLDER</h4><p>The claimant passed from a Havana utility to a paper mill to an <b>office-supplies chain</b> that owns 88% of it.</p></div>
+     <div class="pcol"><h4>THE MOVE</h4><p>Dec 2025: ODP taken private by Atlas. <b>July 2026</b>: the claim holder sues Havana for <i>$267.6m, trebled</i>.</p></div>
+   </div>
+   <div class="pp pfoot">Information, not advertising &middot; sources in the caption</div>
+ </div>
+</div>
+<script>
+let SHOTS=[],CH=[],SRC=[],TOTAL=82,ENDT=79;
+const E=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const B=x=>{if(x<=0)return 0;if(x>=1)return 1;const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+let lastDoc='', lastChainKey='', lastLedgerKey='';
+
+function buildChain(links, focus){
+  const c=$('chain'); c.innerHTML='';
+  const L=links[focus];
+  const d=document.createElement('div'); d.className='lnk'+(L.hot?' hot':'');
+  d.innerHTML=`<div class="yr">${L.yr}</div><div class="nm">${L.nm}</div>`+(L.sub?`<div class="sub">${L.sub}</div>`:'');
+  c.appendChild(d);
+  const tr=$('trail'); tr.innerHTML='';
+  links.forEach((x,i)=>{
+    if(i) { const sep=document.createElement('s'); sep.textContent='\u203a'; tr.appendChild(sep); }
+    const b=document.createElement('b');
+    b.textContent=x.yr.toUpperCase();
+    b.className = i===focus ? 'on' : (i<focus ? 'past' : '');
+    tr.appendChild(b);
+  });
+}
+function buildLedger(rows){
+  const r=$('rows'); r.innerHTML='';
+  rows.forEach(x=>{
+    const d=document.createElement('div');
+    d.className='row'+(x.hi?' hi':'')+(x.last?' last':'');
+    d.innerHTML=`<div class="rk">${x.rk}</div><div class="amt">${x.amt}</div><div class="who">${x.who}</div>`;
+    r.appendChild(d);
+  });
+}
+function render(t){
+ $('prog').style.width=(1080*cl(t/TOTAL,0,1))+'px';
+ let s=SHOTS.find(x=>t>=x.t0&&t<x.t1)||SHOTS[SHOTS.length-1];
+ const lt=t-s.t0,dur=s.t1-s.t0,kp=cl(lt/dur,0,1);
+ const ph=$('photo');
+ if(s.bg&&s.bg.startsWith('img:')){const f=s.bg.slice(4);if(!ph.src.endsWith(encodeURI(f)))ph.src=f;ph.style.opacity=1;
+   const z=(s.z||1.05), dx=(s.dx||0), dy=(s.dy||0), pan=(s.pan!==undefined?s.pan:-22);
+   ph.style.transform=`translate(calc(-50% + ${dx+pan*kp}px),calc(-50% + ${dy}px)) scale(${z+0.07*kp})`;}
+ else ph.style.opacity=0;
+ $('shade').style.opacity=1;
+ document.querySelectorAll('.el').forEach(e=>e.style.opacity=0);
+ $('chain').style.opacity=0; $('trail').style.opacity=0; $('token').style.opacity=0;
+
+ // ---- chain of custody ----
+ if(s.chain){
+   const n=s.chain.links.length, focus=s.chain.focus!==undefined?s.chain.focus:n-1;
+   const key=JSON.stringify(s.chain.links)+'|'+focus;
+   if(key!==lastChainKey){ buildChain(s.chain.links, focus); lastChainKey=key; }
+   $('chain').style.opacity=1; $('trail').style.opacity=1;
+   const at=s.chain.at!==undefined?s.chain.at:s.t0;
+   const p=cl(B((t-at)/.18),0,1);
+   const e=$('chain').children[0];
+   e.style.opacity=cl(p*2.2,0,1);
+   e.style.transform=`translateY(${(1-p)*34}px) scale(${1+0.03*kp})`;
+   // the emphasis beat pushes the card forward instead of holding still
+   if(s.chain.push){ e.style.transform=`translateY(${(1-p)*18}px) scale(${1.0+0.10*kp})`; }
+   $('trail').style.transform=`translateY(${(1-p)*10}px)`;
+ }
+ // ---- money token ----
+ if(s.token){
+   const tk=$('token');
+   tk.querySelector('span').textContent=s.token.a||'';
+   tk.querySelector('small').textContent=s.token.b||'';
+   const at=s.token.at!==undefined?s.token.at:s.t0;
+   const p=cl(B((t-at)/.25),0,1);
+   tk.style.opacity=cl(p*1.8,0,1);
+   tk.style.top=((s.token.top!==undefined?s.token.top:300)+(1-p)*34)+'px';
+ }
+ // ---- ledger ----
+ if(s.ledger){
+   const key=JSON.stringify(s.ledger.rows);
+   if(key!==lastLedgerKey){ buildLedger(s.ledger.rows); lastLedgerKey=key; }
+   const L=$('ledger'); L.style.opacity=1; L.style.top=(s.ledger.top||120)+'px';
+   const at=s.ledger.at!==undefined?s.ledger.at:s.t0;
+   [...$('rows').children].forEach((r,i)=>{
+     const q=cl(B((t-at-0.10*i)/.26),0,1);
+     r.style.opacity=q; r.style.transform=`translateX(${(1-q)*34}px)`;
+   });
+ }
+ // ---- document card ----
+ if(s.doc){
+   const d=$('doc'), im=d.querySelector('img'), wrap=d.querySelector('.hlw');
+   if(lastDoc!==s.doc.src){ im.src=s.doc.src; lastDoc=s.doc.src; wrap.innerHTML='';
+     (s.doc.hls||[]).filter(Boolean).forEach(h=>{const i=document.createElement('i'); i.className='hl';
+       i.style.left=h[0]+'%'; i.style.top=h[1]+'%'; i.style.height=(h[3]-h[1])+'%'; i.dataset.w=(h[2]-h[0]); wrap.appendChild(i);});
+   }
+   d.querySelector('.wb span').textContent=s.doc.wb||'';
+   d.querySelector('.tag').textContent=s.doc.tag||'';
+   d.style.top=(s.doc.top||430)+'px';
+   const at=s.doc.at!==undefined?s.doc.at:s.t0;
+   const p=cl(B((t-at)/.12),0,1);
+   d.style.opacity=cl(p*2.4,0,1);
+   d.style.transform=`translateY(${(1-p)*16}px) scale(${1+0.03*kp})`;
+   let i=0; d.querySelectorAll('.hl').forEach(e=>{const dl=0.16+0.40*i;i++;
+     e.style.width=(parseFloat(e.dataset.w)*E(cl((t-at-dl)/0.55,0,1)))+'%';});
+ }
+ // ---- quote ----
+ if(s.quote){
+   const q=$('quote'); q.querySelector('.q').innerHTML=s.quote.q||''; q.querySelector('.by').innerHTML=s.quote.by||'';
+   q.style.top=(s.quote.top||470)+'px';
+   const at=s.quote.at!==undefined?s.quote.at:s.t0;
+   const p=cl(B((t-at)/.18),0,1);
+   q.style.opacity=cl(p*2.2,0,1);
+   q.style.transform=`translateY(${(1-p)*40}px) scale(${1+0.025*kp})`;
+ }
+ // ---- stamp ----
+ if(s.stamp){
+   const e=$('stamp'); e.querySelector('span').textContent=s.stamp.a||''; e.querySelector('small').textContent=s.stamp.b||'';
+   e.style.top=(s.stamp.top||900)+'px';
+   const at=s.stamp.at!==undefined?s.stamp.at:s.t0;
+   const p=cl(B((t-at)/.26),0,1);
+   e.style.opacity=cl(p*1.8,0,1); e.style.transform=`rotate(-8deg) scale(${2.2-1.2*p})`;
+ }
+ // ---- cover ----
+ (s.els||[]).forEach(([id,at,mode])=>{const e=$(id);if(!e)return;
+   if(mode=='poster'){e.style.opacity=1;e.style.transform=`scale(${1+0.02*kp})`;
+     const rv=(sel,st,du)=>{const q=cl((t-st)/du,0,1),ez=1-Math.pow(1-q,3);
+       document.querySelectorAll(sel).forEach(n=>{n.style.opacity=ez;n.style.transform=`translateY(${(1-ez)*26}px)`;});};
+     rv('.pr1,.pdate',0.10,0.45); rv('.pmast',0.30,0.55); rv('.pr2,.pr3,.pkick',0.70,0.45);
+     rv('.phead',1.00,0.60); rv('.pdeck',1.60,0.55); rv('.pr4',2.00,0.35);
+     rv('.pshot',2.10,0.55);
+     rv('.pcols',3.10,0.30); rv('.pcol:nth-child(1)',3.15,0.45); rv('.pcol:nth-child(2)',3.45,0.45); rv('.pcol:nth-child(3)',3.75,0.45);
+     rv('.pfoot',4.30,0.40);
+     const bq=cl((t-2.60)/0.42,0,1), bz=1-Math.pow(1-bq,3);
+     const bg=document.querySelector('.pbig');
+     if(bg){bg.style.opacity=bq>0?1:0; bg.style.transform=`scale(${1.5-0.5*bz})`;}
+   }});
+ $('end').style.opacity=E((t-ENDT)/.4);
+ let ci=-1;for(let i=0;i<CH.length;i++)if(t>=CH[i][0][0]-0.05)ci=i;
+ if(ci>=0&&t<CH[ci][CH[ci].length-1][1]+0.5&&t<ENDT){$('cap').innerHTML='<span>'+CH[ci].map(([a,b2,wd,k])=>`<b style="color:${k?'#E3A23B':'#fff'};opacity:${t>=a-0.03?1:0.35}">${wd}</b>`).join(' ')+'</span>';}else $('cap').innerHTML='';
+ const sr=SRC.find(([a,b2])=>t>=a&&t<b2);$('src').textContent=sr?sr[2]:'';
+}
+window.__preload=function(list){return Promise.all(list.map(u=>new Promise(res=>{const i=new Image();i.onload=()=>res();i.onerror=()=>res();i.src=u;})));};
+window.render=render;
+</script></body></html>

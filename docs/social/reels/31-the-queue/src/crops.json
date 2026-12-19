@@ -1,0 +1,56 @@
+[
+ {
+  "file": "doc/castro.png",
+  "w": 1280,
+  "h": 168,
+  "hl": [
+   1.5,
+   5.0,
+   98.6,
+   95.3
+  ],
+  "phrase": "Fidel Castro declared that the new Communist government would seize all",
+  "label": "castro"
+ },
+ {
+  "file": "doc/castro2.png",
+  "w": 1280,
+  "h": 197,
+  "hl": [
+   5.0,
+   46.4,
+   77.8,
+   68.7
+  ],
+  "phrase": "In 1960, a year after assuming power in Cuba",
+  "label": "castro2"
+ },
+ {
+  "file": "doc/sec8k.png",
+  "w": 2408,
+  "h": 168,
+  "hl": [
+   30,
+   2,
+   72,
+   46
+  ],
+  "phrase": "",
+  "label": "sec8k",
+  "page": 0
+ },
+ {
+  "file": "doc/sec8k_dec.png",
+  "w": 1125,
+  "h": 103,
+  "hl": [
+   22,
+   2,
+   78,
+   30
+  ],
+  "phrase": "",
+  "label": "sec8k_dec",
+  "page": 0
+ }
+]
