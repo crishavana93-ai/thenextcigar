@@ -58,6 +58,9 @@ const DUPLICATE_OF: Record<string, string> = {
   "carnegie-club-nyc": "carnegie-club",
   "chicago-up-down-cigar": "up-down-cigar-chicago",
   "philadelphia-holts-walnut": "philadelphia-holts-cigar-co",
+  "la-grand-havana-room-beverly-hills": "grand-havana-room-beverly-hills",
+  "sisimbro-lcdh-napoli": "lcdh-naples",
+  "davidoff-madison": "davidoff-madison-avenue",
 };
 /** One spelling per city, so a city is never counted twice. */
 const CITY_ALIAS: Record<string, string> = {
@@ -95,8 +98,11 @@ export const TYPE_LABEL: Record<Venue["type"], string> = {
 
 /** URL slug for a city page: "Malmö" → "malmo". A city name that exists in two
  *  countries (Hamburg, DE and Hamburg, US) gets the country appended. */
+/** Letters that NFD does not split into base + accent, so the accent strip
+ *  alone would delete them ("Wrocław" → "wroc-aw", "Łódź" → "odz"). */
+const TRANSLIT: Record<string, string> = { "ł": "l", "Ł": "l", "ø": "o", "Ø": "o", "æ": "ae", "Æ": "ae", "œ": "oe", "Œ": "oe", "ß": "ss", "đ": "d", "Đ": "d", "ı": "i", "þ": "th", "ð": "d" };
 function slugify(x: string): string {
-  return x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return x.replace(/[łŁøØæÆœŒßđĐıþð]/g, (c) => TRANSLIT[c]).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 const AMBIGUOUS = new Set<string>();
 {

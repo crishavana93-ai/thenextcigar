@@ -147,3 +147,12 @@ https://lounge.thenextcigar.com/member/         /lounge/app/member/           20
 /shop/spanish-cedar-sheets-10pack/                /shop/ 301
 /shop/four-in-one-v-cutter-multitool/             /shop/ 301
 /shop/stainless-cigar-cutter/                     /shop/ 301
+
+# Lounge city pages (20 Dec 2026): old slugs from the slugify bug, and a bare
+# "hamburg" that matched no page (Hamburg exists in Germany and the US).
+/lounge/map/wroc-aw /lounge/map/wroclaw/ 301
+/lounge/map/wroc-aw/ /lounge/map/wroclaw/ 301
+/lounge/map/odz /lounge/map/lodz/ 301
+/lounge/map/odz/ /lounge/map/lodz/ 301
+/lounge/map/hamburg /lounge/map/hamburg-germany/ 301
+/lounge/map/hamburg/ /lounge/map/hamburg-germany/ 301
