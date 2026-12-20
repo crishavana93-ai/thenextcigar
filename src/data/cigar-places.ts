@@ -753,6 +753,43 @@ export const places: CigarPlace[] = [
     website: "https://www.marriott.com/en-us/hotels/caieg-cairo-marriott-hotel-and-omar-khayyam-casino/dining/",
   },
 
+  // ─── LOS ANGELES ────────────────────────────────────────────────────────
+  // Added 20 Dec 2026. Each address checked on the venue's own website that
+  // day; coordinates from OpenStreetMap (house-number match).
+  {
+    slug: "king-cigar-lounge-los-angeles",
+    name: "The King Cigar Lounge",
+    type: "lounge",
+    city: "Los Angeles",
+    country: "United States",
+    address: "1117 S. Hope Street, Los Angeles, CA 90015",
+    lat: 34.0420,
+    lng: -118.2634,
+    website: "https://www.thekingcigarlounge.com/",
+  },
+  {
+    slug: "debonair-lounge-dtla",
+    name: "The Debonair Lounge",
+    type: "club",
+    city: "Los Angeles",
+    country: "United States",
+    address: "124 W 2nd St, Los Angeles, CA 90012",
+    lat: 34.0514,
+    lng: -118.2453,
+    website: "https://www.thedebonairloungela.com/",
+  },
+  {
+    slug: "v-cut-cigar-lounge-los-angeles",
+    name: "V Cut Cigar Lounge",
+    type: "lounge",
+    city: "Los Angeles",
+    country: "United States",
+    address: "8172 Melrose Ave, Los Angeles, CA 90046",
+    lat: 34.0836,
+    lng: -118.3674,
+    website: "https://www.thevcut.com/",
+  },
+
 ];
 
 /**
