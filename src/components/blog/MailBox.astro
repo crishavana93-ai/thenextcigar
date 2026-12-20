@@ -4,8 +4,9 @@
  *  variant "line": one quiet line (under the one-to-buy box).
  *  variant "box": the end-of-article panel. */
 import SubscribeForm from "../SubscribeForm.astro";
-interface Props { variant?: "line" | "box" }
-const { variant = "box" } = Astro.props;
+interface Props { variant?: "line" | "box"; src?: string }
+/** `src` labels the spot in the form-view/signup counters (default "box"). */
+const { variant = "box", src = "box" } = Astro.props;
 ---
 {variant === "line" ? (
   <p class="mbx-line">
@@ -18,7 +19,7 @@ const { variant = "box" } = Astro.props;
     <p class="mbx-k">The Monday File</p>
     <p class="mbx-h">The business of cigars, every Monday.</p>
     <p class="mbx-t">One story from the business side, the week's ownership deals, court rulings and tax changes in sixty seconds, and one chart. Every line sourced. We don't email cigar prices, offers or new releases, and we never sell your address.</p>
-    <SubscribeForm src="box" />
+    <SubscribeForm src={src} />
     <p class="mbx-f">Free · 18+ · unsubscribe in one click</p>
   </aside>
 )}

@@ -3,6 +3,7 @@ import PaperLayout from "../../../layouts/PaperLayout.astro";
 import { VENUES, CITY_GROUPS, TYPE_LABEL, citySlug, type Venue } from "../../../data/lounge-venues";
 import { CITY_GUIDES } from "../../../data/city-guides";
 import { VIATOR_PID, viatorSearch } from "../../../data/viator";
+import MailBox from "../../../components/blog/MailBox.astro";
 
 /** /lounge/map/<city>/ — one page per city on the map. The rooms, on a map and
  *  as a list; what a box costs delivered to that country when the board covers
@@ -90,6 +91,8 @@ const jsonLd = {
         </>
       ))}
       <p class="note" style="margin-top:18px">Know a room in {city} we've missed, or one that has closed? <a href="/lounge/signup/">Join</a> and tell the desk from the app; corrections run within the week.</p>
+
+      <MailBox src="city" />
 
       {guide && (
         <article class="cityguide">

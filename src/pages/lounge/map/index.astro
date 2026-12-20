@@ -1,6 +1,7 @@
 ---
 import PaperLayout from "../../../layouts/PaperLayout.astro";
 import { VENUES, VENUE_CITIES, VENUE_COUNTRIES, CITY_GROUPS, TYPE_LABEL, citySlug } from "../../../data/lounge-venues";
+import MailBox from "../../../components/blog/MailBox.astro";
 
 /** /lounge/map/ — the Lounge map, read-only, for people who are not members.
  *  Same venues a member sees; what a member gets on top is who is there
@@ -61,6 +62,7 @@ const jsonLd = {
     </aside>
   </div>
   <p class="note">Every room here is one we would send a reader to: official Casas del Habano, licensed shops, lounges with a real humidor. Know one we've missed? <a href="/lounge/signup/">Join</a> and add it from the app; it goes on the map after we check it.</p>
+  <MailBox src="map" />
 
   <div class="rulehead" style="margin-top:28px"><h2>Cities with the most rooms</h2></div>
   <ul class="eds cities">

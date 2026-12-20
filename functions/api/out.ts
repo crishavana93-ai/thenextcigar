@@ -47,7 +47,7 @@ const SOURCES = new Set(["ig", "tt", "nl", "rd", "pin", "yt", "li", "fb", "th", 
 // ("formview.<spot>"), one spot per form on the site. Together they give the real
 // conversion rate per spot; nothing about the reader is stored.
 const FORM_SPOTS = ["box", "slide", "popup", "subscribe-page", "monday-file", "monday-file-issue",
-  "file-cuban-brands", "edition-quiz", "home-top", "home-bottom"];
+  "file-cuban-brands", "edition-quiz", "home-top", "home-bottom", "city", "map"];
 const SIGNUPS = new Set(FORM_SPOTS.flatMap((s) => ["signup." + s, "formview." + s]));
 function internalOk(host: string): boolean {
   if (INTERNAL.has(host) || SIGNUPS.has(host)) return true;
