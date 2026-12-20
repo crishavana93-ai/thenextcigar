@@ -20,6 +20,52 @@ export interface Venue {
   website: string | null;
 }
 
+/** Duplicate rows (20 Dec 2026). `partner_lounges` holds some venues twice
+ *  under different slugs, and the curated list adds a few more. Each entry
+ *  below is a copy that shares its address with the kept venue AND whose
+ *  name shows it is the same business. drop → keep. Filtering here rather
+ *  than editing the JSON means a fresh export can't bring the copies back.
+ *  Same-address pairs that look like DIFFERENT businesses are not here —
+ *  they need checking first (see TNC_STATUS, 20 Dec). */
+const DUPLICATE_OF: Record<string, string> = {
+  "lcdh-club-habana": "casa-habano-club-habana",
+  "lcdh-conde-villanueva": "casa-habano-conde-villanueva",
+  "casa-habano-partagas": "lcdh-partagas",
+  "lcdh-frankfurt": "casa-del-habano-frankfurt",
+  "lcdh-athens-nea-erithrea": "lcdh-athens",
+  "lcdh-milano-anfossi": "lcdh-milan",
+  "fincato-lcdh-roma": "lcdh-rome",
+  "lcdh-madrid-claudio-coello": "lcdh-madrid",
+  "stockholm-cigarrummet": "cigarrummet-stockholm",
+  "lasse-diding-varberg": "hotel-gastis-varberg",
+  "max-zechbauer-munich": "zechbauer-munich",
+  "davidoff-geneva-rive": "davidoff-geneva-flagship",
+  "la-civette-paris": "a-la-civette-palais-royal",
+  "robert-graham-1874-edinburgh": "robert-graham-edinburgh",
+  "edinburgh-robert-graham-rose-street": "robert-graham-edinburgh",
+  "glasgow-robert-graham": "robert-graham-1874-glasgow",
+  "turmeaus-chester-lcdh": "lcdh-chester",
+  "hava-havana-teddington": "lcdh-teddington",
+  "davidoff-st-james": "davidoff-london",
+  "davidoff-london-st-james": "davidoff-london",
+  "hunters-frankau-belgravia": "hunters-frankau-london",
+  "jj-fox-st-james": "jj-fox",
+  "sautter-mount-street": "sautter-mayfair",
+  "london-lanesborough-garden-room": "lanesborough-garden-room",
+  "el-titan-bronze": "el-titan-de-bronce",
+  "casa-cuba-miami": "casa-de-montecristo-miami",
+  "club-macanudo-uppereastside": "club-macanudo-nyc",
+  "carnegie-club-nyc": "carnegie-club",
+  "chicago-up-down-cigar": "up-down-cigar-chicago",
+  "philadelphia-holts-walnut": "philadelphia-holts-cigar-co",
+};
+/** One spelling per city, so a city is never counted twice. */
+const CITY_ALIAS: Record<string, string> = {
+  "Monte-Carlo": "Monte Carlo",
+  "Zürich": "Zurich",
+  "Teddington (London)": "Teddington",
+};
+
 const bySlug = new Map<string, Venue>();
 for (const v of raw as Venue[]) {
   if (typeof v.lat !== "number" || typeof v.lng !== "number") continue;
@@ -34,6 +80,9 @@ for (const p of curated) {
     type: p.type as Venue["type"], website: (p as any).website ?? null,
   });
 }
+
+for (const drop of Object.keys(DUPLICATE_OF)) bySlug.delete(drop);
+for (const v of bySlug.values()) v.city = CITY_ALIAS[v.city] ?? v.city;
 
 export const VENUES: Venue[] = [...bySlug.values()].sort(
   (a, b) => a.country.localeCompare(b.country) || a.city.localeCompare(b.city) || a.name.localeCompare(b.name),
