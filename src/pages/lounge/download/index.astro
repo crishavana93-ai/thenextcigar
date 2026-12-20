@@ -7,8 +7,31 @@ import { VENUES as places } from "../../../data/lounge-venues";
  *  The Lounge is a web app: it installs from the browser, no store, no
  *  update to approve. The button below fires the browser's own install
  *  prompt where one exists (Android Chrome, desktop Chrome/Edge); on iPhone
- *  Safari it shows the two taps Apple allows instead. */
+ *  Safari it points to the steps Apple allows instead (Share → Add to Home
+ *  Screen → Add). The steps are rendered on the server so they show without
+ *  JavaScript; the script only picks the visitor's platform. */
 const cities = [...new Set(places.map((p) => p.city))].length;
+const platforms = [
+  { key: "ios-safari", title: "On iPhone or iPad", items: [
+    "Tap the <b>Share</b> button at the bottom of Safari (the square with the arrow).",
+    "Scroll down and tap <b>Add to Home Screen</b>.",
+    "Tap <b>Add</b>. The Lounge appears on your home screen like any app.",
+  ] },
+  { key: "ios-other", title: "On iPhone or iPad, in Chrome or Firefox", items: [
+    "Open this page in <b>Safari</b> — Apple only lets Safari install apps.",
+    "Tap <b>Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>.",
+  ] },
+  { key: "android", title: "On Android", items: [
+    "Tap the <b>⋮</b> menu in the top-right of Chrome.",
+    "Tap <b>Install app</b> (or <b>Add to Home screen</b>).",
+    "Confirm. The Lounge appears in your app drawer and home screen.",
+  ] },
+  { key: "desktop", title: "On desktop", items: [
+    "In Chrome or Edge, look for the <b>install icon</b> at the right end of the address bar.",
+    "Click it and confirm <b>Install</b>. The Lounge opens in its own window.",
+    "On Safari for Mac: <b>File → Add to Dock</b>.",
+  ] },
+];
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -23,7 +46,7 @@ const jsonLd = {
 
 <PaperLayout
   title="Download the Lounge — the members' app · The Next Cigar"
-  description={`The Lounge on your phone: ${places.length} lounges, Casas del Habano and shops in ${cities} cities, your humidor, check-ins and price alerts. Free. Installs from the browser in two taps.`}
+  description={`The Lounge on your phone: ${places.length} lounges, Casas del Habano and shops in ${cities} cities, your humidor, check-ins and price alerts. Free. Installs from the browser, no app store.`}
   section="lounge"
   image="/og-lounge.jpg"
   manifest="/manifest-lounge.webmanifest"
@@ -32,7 +55,7 @@ const jsonLd = {
 >
   <div class="dateline">
     <h1>Get the Lounge <em>on your phone.</em></h1>
-    <p class="st">Free · no store · installs in two taps</p>
+    <p class="st">Free · no store · installs from the browser</p>
   </div>
 
   <div class="dl">
@@ -40,13 +63,18 @@ const jsonLd = {
       <img src="/lounge-app-icon-192.png" width="96" height="96" alt="" class="dl-icon" />
       <h2 class="head">The Lounge</h2>
       <p class="by">{places.length} rooms in {cities} cities on a map, your humidor, who is smoking near you tonight, and an email when a box you want drops in price.</p>
-      <button id="dl-btn" class="btn-ox" type="button">Download now</button>
+      <button id="dl-btn" class="btn-ox" type="button">Install the Lounge</button>
       <p class="dl-hint" id="dl-hint">Works on iPhone, Android and desktop. Nothing to pay.</p>
     </section>
 
-    <section class="dl-steps" id="dl-steps" hidden>
+    <section class="dl-steps" id="dl-steps">
       <div class="rulehead"><h2 id="dl-steps-title">How to install</h2></div>
-      <ol id="dl-steps-list" class="steps"></ol>
+      {platforms.map((p) => (
+        <div class="dl-platform" data-platform={p.key}>
+          <h3 class="dl-ptitle">{p.title}</h3>
+          <ol class="steps">{p.items.map((t) => <li set:html={t} />)}</ol>
+        </div>
+      ))}
       <p class="note">Already installed? Open the Lounge icon on your home screen — you stay signed in.</p>
     </section>
 
@@ -71,7 +99,9 @@ const jsonLd = {
   .btn-ox:hover{background:#5E1C19}
   .dl-hint{margin-top:12px;font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;color:var(--mute)}
   .dl-steps{grid-column:1 / -1}
-  .steps{margin:14px 0 0;padding:0 0 0 0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .dl-platform + .dl-platform{margin-top:22px}
+  .dl-ptitle{margin:14px 0 0;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .steps{margin:10px 0 0;padding:0 0 0 0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
   .steps :global(li){counter-increment:s;border-top:1px solid var(--ink);padding-top:10px;font-size:15px;line-height:1.4}
   .steps :global(li)::before{content:counter(s);display:block;font-family:var(--serif);font-size:30px;line-height:1;color:var(--ox);margin-bottom:6px}
   .steps :global(b){font-weight:600}
@@ -80,68 +110,65 @@ const jsonLd = {
 
 <script>
   // Install flow. Browser support is uneven, so:
-  //  · Chrome/Edge (Android + desktop) fire `beforeinstallprompt` → we call it.
-  //  · iPhone/iPad Safari never fires it → we show Share → Add to Home Screen.
+  //  · Chrome/Edge (Android + desktop) fire `beforeinstallprompt` → the button calls it.
+  //  · iPhone/iPad Safari never fires it → the button scrolls to the steps.
   //  · Already installed (standalone) → button becomes "Open the Lounge".
+  // All four sets of steps are in the HTML; this script keeps only the
+  // visitor's own, so without JavaScript every set still shows.
+  //
+  // Analytics (only if the reader accepted GA; gtag is undefined otherwise):
+  //   lounge_install_click   — button pressed, with platform + whether Chrome offered a prompt
+  //   lounge_install_prompt  — Chrome/Edge prompt answered: outcome accepted | dismissed
+  //   lounge_installed       — the browser's own `appinstalled` event (Chromium only)
+  // iPhone installs fire no event and are not counted here.
   const btn = document.getElementById("dl-btn") as HTMLButtonElement;
   const hint = document.getElementById("dl-hint")!;
   const steps = document.getElementById("dl-steps")!;
   const stepsTitle = document.getElementById("dl-steps-title")!;
-  const stepsList = document.getElementById("dl-steps-list")!;
 
   const ua = navigator.userAgent;
   const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const isIosSafari = isIos && !/CriOS|FxiOS|EdgiOS/i.test(ua);
   const isAndroid = /Android/i.test(ua);
   const standalone = window.matchMedia?.("(display-mode: standalone)").matches || (navigator as any).standalone === true;
+  const platform = isIosSafari ? "ios-safari" : isIos ? "ios-other" : isAndroid ? "android" : "desktop";
+
+  const track = (name: string, params: Record<string, string> = {}) => {
+    const g = (window as any).gtag;
+    if (typeof g === "function") g("event", name, { platform, ...params });
+  };
+
+  // Keep only this visitor's steps.
+  document.querySelectorAll<HTMLElement>(".dl-platform").forEach((el) => {
+    const mine = el.dataset.platform === platform;
+    el.hidden = !mine;
+    if (mine) {
+      const t = el.querySelector(".dl-ptitle");
+      if (t) { stepsTitle.textContent = t.textContent || "How to install"; t.remove(); }
+    }
+  });
 
   let deferred: any = null;
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; hint.textContent = "One tap. The browser will ask you to confirm."; });
-
-  function show(title: string, items: string[]) {
-    stepsTitle.textContent = title;
-    stepsList.innerHTML = items.map((t) => `<li>${t}</li>`).join("");
-    steps.hidden = false;
-    steps.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  window.addEventListener("appinstalled", () => { track("lounge_installed"); });
 
   if (standalone) {
     btn.textContent = "Open the Lounge";
     hint.textContent = "You already have it installed.";
+    steps.hidden = true;
     btn.addEventListener("click", () => { location.href = "/lounge/app/"; });
   } else {
     btn.addEventListener("click", async () => {
+      track("lounge_install_click", { prompt: deferred ? "yes" : "no" });
       if (deferred) {
         deferred.prompt();
         const { outcome } = await deferred.userChoice;
         deferred = null;
+        track("lounge_install_prompt", { outcome });
         if (outcome === "accepted") { btn.textContent = "Installed — open it"; hint.textContent = "Look for the Lounge icon on your home screen."; btn.onclick = () => { location.href = "/lounge/app/"; }; }
         return;
       }
-      if (isIosSafari) {
-        show("On iPhone or iPad", [
-          "Tap the <b>Share</b> button at the bottom of Safari (the square with the arrow).",
-          "Scroll down and tap <b>Add to Home Screen</b>.",
-          "Tap <b>Add</b>. The Lounge appears on your home screen like any app.",
-        ]);
-      } else if (isIos) {
-        show("On iPhone or iPad", [
-          "Open this page in <b>Safari</b> — Apple only lets Safari install apps.",
-          "Tap <b>Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>.",
-        ]);
-      } else if (isAndroid) {
-        show("On Android", [
-          "Tap the <b>⋮</b> menu in the top-right of Chrome.",
-          "Tap <b>Install app</b> (or <b>Add to Home screen</b>).",
-          "Confirm. The Lounge appears in your app drawer and home screen.",
-        ]);
-      } else {
-        show("On desktop", [
-          "In Chrome or Edge, look for the <b>install icon</b> at the right end of the address bar.",
-          "Click it and confirm <b>Install</b>. The Lounge opens in its own window.",
-          "On Safari for Mac: <b>File → Add to Dock</b>.",
-        ]);
-      }
+      steps.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 </script>
