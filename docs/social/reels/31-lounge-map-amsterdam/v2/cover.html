@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:'NR';src:url('r1/newsreader-normal.woff2')format('woff2')}
+@font-face{font-family:'PX';src:url('r1/ibm-plex-sans-latin-500-normal.woff2')format('woff2')}
+@font-face{font-family:'BB';src:url('r1/bebas.woff2')format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#0B0A09}
+#ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.74) saturate(.9)}
+#gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.55)0%,rgba(11,10,9,.30)22%,rgba(11,10,9,.66)52%,rgba(11,10,9,.92)80%,rgba(11,10,9,.96)100%)}
+#grain{position:absolute;inset:0;opacity:.14;background-image:radial-gradient(rgba(241,230,207,.3)1px,transparent 1.5px);background-size:6px 6px}
+/* grid-safe: the profile grid crops to the centre 1080x1350, i.e. y 285..1635 */
+#safe{position:absolute;left:0;right:0;top:285px;height:1350px;display:flex;flex-direction:column;justify-content:center;padding:0 86px}
+.mast{font-family:'PX';font-size:27px;letter-spacing:.42em;color:#C9A36A;text-transform:uppercase;margin-bottom:40px}
+.rule{height:5px;background:#C9A36A;width:132px;margin-bottom:46px}
+h1{font-family:'NR',serif;font-weight:400;font-size:112px;line-height:1.04;color:#F7F4EE;letter-spacing:-.01em}
+h1 em{font-style:italic;color:#C9A36A}
+.sub{font-family:'PX';font-size:33px;letter-spacing:.07em;color:#CFC6B4;margin-top:48px;line-height:1.45}
+.part{position:absolute;left:86px;top:285px;font-family:'BB';font-size:40px;letter-spacing:.16em;color:#0B0A09;background:#C9A36A;padding:9px 22px 3px}
+</style></head><body>
+<img id="ph" src=""><div id="gr"></div><div id="grain"></div>
+<div class="part" id="part"></div>
+<div id="safe"><div class="mast">The Next Cigar</div><div class="rule"></div>
+<h1 id="h"></h1><div class="sub" id="s"></div></div>
+</body></html>
