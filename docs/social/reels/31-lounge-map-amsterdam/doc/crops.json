@@ -1,0 +1,58 @@
+{
+ "rookruimtes": {
+  "file": "rookruimtes.png",
+  "w": 1352,
+  "h": 315,
+  "hl": [
+   1.4,
+   22.8,
+   96.2,
+   71.4
+  ],
+  "phrase": "de uitzondering op het rookverbod in de vorm van rookruimtes af te schaffen",
+  "label": "rookruimtes",
+  "page": 1
+ },
+ "vervalt_b": {
+  "file": "vervalt_b.png",
+  "w": 1355,
+  "h": 311,
+  "hl": [
+   1.3,
+   37.4,
+   98.7,
+   62.8
+  ],
+  "phrase": "In het eerste lid vervalt onderdeel b, onder verlettering van onderdeel c tot onderdeel b.",
+  "label": "vervalt_b",
+  "page": 2
+ },
+ "art63": {
+  "file": "art63.png",
+  "w": 395,
+  "h": 266,
+  "hl": [
+   14.2,
+   43.7,
+   95.4,
+   56.7
+  ],
+  "phrase": "Artikel 6.3 vervalt",
+  "label": "art63",
+  "page": 2
+ },
+ "inwerking": {
+  "file": "inwerking.png",
+  "w": 1288,
+  "h": 185,
+  "hl": [
+   1.4,
+   28.9,
+   63.0,
+   47.6
+  ],
+  "phrase": "treedt in werking met ingang van 1 juli 2021",
+  "label": "inwerking",
+  "page": 3
+ }
+}

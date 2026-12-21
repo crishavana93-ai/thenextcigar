@@ -1,0 +1,82 @@
+{
+ "hogeraad_a": {
+  "file": "photos/hogeraad_a.jpg",
+  "title": "File:Het gebouw van de Hoge Raad aan het Plein in Den Haag.jpg",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Marcel Antonisse / Anefo",
+  "desc": "Exterieur gebouw van de Hoge Raad in Den Haag dat waarschijnlijk gesloopt wordt\n16 augustus 1982",
+  "page": "https://commons.wikimedia.org/wiki/File:Het_gebouw_van_de_Hoge_Raad_aan_het_Plein_in_Den_Haag.jpg",
+  "bytes": 3250025,
+  "w": 2200
+ },
+ "hogeraad_b": {
+  "file": "photos/hogeraad_b.jpg",
+  "title": "File:Gebouw Hoge Raad - 's-Gravenhage - 20089720 - RCE.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Gerard Dukker",
+  "desc": "gebouw Hoge Raad",
+  "page": "https://commons.wikimedia.org/wiki/File:Gebouw_Hoge_Raad_-_%27s-Gravenhage_-_20089720_-_RCE.jpg",
+  "bytes": 1881759,
+  "w": 2200
+ },
+ "hogeraad_c": {
+  "file": "photos/hogeraad_c.jpg",
+  "title": "File:Hoge raad gebouw lange voorhout.jpg",
+  "lic": "CC BY-SA 3.0",
+  "artist": "M.Minderhoud",
+  "desc": "Hoge Raad, Lange Voorhout, Den Haag, Netherlands, 21 oktober 2005",
+  "page": "https://commons.wikimedia.org/wiki/File:Hoge_raad_gebouw_lange_voorhout.jpg",
+  "bytes": 1598368,
+  "w": 2200
+ },
+ "rokin": {
+  "file": "photos/rokin.jpg",
+  "title": "File:Amsterdam (NL), Rokin -- 2015 -- 7238.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Dietmar Rabich",
+  "desc": "Rokin, Amsterdam, Netherlands",
+  "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Rokin_--_2015_--_7238.jpg",
+  "bytes": 2147757,
+  "w": 2200
+ },
+ "vanbaerle": {
+  "file": "photos/vanbaerle.jpg",
+  "title": "File:Van Baerlestraat Amsterdam 2017.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Steven Lek",
+  "desc": "De Van Baerlestraat in Amsterdam.",
+  "page": "https://commons.wikimedia.org/wiki/File:Van_Baerlestraat_Amsterdam_2017.jpg",
+  "bytes": 2532310,
+  "w": 2200
+ },
+ "vanbaerle2": {
+  "file": "photos/vanbaerle2.jpg",
+  "title": "File:Amsterdam Van Baerlestraat Trams (26428318360).jpg",
+  "lic": "CC BY 2.0",
+  "artist": "Thawt Hawthje from Moscow, Russia",
+  "desc": "13G trams # 2120 and 2091 of lines 3 and 12 at Van Baerlestraat tram stop, Amsterdam, the Netherlands",
+  "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_Van_Baerlestraat_Trams_(26428318360).jpg",
+  "bytes": 2535729,
+  "w": 2200
+ },
+ "dam": {
+  "file": "photos/dam.jpg",
+  "title": "File:Dam Amsterdam 7308.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "C messier",
+  "desc": "View of Dam square, Amsterdam, with the Royal Palace of Amsterdam and the Nieuwe Kerk.",
+  "page": "https://commons.wikimedia.org/wiki/File:Dam_Amsterdam_7308.jpg",
+  "bytes": 1877413,
+  "w": 2200
+ },
+ "terras": {
+  "file": "photos/terras.jpg",
+  "title": "File:Terras Amsterdam Spui juni 2021.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Smiley.toerist",
+  "desc": "Terras bij het Spui in Amsterdam tijdens de Covid tijd, met gemaskeerd Lievertje.",
+  "page": "https://commons.wikimedia.org/wiki/File:Terras_Amsterdam_Spui_juni_2021.jpg",
+  "bytes": 4872992,
+  "w": 2200
+ }
+}
