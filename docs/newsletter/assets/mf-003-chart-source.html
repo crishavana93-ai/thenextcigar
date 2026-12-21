@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'NR';src:url('newsreader-normal.woff2') format('woff2')}
+@font-face{font-family:'PX';src:url('ibm-plex-sans-latin-500-normal.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1100px;height:734px;background:#F2F0EA;font-family:'NR',Georgia,serif;-webkit-font-smoothing:antialiased}
+.wrap{padding:38px 46px 0}
+.kicker{font-family:'PX';font-size:13px;letter-spacing:2.2px;text-transform:uppercase;color:#6E2620;font-weight:600}
+h1{font-family:'NR';font-size:43px;line-height:1.1;font-weight:700;color:#151412;margin-top:12px;letter-spacing:-.01em}
+h1 em{font-style:italic;font-weight:400;color:#6E2620}
+.sub{font-family:'PX';font-size:17px;color:#5a5249;margin-top:16px}
+#plot{position:relative;margin:30px 46px 0 204px;height:332px}
+.ref{position:absolute;top:0;bottom:44px;width:1px;background:#C3BCAE}
+.reflab{position:absolute;bottom:0;transform:translateX(-50%);text-align:center;width:148px;font-family:'PX';font-size:12.5px;line-height:1.35;color:#6E6252}
+.reflab b{display:block;font-family:'NR';font-size:17px;font-weight:600;color:#443E36}
+.row{position:absolute;left:0;right:0;height:0}
+.stem{position:absolute;left:0;height:2px;top:-1px;background:#DCD5C7}
+.dot{position:absolute;width:19px;height:19px;border-radius:50%;top:-9.5px;margin-left:-9.5px}
+.rej{background:#F2F0EA;border:3px solid #6E2620}
+.live{background:#151412;border:3px solid #151412}
+.val{position:absolute;top:-17px;font-family:'NR';font-size:27px;font-weight:700;color:#151412;white-space:nowrap}
+.val span{font-family:'PX';font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:#8A4038;margin-left:11px;vertical-align:2px}
+.val span.lv{color:#151412}
+.date{position:absolute;right:calc(100% + 0px);top:-11px;width:150px;text-align:right;font-family:'PX';font-size:15px;color:#5a5249;padding-right:18px}
+.note{margin:0 46px 0 46px;font-family:'PX';font-size:13.5px;line-height:1.6;color:#5a5249;border-top:1px solid #D6CFC1;padding-top:14px}
+.note b{color:#443E36}
+</style></head><body>
+<div class="wrap">
+  <div class="kicker">One chart &middot; The Monday File No. 003</div>
+  <h1>Four bids in nine days <em>and the three lines they are measured against</em></h1>
+  <div class="sub">Proposed price for Imperial Brands, pounds per share &middot; cash only</div>
+</div>
+<div id="plot"></div>
+<div class="note" id="note"></div>
+<script>
+const LO=26.0, HI=40.6, W=700;
+const X=v=>((v-LO)/(HI-LO))*W;
+const refs=[[27.12,'Three-month average','to 25 Nov'],[30.30,'Closing price','25 Nov'],[33.41,'Five-year high','6 Feb 2026']];
+const bids=[[36.40,'12 December','Rejected',0],[37.40,'15 December','Rejected',0],[38.00,'16 December','Rejected',0],[38.50,'21 December','Live',1]];
+const p=document.getElementById('plot');
+refs.forEach(([v,a,b])=>{
+  const l=document.createElement('div'); l.className='ref'; l.style.left=X(v)+'px'; p.appendChild(l);
+  const t=document.createElement('div'); t.className='reflab'; t.style.left=X(v)+'px';
+  t.innerHTML='<b>&pound;'+v.toFixed(2)+'</b>'+a+'<br>'+b; p.appendChild(t);
+});
+const TOP=42, GAP=66;
+bids.forEach(([v,d,st,live],i)=>{
+  const y=TOP+i*GAP;
+  const r=document.createElement('div'); r.className='row'; r.style.top=y+'px';
+  r.innerHTML='<div class="stem" style="width:'+X(v)+'px"></div>'
+    +'<div class="dot '+(live?'live':'rej')+'" style="left:'+X(v)+'px"></div>'
+    +'<div class="val" style="left:'+(X(v)+20)+'px">&pound;'+v.toFixed(2)+'<span class="'+(live?'lv':'')+'">'+st+'</span></div>'
+    +'<div class="date" style="width:176px;left:-186px;text-align:right">'+d+'</div>';
+  p.appendChild(r);
+});
+document.getElementById('note').innerHTML='<b>Every bid cleared the five-year high. The first three were refused anyway.</b> The 21 December proposal is 27.1% above the 25 November close, 42.0% above the three-month volume-weighted average and 15.2% above the five-year high. Shareholders would also keep up to 126.71p a share in permitted dividends, taking the package to &pound;39.77.<br>Sources: Altria, 21 December (fourth price, dividends, premiums, five-year high); Altria, 16 December (first three prices, baselines); Imperial Brands, 17 December (rejections).';
+</script></body></html>
