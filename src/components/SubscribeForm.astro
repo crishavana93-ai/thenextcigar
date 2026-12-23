@@ -74,13 +74,15 @@ const id = `sf-${src}`;
         form.classList.add("is-done");
         // Success state. The confirm step is the part readers miss, so it gets a
         // label, a headline and the address we wrote to (typos show at once).
+        // The file is NOT handed over here: it sits on /confirmed/, after the
+        // Confirm click, so the download is the reason to confirm (23 Dec 2026).
         const file = form.dataset.file;
-        const name = form.dataset.fileName || "the PDF";
         form.innerHTML = '<div class="sf-ok">'
-          + (file ? '<p class="sf-ok-k">Step 1 of 2 · your file</p><a class="sf-file" href="' + file + '" target="_blank" rel="noopener" download>Download ' + name + ' (PDF)</a>' : '')
-          + '<p class="sf-ok-k">' + (file ? 'Step 2 of 2' : 'One step left') + '</p>'
+          + '<p class="sf-ok-k">' + (file ? 'One step to your file' : 'One step left') + '</p>'
           + '<p class="sf-done">Check your inbox and tap Confirm.</p>'
-          + '<p class="sf-next">We sent the link to <b class="sf-to"></b>. The Monday File only starts once you tap it. Not there after a minute? Look in spam or Promotions.</p>'
+          + '<p class="sf-next">We sent the link to <b class="sf-to"></b>. '
+          + (file ? 'Tap it and your download opens on the next page. The Monday File starts then too.' : 'The Monday File only starts once you tap it.')
+          + ' Not there after a minute? Look in spam or Promotions.</p>'
           + '</div>';
         form.querySelector(".sf-to")!.textContent = email;
         try {

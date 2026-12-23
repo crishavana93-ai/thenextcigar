@@ -3,8 +3,9 @@ import PaperLayout from "../../layouts/PaperLayout.astro";
 import SubscribeForm from "../../components/SubscribeForm.astro";
 /** /files/who-owns-the-cuban-cigar-brands/
  *  Landing page for the first Monday File data file (lead magnet).
- *  Offer first: free PDF in exchange for an email. The download link appears
- *  as soon as the form is sent; confirming the email starts The Monday File.
+ *  Offer first: free PDF in exchange for an email. The download button is on
+ *  /confirmed/, after the Confirm click (changed 23 Dec 2026; it used to appear
+ *  as soon as the form was sent). Confirming also starts The Monday File.
  *  No price ticker on this page (noEar): brand names appear only as ownership reporting. */
 const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
 ---
@@ -26,8 +27,8 @@ const PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
         <p class="lm-boxhead">Get the PDF free</p>
         <ol class="lm-steps">
           <li><b>Enter your email</b> and tick the 18+ box.</li>
-          <li><b>Download the PDF</b> straight away. The button appears right here.</li>
-          <li><b>Confirm your email</b> to get The Monday File: one short email every Monday on the business of cigars.</li>
+          <li><b>Confirm your email.</b> We send one link. Tap it.</li>
+          <li><b>Download the PDF</b> on the page that opens. The Monday File follows: one short email every Monday on the business of cigars.</li>
         </ol>
         <SubscribeForm src="file-cuban-brands" cta="Send me the PDF" file={PDF} fileName="Who owns the Cuban cigar brands?" />
       </div>
