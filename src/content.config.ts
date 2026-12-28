@@ -37,6 +37,10 @@ const blog = defineCollection({
       coverCredit: z.string().optional(),
       coverCreditUrl: z.string().optional(),
       coverAlt: z.string().optional(),
+      // Set when the story was also a reel or carousel: it then shows as a tile on
+      // /links/ (the Instagram link in bio). `cover` is the 4:5 post cover; `label`
+      // is printed over it when the cover has no title of its own.
+      post: z.object({ type: z.enum(["reel", "carousel"]), label: z.string().optional(), cover: image().optional() }).optional(),
       featured: z.boolean().default(false),
       sidebarFeatured: z.boolean().default(false),
       isPremium: z.boolean().default(false),

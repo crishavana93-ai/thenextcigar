@@ -54,7 +54,7 @@ export default defineConfig({
     sitemap({
       // Private, gated or transactional pages never belong in the sitemap.
       // Anything here is also noindex on the page and disallowed in robots.txt.
-      filter: (page) => !/\/(admin|api|lounge\/(app|login|signup|reset-password)|shop\/(thank-you|cart))\/?/.test(page),
+      filter: (page) => !/\/(admin|api|links|lounge\/(app|login|signup|reset-password)|shop\/(thank-you|cart))\/?/.test(page),
       // lastmod for articles from their frontmatter (updatedAt, else
       // publishedAt), so Google can tell a rewrite from a reprint. Other
       // pages carry no lastmod rather than a fake one.
