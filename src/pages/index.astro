@@ -34,8 +34,13 @@ function cover(p: (typeof posts)[number]): string | undefined {
 }
 const fmtDate = (d: string | Date) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 
-// Lead: the featured post, else the newest.
-const lead = posts.find((p) => p.data.featured) ?? posts[0];
+// Lead: the newest story that isn't an accessory guide. `featured: true` can pin
+// a story on top, but only for a week: after that newer stories take over, so
+// the front page never freezes. The week counts back from the newest story.
+const stories = posts.filter((p) => String(p.data.category) !== "cigar-accessories");
+const PIN_MS = 7 * 24 * 60 * 60 * 1000;
+const newestAt = new Date((stories[0] ?? posts[0]).data.publishedAt).getTime();
+const lead = stories.find((p) => p.data.featured && newestAt - new Date(p.data.publishedAt).getTime() < PIN_MS) ?? stories[0] ?? posts[0];
 const used = new Set<string>([lead.id]);
 const take = (n: number, pred: (p: (typeof posts)[number]) => boolean = () => true) => {
   const out: typeof posts = [];
