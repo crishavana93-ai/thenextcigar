@@ -119,16 +119,12 @@ export const PICKS: Record<string, Pick[]> = {
     // brands with a service department, which is the only thing that matters in
     // a category where the failure mode is "it stops lighting".
     //
-    // Ratings checked on amazon.com, 12 September 2026. Read them before you
-    // get excited: premium cigar lighters rate 4.0-4.6, not 4.8. Colibri's
-    // lighters sit between 3.3 and 4.5 despite the brand's reputation, which is
-    // why none of them are here. Jet lighters are simply the least reliable
-    // object in this hobby and the guide should say so rather than pretend a
-    // $150 torch is a solved problem.
+    // No Amazon prices, star ratings or rating counts in these notes: they are
+    // rendered on the page (Associates policy 2(b) and 2(t)).
     {
       label: "XIKAR ELX double-jet with 9mm punch",
       asin: "B01MRLC3R2",
-      note: "4.4 from Amazon buyers, which is about as good as this category gets. The reason to pay more for a lighter that does the same job as a cheap one is Xikar's warranty department — they repair rather than replace, and they have been doing it for thirty years. Buy this instead of ours if you want a lighter you will still own in ten years.",
+      note: "The reason to pay more for a lighter that does the same job as a cheap one is Xikar's lifetime warranty. Pick this one if you want two jets and a punch in the same tool.",
     },
   ],
   "best-cigar-cutters-2026": [
@@ -137,11 +133,12 @@ export const PICKS: Record<string, Pick[]> = {
     // to. If a reader wants a lifetime-warranty cutter, the honest answer is
     // that we do not sell one.
     //
-    // All three verified on amazon.com, 12 September 2026, all rated 4.8.
+    // No Amazon prices, star ratings or rating counts in these notes: they are
+    // rendered on the page (Associates policy 2(b) and 2(t)).
     {
       label: "Xikar Xi1 — the lifetime-warranty benchmark",
       asin: "B003SJXFSE",
-      note: "440C steel at Rockwell 57, and a warranty that outlives most marriages. Ninety-two dollars is a lot for a cutter and we are not going to pretend it cuts three times better than a twenty-dollar one. What it does is never need replacing, and Xikar fix it when it eventually does.",
+      note: "440C steel at Rockwell 57, and a warranty that outlives most marriages. It costs a lot for a cutter and we are not going to pretend it cuts three times better than a budget one. What it does is never need replacing, and Xikar fix it when it eventually does.",
     },
     {
       label: "Colibri Premium V-Cut",
@@ -151,7 +148,7 @@ export const PICKS: Record<string, Pick[]> = {
     {
       label: "Case Elegance Classic — the sensible one",
       asin: "B081268GTS",
-      note: "Twenty-three dollars, same 4.8 rating as the ninety-dollar Xikar. If you are buying your first proper cutter and the Xikar feels absurd, this is the one we would actually hand a friend.",
+      note: "The budget pick of the three. If you are buying your first proper cutter and the Xikar feels absurd, this is the one we would actually hand a friend.",
     },
   ],
   "best-cigar-gifts-under-100": [],
