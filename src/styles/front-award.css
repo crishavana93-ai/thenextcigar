@@ -186,3 +186,8 @@ html{overflow-x:clip}
 .post-form{width:min(420px,100%)}
 .post-form .sf{max-width:none;margin:0}
 @media (max-width:760px){.mf-strip{grid-template-columns:1fr}.post{grid-template-columns:1fr}}
+
+/* Guatabey box: the shirt preview replaces the GB monogram (30 Dec 2026) */
+.class .gb .gb-ph{display:block;width:170px}
+.class .gb .gb-ph img{display:block;width:100%;height:auto}
+@media (max-width:980px){.class .gb .gb-ph{width:100%;max-width:340px}}

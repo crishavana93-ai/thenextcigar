@@ -7,6 +7,9 @@ import SubscribeForm from "../components/SubscribeForm.astro";
 const MF_PDF = "/downloads/who-owns-the-cuban-cigar-brands-2026-12.pdf";
 import { SKUS, RETAILERS, COUNTRIES, PRICE_SNAPSHOTS, bestPriceForSku, formatPrice, checkedLabel } from "../data/finder-live";
 import { events } from "../data/cigar-events";
+import { Image } from "astro:assets";
+import { GUATABEY } from "../data/guatabey";
+import guatabeyFront from "../assets/shop/guatabey-front.jpg";
 import "../styles/front-award.css";
 
 /**
@@ -322,9 +325,9 @@ const jsonLd = {
       ))}
     </div>
     <div class="gb">
-      <div class="mark">GB</div>
-      <div><span class="kick">Guatabey · in the making</span><h3 class="head" style="margin-top:4px">A guayabera, done properly.</h3><p>Our own four-pocket shirt in the Cuban cut. The first small run is being made now; you'll see the real shirts here, photographed, with the maker named — not before.</p></div>
-      <a class="cta" href="/lounge/signup/">Tell me when</a>
+      <a href="/shop/" class="gb-ph" aria-label="See the shirt in the Shop"><Image src={guatabeyFront} alt="Man wearing a cream short-sleeved guayabera with an embroidered panel, design preview" widths={[240, 360, 640]} sizes="(max-width: 980px) 90vw, 170px" width={360} /></a>
+      <div><span class="kick">Guatabey · in the making</span><h3 class="head" style="margin-top:4px">A guayabera, done properly.</h3><p>{GUATABEY.line} We name the maker when the run is confirmed. <a href="/shop/">See the shirt</a>.</p><p><small>{GUATABEY.previewNote}</small></p></div>
+      <div><a class="cta" href={GUATABEY.mailto}>Tell me when it's ready</a><p><small>By email to {GUATABEY.email}</small></p></div>
     </div>
   </section>
 

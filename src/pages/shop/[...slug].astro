@@ -132,7 +132,7 @@ const jsonLd = { "@context": "https://schema.org", "@graph": [
       ) : (
         <>
           <p class="price" style="font-size:22px">{soon ? eta : "Sold out"}</p>
-          <a class="cta" href="/lounge/signup/" style="display:block;text-align:center">Tell me when it's available →</a>
+          <a class="cta" href={`mailto:contact@thenextcigar.com?subject=${encodeURIComponent(`${d.name}: tell me when it's available`)}`} style="display:block;text-align:center">Tell me when it's available →</a>
           <p class="fine">No button until we have held it, photographed it and confirmed stock.</p>
         </>
       )}
