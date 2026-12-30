@@ -43,6 +43,14 @@ const ROUTES: Record<string, string> = {
   "/member/": "/lounge/app/member/",
 };
 
+// Public site pages. On the subdomain they are a second copy of the main site,
+// so they redirect there (30 Dec 2026). App pages, sign-in, /lounge/download/,
+// /api/*, the unsubscribe link and all assets are not listed and keep working.
+const PUBLIC_PAGE =
+  /^\/(blog|finder|category|author|edition|monday-file|tools|shop|watch|about|contact|subscribe|lounge\/map)(\/|$)/;
+const KEEP_HERE = /^\/(finder\/unsubscribe|shop\/(cart|thank-you))(\/|$)/;
+const HAS_FILE_EXTENSION = /\.[a-z0-9]+$/i;
+
 export const onRequest: PagesFunction = async (context) => {
   const url = new URL(context.request.url);
 
@@ -59,6 +67,16 @@ export const onRequest: PagesFunction = async (context) => {
     const rewritten = new URL(url.toString());
     rewritten.pathname = mapped;
     return context.env.ASSETS.fetch(new Request(rewritten.toString(), context.request));
+  }
+
+  const method = context.request.method;
+  if (
+    (method === "GET" || method === "HEAD") &&
+    PUBLIC_PAGE.test(url.pathname) &&
+    !KEEP_HERE.test(url.pathname) &&
+    !HAS_FILE_EXTENSION.test(url.pathname)
+  ) {
+    return Response.redirect(`https://thenextcigar.com${url.pathname}${url.search}`, 301);
   }
 
   // Anything we don't have a short URL for (assets, /lounge/app/* deep links,
