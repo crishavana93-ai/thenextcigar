@@ -2,6 +2,7 @@
 import PaperLayout from "../../../layouts/PaperLayout.astro";
 import { VENUES, CITY_GROUPS, TYPE_LABEL, citySlug, type Venue } from "../../../data/lounge-venues";
 import { CITY_GUIDES } from "../../../data/city-guides";
+import searchHidden from "../../../data/search-hidden.json";
 import { VIATOR_PID, viatorSearch } from "../../../data/viator";
 import MailBox from "../../../components/blog/MailBox.astro";
 
@@ -29,6 +30,9 @@ const siblings = CITY_GROUPS.filter((g) => g.country === country && g.city !== c
 // Editorial guide for this city, when one has been written.
 const slug = citySlug(city, country);
 const guide = CITY_GUIDES[slug];
+// Thin city pages stay online but out of Google (page audit, 30 Dec 2026).
+const hideFromSearch = searchHidden.cities.includes(slug);
+if (hideFromSearch && (guide || rooms.length >= 4)) console.warn(`[search-hidden] ${slug} now has a guide or 4+ venues: remove it from src/data/search-hidden.json`);
 const fmtDate = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 // Safe mode (6 Nov 2026, KOVFS 2024:2 5.1): no outbound links to venues that sell tobacco.
@@ -71,7 +75,7 @@ const jsonLd = {
 };
 ---
 
-<PaperLayout title={title} description={desc} section="lounge" image="/og-lounge.jpg" compact={true} jsonLd={jsonLd}>
+<PaperLayout title={title} description={desc} section="lounge" image="/og-lounge.jpg" compact={true} jsonLd={jsonLd} hideFromSearch={hideFromSearch}>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
   <div class="dateline">

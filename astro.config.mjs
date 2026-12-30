@@ -7,6 +7,13 @@ import tailwindcss from "@tailwindcss/vite";
 
 import { readdirSync, readFileSync } from "node:fs";
 
+// Pages kept online but hidden from Google: noindex on the page, not in the sitemap.
+const SEARCH_HIDDEN = JSON.parse(readFileSync("src/data/search-hidden.json", "utf8"));
+const HIDDEN_PATHS = new Set([
+  ...SEARCH_HIDDEN.cities.map((s) => `/lounge/map/${s}/`),
+  ...SEARCH_HIDDEN.skus.map((s) => `/finder/sku/${s}/`),
+]);
+
 // slug → ISO date, read from the blog frontmatter at config time.
 const BLOG_DATES = new Map();
 try {
@@ -54,7 +61,7 @@ export default defineConfig({
     sitemap({
       // Private, gated or transactional pages never belong in the sitemap.
       // Anything here is also noindex on the page and disallowed in robots.txt.
-      filter: (page) => !/\/(admin|api|links|lounge\/(app|login|signup|reset-password)|shop\/(thank-you|cart))\/?/.test(page),
+      filter: (page) => !HIDDEN_PATHS.has(new URL(page).pathname) && !/\/(admin|api|links|lounge\/(app|login|signup|reset-password)|shop\/(thank-you|cart))\/?/.test(page),
       // lastmod for articles from their frontmatter (updatedAt, else
       // publishedAt), so Google can tell a rewrite from a reprint. Other
       // pages carry no lastmod rather than a fake one.

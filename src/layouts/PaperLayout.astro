@@ -20,6 +20,8 @@ interface Props {
   image?: string;
   canonicalURL?: string;
   noIndex?: boolean;
+  /** Public page kept out of Google; its links are still followed. */
+  hideFromSearch?: boolean;
   /** Which nav item is underlined. */
   section?: "front" | "markets" | "finder" | "magazine" | "accessories" | "diary" | "lounge" | "shop" | "none";
   /** Small masthead for inner pages. */
@@ -43,6 +45,7 @@ const {
   image = "/og-default.jpg",
   canonicalURL = new URL(Astro.url.pathname, Astro.site).toString(),
   noIndex = false,
+  hideFromSearch = false,
   section = "none",
   compact = false,
   noEar = false,
@@ -65,7 +68,7 @@ const ogImage = new URL(image, Astro.site).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    {noIndex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    {noIndex ? <meta name="robots" content="noindex, nofollow" /> : hideFromSearch ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <meta name="theme-color" content="#F2F0EA" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />

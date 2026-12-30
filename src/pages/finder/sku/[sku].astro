@@ -10,6 +10,7 @@ import { buildSkuFaq } from "../../../lib/finder/skuFaq.ts";
 import { COUNTRIES, FX_TO_EUR, isStale, STALE_DAYS } from "../../../data/finder-live";
 import { DUTY_RATES } from "../../../data/duty-rates";
 import ProductBox from "../../../components/shop/ProductBox.astro";
+import searchHidden from "../../../data/search-hidden.json";
 
 /**
  * /finder/sku/[sku]/
@@ -146,7 +147,7 @@ const description = best
   : `${sku.brand} ${sku.vitola}, box of ${sku.boxSize}: European retailers compared, with the date each price was read.`;
 ---
 
-<PaperLayout title={title} description={description} section="markets" compact={true} jsonLd={jsonLd}>
+<PaperLayout title={title} description={description} section="markets" compact={true} jsonLd={jsonLd} hideFromSearch={searchHidden.skus.includes(sku.slug)}>
   <p class="miga" style="padding-bottom:0;margin-bottom:-14px">Markets · <a href="/finder/">the board</a> · {sku.brand}</p>
   <div class="dateline">
     <h1>{sku.brand} {sku.vitola} <em>— box of {sku.boxSize}, compared.</em></h1>
