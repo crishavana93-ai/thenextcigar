@@ -26,14 +26,14 @@ const guides = [
 const jsonLd = { "@context": "https://schema.org", "@type": "CollectionPage", name: "The Shop · The Next Cigar", url: "https://thenextcigar.com/shop/" };
 ---
 
-<PaperLayout title="The Shop · The Next Cigar" description="The Next Cigar's own goods: the Guatabey guayabera, in the making. For cutters, lighters, cases and humidors, our buying guides link to where they cost least." section="shop" compact={true} jsonLd={jsonLd}>
+<PaperLayout title="The Shop · The Next Cigar" description="The Next Cigar's own goods: the Guatabey guayabera, in the making. For cutters, lighters, cases and humidors, see our buying guides." section="shop" compact={true} jsonLd={jsonLd}>
   <div class="dateline">
     <h1>The Shop <em>— what only we make.</em></h1>
-    <p class="st">No tobacco sold here · no accessories either, for now</p>
+    <p class="st">No tobacco sold here · nothing on sale yet</p>
   </div>
 
   <section class="band" style="padding-top:0">
-    <p class="deck" style="max-width:64ch">We used to sell cutters, lighters and cases shipped from our supplier. The same pieces cost less elsewhere, so we stopped: a paper that tells you where a Cohiba is cheapest should not charge you double for the lighter. Our guides now point you to where each piece costs least, with the affiliate links labelled. What we will sell here is what nobody else can.</p>
+    <p class="deck" style="max-width:64ch">We used to sell cutters, lighters and cases shipped from our supplier. The same pieces cost less elsewhere, so we stopped in October 2026. Our guides now link to Amazon instead, with the affiliate links labelled. What we will sell here is what nobody else can.</p>
   </section>
 
   <section class="gb gb--shirt" id="guatabey">
@@ -58,7 +58,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "CollectionPage", na
   </section>
 
   <section class="band" aria-label="Accessory guides">
-    <div class="rulehead flat"><h2>Looking for gear? <em>· the tested guides</em></h2><a class="more" href="/category/cigar-accessories/">All accessory pieces →</a></div>
+    <div class="rulehead flat"><h2>Looking for gear? <em>· our guides</em></h2><a class="more" href="/category/cigar-accessories/">All accessory pieces →</a></div>
     <div class="three">
       {guides.map((g) => (
         <article><span class="kick">{g.kick}</span><a class="head" href={g.href} style="display:block;margin-top:6px;font-size:22px;line-height:1.15">{g.t}</a><p class="t" style="margin-top:8px">{g.d}</p></article>
